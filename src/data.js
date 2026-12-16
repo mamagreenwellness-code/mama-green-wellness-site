@@ -1,0 +1,169 @@
+/* =====================================================================
+   Mama Green Wellness — product & ecosystem data (Expo edition)
+   One reusable record shape powers: marketplace, product pages, search,
+   recommendations, Build a Box, My Home and Ask Mama.
+   SOURCE OF TRUTH: the shared MGW WEB Google Drive
+     - "Master Product Catalog" sheet (10 concept rows, no SKUs/prices)
+     - "Product & Brand Partner Pipeline | Fella Research" > Shortlist 20
+       (brand list prices taken from official pages, accessed 14 Dec 2026)
+     - "Mama Green Kitchen – Brand Story" (founder's own words)
+   RULES: nothing here is Mama Green Approved. Certifications are listed
+   only as "brand-stated" unless verified. No reviews, stock or partnerships
+   are invented. Unconfirmed partner items carry example:true.
+   ===================================================================== */
+const DEPTS={
+ kitchen:{name:'Kitchen',ico:'kitchen',line:'Cookware, storage and tools for the heart of the home.',img:'kitchen-laugh.jpg'},
+ pantry:{name:'Pantry',ico:'pantry',line:'Seasonings, teas, beans and the staples Mama cooks with.',img:'hibiscus-tin.jpg'},
+ body:{name:'Body',ico:'body',line:'For the sink, the shower and the bath shelf.',img:'handwash.jpg'},
+ household:{name:'Household',ico:'home',line:'Cleaning, paper and air for a calmer home.',img:'towels.jpg'},
+ guides:{name:'Guides & Kits',ico:'guides',line:'Recipes, lessons and DIY kits from Mama\'s kitchen.',img:'citrus-salad.jpg'}
+};
+const STATUS={
+ concept:{l:'Concept',d:'An idea in development. Not for sale.'},
+ review:{l:'Under review',d:'Being checked against the Mama Standard.'},
+ conditional:{l:'Conditional',d:'Open questions must be answered before it can be listed.'},
+ approved:{l:'Mama Green Approved',d:'Founder sign-off on this exact product.'}
+};
+/* r(): builds a full record so every product has every field. */
+function r(o){return Object.assign({brand:'',variant:'',cat:'',img:null,alt:null,pack:'jar',c1:'#00674B',c2:'#E0F391',
+ price:null,qty:'',ingredients:'To be confirmed.',usage:'To be confirmed.',certs:[],packaging:'To be confirmed.',dims:'Not yet measured.',
+ availability:'Not for sale yet',supplier:'',origin:'Unknown',status:'review',std:{body:'',home:'',earth:''},concerns:'',
+ learn:[],sub:false,related:[],example:true,approved:false,src:''},o)}
+const PRODUCTS=[
+ /* ---- Mama Green own line (catalog concepts) ---- */
+ r({id:'sunday-greens',brand:'Mama Green Kitchen',name:'Sunday Greens Seasoning',variant:'Pilot blend · jar size to be set',dept:'pantry',cat:'Seasonings',img:'sunday-greens.jpg',alt:'citrus-salad.jpg',pack:'jar',c1:'#E12B36',c2:'#65B72E',
+  short:'Mama\'s pantry blend for a Sunday pot of greens.',usage:'Try a pinch in one spoonful of greens first. Taste, then decide.',ingredients:'Blend not yet approved. Full ingredient list will be printed on the jar before launch.',
+  status:'conditional',std:{body:'Whole-plant Sunday ritual; salt and additive limits still being set.',home:'One jar sized for a family kitchen.',earth:'Depends on final sourcing and packaging.'},concerns:'Blend, salt, allergens, label, shelf life, packaging and price are still open.',
+  sub:true,example:false,learn:['greens'],related:['moro-beans','turmeric','cast-iron'],src:'Catalog + Fella Shortlist MGW-01'}),
+ r({id:'taco-kit',brand:'Mama Green Kitchen',name:'Meatless Taco Spice Kit',variant:'Kit contents in testing',dept:'guides',cat:'DIY Kits',img:'citrus-salad.jpg',pack:'box',c1:'#65B72E',c2:'#E12B36',
+  short:'Build a taco night around mushrooms and beans.',usage:'Brown mushrooms in small batches to build flavor.',status:'concept',example:false,learn:['tacos'],related:['moro-beans','black-beans','cast-iron'],src:'Catalog concept'}),
+ r({id:'hibiscus',brand:'Mama Green Kitchen',name:'Hibiscus Tea',variant:'Loose flower · size to be set',dept:'pantry',cat:'Teas & Herbs',img:'hibiscus-tin.jpg',alt:'hibiscus-glass.jpg',pack:'tin',c1:'#E12B36',c2:'#E0F391',
+  short:'A tart, ruby-red cup, warm or iced.',usage:'Compare a warm cup with a chilled glass. Check with your doctor about hibiscus if you take blood pressure medicine.',status:'concept',example:false,sub:true,learn:['hibiscus'],related:['hibiscus-frontier','peppermint','glass-storage'],src:'Catalog concept'}),
+ r({id:'peppermint',brand:'Mama Green Kitchen',name:'Dried Peppermint Leaf',variant:'Loose leaf · size to be set',dept:'pantry',cat:'Teas & Herbs',pack:'bag',c1:'#008653',c2:'#E0F391',
+  short:'Loose peppermint leaf for a minty cup of tea.',usage:'Use a strainer you already own.',status:'concept',example:false,sub:true,related:['hibiscus'],src:'Catalog concept'}),
+ r({id:'label-kit',brand:'Mama Green Kitchen',name:'Kitchen Label-Reading Kit',variant:'Worksheet + components in testing',dept:'guides',cat:'DIY Kits',pack:'box',c1:'#00674B',c2:'#E0F391',
+  short:'Compare two household labels before your next grocery run.',usage:'Circle the surfaces each product lists.',status:'concept',example:false,learn:['labels'],related:['concentrate','castile'],src:'Catalog concept'}),
+ r({id:'flavor-guide',brand:'Mama Green Kitchen',name:'Flavor Without Faux Meat',variant:'Digital guide',dept:'guides',cat:'Digital Guides',img:'kitchen-laugh.jpg',pack:'book',c1:'#E0F391',c2:'#00674B',
+  short:'Big flavor from beans, mushrooms and spices. No imitation meat needed.',usage:'Make two small batches and compare the seasoning.',status:'concept',example:false,learn:['tacos','greens'],related:['taco-kit','moro-beans'],src:'Catalog concept'}),
+ r({id:'soap',brand:'Partner maker',name:'Handmade Soap Bar',variant:'Maker to be confirmed',dept:'body',cat:'Bath',img:'soap-dish.jpg',alt:'handwash.jpg',pack:'bar',c1:'#E0F391',c2:'#65B72E',
+  short:'A simple bar for everyday handwashing.',usage:'Let the bar drain between uses.',status:'concept',related:['castile','shampoo-bar'],src:'Catalog concept'}),
+ r({id:'body-butter',brand:'Partner maker',name:'Body Butter',variant:'Formula to be confirmed',dept:'body',cat:'Skin',img:'face-wash.jpg',pack:'pot',c1:'#FBF6E9',c2:'#E12B36',
+  short:'A rich body butter for a simple after-bath routine.',usage:'Read the label for fragrance and storage information.',status:'concept',related:['soap','castile'],src:'Catalog concept'}),
+ /* ---- Fella Research Shortlist 20 (brand list prices from official pages, 14 Dec 2026) ---- */
+ r({id:'hibiscus-frontier',brand:'Frontier Co-op',name:'Hibiscus Flowers, Cut & Sifted',variant:'Organic Fairtrade · 1 lb bulk',dept:'pantry',cat:'Teas & Herbs',pack:'bag',c1:'#E12B36',c2:'#FBF6E9',
+  price:{amt:21.32,per:'1 lb'},qty:'1 lb',ingredients:'Hibiscus flowers, cut and sifted.',usage:'Unsweetened tea, hot or iced.',certs:['Organic and Fairtrade (in official product name; certificates not yet reviewed)'],packaging:'Bulk bag',origin:'Origin not published',supplier:'Frontier Co-op',
+  std:{body:'Unsweetened tea ritual.',home:'Bulk size; consumer size still to decide.',earth:'Organic + Fairtrade named.'},concerns:'Official origin, allergen and testing documents; consumer size.',sub:true,related:['hibiscus','peppermint'],src:'Fella Shortlist MGW-02'}),
+ r({id:'turmeric',brand:'Diaspora Co.',name:'Pragati Turmeric',variant:'45 g tin',dept:'pantry',cat:'Seasonings',pack:'tin',c1:'#F2B51D',c2:'#00674B',
+  price:{amt:12.50,per:'45 g'},qty:'45 g',ingredients:'Single-origin turmeric.',origin:'Vijayawada, India (Kasaraneni family farm)',supplier:'Diaspora Co.',packaging:'Tin',certs:['Not USDA Organic (stated by brand)'],
+  std:{body:'Whole spice for dals and rice.',home:'Small tin, easy shelf fit.',earth:'Regenerative claims not audited.'},concerns:'Lead testing, wage and curcumin documents.',sub:true,related:['sunday-greens','moro-beans'],src:'Fella Shortlist MGW-03'}),
+ r({id:'moro-beans',brand:'Rancho Gordo',name:'Moro Beans, Dried',variant:'1 lb bag',dept:'pantry',cat:'Beans & Legumes',pack:'bag',c1:'#7A4A2A',c2:'#E0F391',
+  price:{amt:7.50,per:'1 lb'},qty:'1 lb',ingredients:'Dried Moro beans.',origin:'Variety from Puebla, Mexico; lot origin unknown',supplier:'Rancho Gordo',packaging:'Bag (material to confirm)',
+  std:{body:'Whole legume for a pot of beans.',home:'Pantry staple.',earth:'Heirloom variety.'},concerns:'Lot origin, growing practices, bag material.',sub:true,learn:['tacos'],related:['sunday-greens','cast-iron','taco-kit'],src:'Fella Shortlist MGW-04'}),
+ r({id:'black-beans',brand:'A Dozen Cousins',name:'Cuban Black Beans',variant:'12-pack, ready to eat',dept:'pantry',cat:'Beans & Legumes',pack:'pouch',c1:'#1D1D1B',c2:'#F2B51D',
+  price:{amt:45,per:'12-pack'},qty:'12 pouches',ingredients:'Beans with sofrito and avocado oil; full panel not yet verified.',supplier:'A Dozen Cousins',packaging:'Pouch',status:'conditional',
+  std:{body:'Convenient seasoned beans.',home:'Fast weeknight meal.',earth:'Pouch packaging is a concern.'},concerns:'Label, sodium, pouch material, stock.',related:['moro-beans','taco-kit'],src:'Fella Shortlist MGW-05'}),
+ r({id:'cast-iron',brand:'Lodge',name:'Cast Iron Baker\'s Skillet',variant:'10.25 in',dept:'kitchen',cat:'Cookware',pack:'skillet',c1:'#2A2A28',c2:'#E0F391',
+  price:{amt:29.95,per:'each'},qty:'1',ingredients:'Cast iron, vegetable-oil seasoning.',origin:'Made in USA (verified on brand page)',supplier:'Lodge',packaging:'To be confirmed',
+  std:{body:'No PFAS coating claim.',home:'Cornbread, baking, everyday.',earth:'Lifetime piece.'},concerns:'Seasoning oil detail, wholesale, freight.',related:['sunday-greens','stainless-pan'],src:'Fella Shortlist MGW-06'}),
+ r({id:'stainless-pan',brand:'Tramontina',name:'Tri-Ply Stainless Fry Pan',variant:'10 in',dept:'kitchen',cat:'Cookware',pack:'pan',c1:'#B9C2C0',c2:'#00674B',
+  price:{amt:44.95,per:'each'},qty:'1',ingredients:'Aluminum core, 18/10 stainless steel.',supplier:'Tramontina',certs:['NSF (brand-stated; certificate not reviewed)'],
+  std:{body:'Uncoated stainless.',home:'Everyday searing.',earth:'Durable.'},concerns:'Origin, nickel guidance, warranty.',related:['cast-iron','glass-storage'],src:'Fella Shortlist MGW-07'}),
+ r({id:'glass-storage',brand:'Pyrex',name:'Freshlock Glass Storage Set',variant:'10-piece',dept:'kitchen',cat:'Storage',pack:'container',c1:'#9FD3E8',c2:'#00674B',
+  price:{amt:31.49,per:'10-pc set'},qty:'10 pieces',ingredients:'Glass; lid material not stated.',supplier:'Pyrex',status:'conditional',
+  std:{body:'Glass food contact.',home:'Meal prep.',earth:'Plastic lids are a concern.'},concerns:'Lid polymer, glass type, replacement lids.',related:['dishcloth','stainless-pan'],src:'Fella Shortlist MGW-08'}),
+ r({id:'dish-brush',brand:'Full Circle',name:'Foam Alone Dish Brush',variant:'Replaceable head',dept:'kitchen',cat:'Tools',pack:'brush',c1:'#C8A56A',c2:'#65B72E',
+  price:{amt:13.99,per:'each'},qty:'1',ingredients:'Bamboo, plant plastic, plant fiber, recycled plastic.',supplier:'Full Circle',status:'conditional',
+  std:{body:'Less soap claim.',home:'Replaceable head.',earth:'Some plastic remains.'},concerns:'Polymer identities, coating, head price.',sub:true,related:['dishcloth','unpaper'],src:'Fella Shortlist MGW-09'}),
+ r({id:'dishcloth',brand:'Three Bluebirds',name:'Swedish Dishcloth',variant:'Single cloth',dept:'kitchen',cat:'Cloths',pack:'cloth',c1:'#F6B5C8',c2:'#65B72E',
+  price:{amt:6.95,per:'each'},qty:'1',ingredients:'70% cellulose, 30% organic cotton.',origin:'Designed and printed in Connecticut',supplier:'Three Bluebirds',certs:['Organic cotton (brand-stated)'],
+  std:{body:'Washable cloth.',home:'Replaces paper towels and sponges.',earth:'Compostable claim, conditions apply.'},concerns:'Cellulose source, lifespan, compost conditions.',sub:true,related:['unpaper','dish-brush'],src:'Fella Shortlist MGW-10'}),
+ r({id:'shampoo-refill',brand:'Plaine Products',name:'Shampoo, Refillable Aluminum',variant:'16 oz · unscented option',dept:'body',cat:'Hair',pack:'bottle',c1:'#D9DCDB',c2:'#00674B',
+  price:{amt:33,per:'16 oz refill'},qty:'16 oz',ingredients:'Aloe-based; full ingredient list on brand page.',supplier:'Plaine Products',origin:'US-manufactured; maker unknown',status:'conditional',
+  std:{body:'Sulfate-free.',home:'Refill system.',earth:'Returnable aluminum.'},concerns:'Pump liner, return rate, claims.',sub:true,related:['shampoo-bar','castile'],src:'Fella Shortlist MGW-11'}),
+ r({id:'shampoo-bar',brand:'Ethique',name:'Hydrating Shampoo Bar',variant:'110 g',dept:'body',cat:'Hair',pack:'bar',c1:'#7FC6A4',c2:'#FBF6E9',
+  price:{amt:14,per:'110 g'},qty:'110 g',ingredients:'Sodium coco-sulfate first; full ingredient list on brand page.',supplier:'Ethique',status:'conditional',
+  std:{body:'Solid bar.',home:'No bottle.',earth:'Compostable pack claim.'},concerns:'Sulfate-free claim conflicts with first ingredient; mica; compost certificate.',related:['shampoo-refill','soap'],src:'Fella Shortlist MGW-12'}),
+ r({id:'toothpaste-bits',brand:'Bite',name:'Toothpaste Bits with Fluoride',variant:'248 bits',dept:'body',cat:'Oral care',pack:'jar',c1:'#FBF6E9',c2:'#008653',
+  price:{amt:32,per:'subscription'},qty:'248 bits',ingredients:'Fluoride 0.76%; glass jar (brand-stated).',supplier:'Bite',
+  std:{body:'Tablet toothpaste.',home:'Refill jar.',earth:'Avoids tubes.'},concerns:'Drug-facts label, child warnings, refill pouch.',sub:true,related:['castile'],src:'Fella Shortlist MGW-13'}),
+ r({id:'castile',brand:'Dr. Bronner\'s',name:'Unscented Pure-Castile Soap',variant:'32 oz',dept:'body',cat:'Bath',img:'handwash.jpg',pack:'bottle',c1:'#E8E2D0',c2:'#1D5AA6',
+  price:{amt:17.19,per:'32 oz'},qty:'32 oz',ingredients:'Organic oils castile soap.',origin:'Palm: Colombia; olive: Palestine/Israel (brand claims)',supplier:'Dr. Bronner\'s',status:'conditional',
+  std:{body:'Unscented concentrate.',home:'Multi-use.',earth:'Plastic bottle.'},concerns:'Current label, recycled bottle, palm policy.',sub:true,related:['soap','concentrate'],src:'Fella Shortlist MGW-14'}),
+ r({id:'tablet-trio',brand:'Blueland',name:'Tablet Trio Kit',variant:'Laundry, dish and toilet',dept:'household',cat:'Cleaning',pack:'box',c1:'#BFE1F2',c2:'#00674B',
+  price:{amt:58,per:'kit'},qty:'Kit',ingredients:'Full ingredient list not on kit page.',supplier:'Blueland',status:'conditional',
+  std:{body:'Compact tablets.',home:'Less clutter.',earth:'PVA-free claim; industrial-compost packaging.'},concerns:'Full ingredients, fragrance, compost certifier.',sub:true,related:['concentrate','unpaper'],src:'Fella Shortlist MGW-15'}),
+ r({id:'bamboo-tp',brand:'Who Gives A Crap',name:'Bamboo Toilet Paper',variant:'48 double-length rolls',dept:'household',cat:'Paper',img:'paper-towels.jpg',pack:'roll',c1:'#FBF6E9',c2:'#E12B36',
+  price:{amt:75,per:'48 rolls'},qty:'48 rolls',ingredients:'100% bamboo, 3-ply; chlorine-dioxide whitening.',supplier:'Who Gives A Crap',status:'conditional',
+  std:{body:'No inks or dyes claim.',home:'Big rolls.',earth:'Bamboo vs recycled still being compared.'},concerns:'FSC, PFAS, origin, freight.',sub:true,related:['unpaper','tablet-trio'],src:'Fella Shortlist MGW-16'}),
+ r({id:'concentrate',brand:'Branch Basics',name:'The Concentrate',variant:'33.8 oz',dept:'household',cat:'Cleaning',img:null,pack:'bottle',c1:'#FBF6E9',c2:'#00674B',
+  price:{amt:55,per:'33.8 oz'},qty:'33.8 oz',ingredients:'Decyl glucoside and more; confirm on label.',supplier:'Branch Basics',status:'conditional',
+  std:{body:'One concentrate, many dilutions. Not a disinfectant.',home:'Replaces a cabinet of sprays.',earth:'Plastic bottle.'},concerns:'Full ingredients, bottle plastic, claims.',sub:true,learn:['labels'],related:['tablet-trio','castile'],src:'Fella Shortlist MGW-17'}),
+ r({id:'unpaper',brand:'Marley\'s Monsters',name:'Organic UNpaper Towels',variant:'12-pack',dept:'household',cat:'Paper',img:'towels.jpg',pack:'cloth',c1:'#E0F391',c2:'#00674B',
+  price:{amt:50,per:'12-pack'},qty:'12 towels',ingredients:'Organic cotton flannel.',origin:'Handmade in Eugene, Oregon',supplier:'Marley\'s Monsters',certs:['Organic (brand-stated)'],
+  std:{body:'Washable towels.',home:'Laundry system.',earth:'Replaces paper towels.'},concerns:'Organic certifier, thread and dyes, wholesale.',related:['dishcloth','bamboo-tp'],src:'Fella Shortlist MGW-18'}),
+ r({id:'water-pitcher',brand:'Clearly Filtered',name:'Filtered Water Pitcher',variant:'80 oz',dept:'kitchen',cat:'Water',pack:'pitcher',c1:'#BFE1F2',c2:'#00674B',
+  price:{amt:110,per:'each'},qty:'80 oz',ingredients:'Tritan plastic; proprietary filter media.',supplier:'Clearly Filtered',status:'conditional',certs:['NSF 42/372 scope (brand-stated)'],
+  std:{body:'Water filtration, no install.',home:'Counter or fridge.',earth:'Plastic and filter disposal.'},concerns:'Verify NSF scope and lab reports; filter price.',sub:true,related:['glass-storage'],src:'Fella Shortlist MGW-19'}),
+ r({id:'air-purifier',brand:'Blueair',name:'Blue Pure 411i+ Max Air Purifier',variant:'Compact',dept:'household',cat:'Air',pack:'purifier',c1:'#D9DCDB',c2:'#1D5AA6',
+  price:{amt:135.99,per:'each'},qty:'1',ingredients:'Electrostatic + mechanical filtration.',supplier:'Blueair',status:'conditional',
+  std:{body:'Particle reduction.',home:'Quiet and compact.',earth:'Filter replacement cost.'},concerns:'Exact model certifications, ozone, app privacy, filter cost.',sub:true,related:['water-pitcher'],src:'Fella Shortlist MGW-20'})
+];
+const byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+
+/* ---- Education: Mama Notes ---- */
+const NOTES=[
+ {id:'greens',t:'Before you season the whole pot',k:'Pantry',img:'citrus-salad.jpg',tag:'Make It Meatless',body:'Season one spoonful first. Taste it, then decide. That\'s how Mama always did it.'},
+ {id:'hibiscus',t:'A pitcher of hibiscus for the week',k:'Drinks',img:'hibiscus-glass.jpg',tag:'Sunday Prep',body:'Brew it strong, pour it over ice, add a sprig of mint.'},
+ {id:'tacos',t:'Oyster mushroom tacos, Mama\'s favorite',k:'Kitchen',img:'citrus-salad.jpg',tag:'Make It Meatless',body:'Brown mushrooms in small batches. Crowding the pan steams them instead.'},
+ {id:'table',t:'Cooking together, laughing louder',k:'Table',img:'kitchen-laugh.jpg',tag:'Family Style',body:'A home-cooked meal from the heart brings people together.'},
+ {id:'reset',t:'The five-minute sink reset',k:'Home',img:'towels.jpg',tag:'Small Habits',body:'One surface a day. Tonight, the kitchen sink.'},
+ {id:'labels',t:'Read two labels side by side',k:'Home',img:'handwash.jpg',tag:'Small Habits',body:'Circle the surfaces each product lists, then compare.'}
+];
+
+/* ---- Mama Green Kitchen: provider profile (reusable template) ---- */
+const PROVIDERS=[
+ {id:'mama-green-kitchen',name:'Mama Green Kitchen',type:'Plant-based kitchen · juice cleanses · meal prep',city:'Atlanta, GA',img:'patio-sip.jpg',hero:'kitchen-laugh.jpg',founder:'Empress Satis',verified:false,
+  lead:'Cold-pressed juices, juice cleanses and plant-based meal prep from the kitchen where Mama Green began.',
+  services:[
+   {n:'Juice cleanses',d:'Guided cleanse days built from Mama\'s cold-pressed juices. Programs, lengths and pricing to be announced.',ico:'drinks'},
+   {n:'Meal prep',d:'Weekly plant-based meal prep for individuals and families. Menus and delivery area to be announced.',ico:'kitchen'},
+   {n:'Fresh juices',d:'Cold-pressed, no added sugar, handcrafted in small batches in Atlanta.',ico:'pantry'}],
+  juices:[{n:'Electric Apple',d:'The first one. Made after she found out what was really in store-bought apple juice.'},{n:'Vacay',d:'Tropical fruits sweetened with dates. "A vacay without the hidden fees."'}],
+  quote:'I want people to say it felt like love on a plate.',
+  where:'Reported distribution through Get Fruity Cafe and YOL Juice Market, across eight Atlanta stores. Store addresses will be added once verified.',
+  contact:'Booking opens soon. Use the partner form to reach the team.'}
+];
+
+/* ---- Mama Green Grow: three founding campaign slots (ILLUSTRATIVE) ---- */
+const CAMPAIGNS=[
+ {id:'slot-1',slot:'Founding Campaign 01',title:'A small-batch pantry staple',cat:'Pantry',img:'sunday-greens.jpg',founder:'Founder to be announced',goal:15000,raised:9600,backers:212,days:21,
+  story:'An Atlanta maker scaling a family recipe from farmers-market table to a shelf-stable jar.',
+  tiers:[['$15','A thank-you note and early updates'],['$35','First-run jar + founder\'s recipe card'],['$90','Three jars + a seat at the launch tasting']],
+  ms:[['Recipe locked','done'],['Label and lab review','now'],['First production run','next'],['Ship to backers','next'],['Marketplace review','next']],eta:'Spring 2027 (illustrative)',
+  updates:['Tasting panel #2 complete. Salt level lowered after feedback.','Label draft sent for review.']},
+ {id:'slot-2',slot:'Founding Campaign 02',title:'A refillable body-care line',cat:'Body',img:'soap-stack.jpg',founder:'Founder to be announced',goal:25000,raised:11250,backers:148,days:34,
+  story:'A local soap maker moving to refillable packaging and a returnable-container program.',
+  tiers:[['$20','Two bars + updates'],['$50','Starter refill set'],['$120','Refill set + hands-on workshop']],
+  ms:[['Formula finalized','done'],['Packaging prototype','now'],['Refill pilot','next'],['Ship to backers','next'],['Marketplace review','next']],eta:'Summer 2027 (illustrative)',
+  updates:['Prototype tins arrived. Testing lid seals this week.']},
+ {id:'slot-3',slot:'Founding Campaign 03',title:'A home-cleaning concentrate',cat:'Household',img:'paper-towels.jpg',founder:'Founder to be announced',goal:20000,raised:4200,backers:61,days:45,
+  story:'A chemist-founder building a plant-based, fragrance-free cleaner with clear, public ingredients.',
+  tiers:[['$18','Sample + updates'],['$45','Full-size concentrate + glass bottle'],['$100','Year of refills, early pricing']],
+  ms:[['Safety data review','now'],['Pilot batch','next'],['Third-party testing','next'],['Ship to backers','next'],['Marketplace review','next']],eta:'Fall 2027 (illustrative)',
+  updates:['Ingredient list published for community comment.']}
+];
+
+/* ---- Creative asset system: 8 editorial collections (80 images planned) ---- */
+const COLLECTIONS=[
+ ['The Woman Behind the Wellness','chef.jpg',1],['Love Is a Daily Necessity','hero-table.jpg',1],['The House','kitchen-laugh.jpg',1],['Care Is the Standard','handwash.jpg',1],
+ ['Made for Your House','towels.jpg',1],['Good Things Grow Together','kitchen-laugh.jpg',1],['Garden to Table','citrus-salad.jpg',2],['The Future We\'re Growing','patio-sip.jpg',0]
+];
+
+/* ---- Partner interests ---- */
+const PARTNER_TYPES=['Wellness product brand','Manufacturer','Private-label supplier','Packaging company','Distribution partner','Wellness service provider','Educational institution','Community organization','Emerging entrepreneur'];
+
+/* ---- Mama Green Grow featured business (real; details pending from the founder) ---- */
+const GROW_FEATURE={name:'Factor Herbals',kicker:'Founding Grow partner · preview',
+ lead:'Factor Herbals is the first business we are growing together. This is a preview of what a Mama Green Grow page will look like for a founder: their story, their products, their campaign and a path onto our shelf.',
+ pending:'Founder story, products, photos and campaign details are being prepared with the Factor Herbals team. Nothing here is a live campaign, and no money is taken.'};
+const SOCIAL={instagram:''};
