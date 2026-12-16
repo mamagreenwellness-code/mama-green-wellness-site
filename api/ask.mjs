@@ -40,5 +40,5 @@ export default async function handler(req,res){
     if(!out.text)out.text="Let me get back to you on that. Leave your name and the best way to reach you, and someone from our team will follow up.",out.followup=out.followup||'your question';
     try{await insert('ask_logs',{question:clip(question,1500),answer:clip(out.text,4000),followup:!!out.followup,page:clip(String(body.page||''),200)})}catch(e){console.error('log failed',e.message)}
     return send(res,200,out);
-  }catch(e){console.error('ask failed',e.message);return send(res,502,{error:'Mama is unavailable right now'})}
+  }catch(e){console.error('ask failed',e.message);return send(res,502,{error:'Mama is unavailable right now',...(req.headers['x-mgw-debug']==='1'?{detail:String(e.message).slice(0,240)}:{})})}
 }
