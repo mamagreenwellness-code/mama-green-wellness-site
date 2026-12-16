@@ -27,3 +27,10 @@ create or replace view public.wellness_leads with (security_invoker = true) as
          data->>'role' as role, (data->>'average')::numeric as average, data->'scores' as scores, data#>'{profile,interest}' as interests,
          (data->>'consent')::boolean as consent
   from public.submissions where kind = 'Wellness Check';
+-- The website server writes with the project's publishable key: insert only, never read.
+drop policy if exists "website can add submissions" on public.submissions;
+create policy "website can add submissions" on public.submissions for insert to anon with check (char_length(kind) < 60);
+drop policy if exists "website can add ask logs" on public.ask_logs;
+create policy "website can add ask logs" on public.ask_logs for insert to anon with check (char_length(question) <= 2000);
+revoke select, update, delete on public.submissions, public.ask_logs from anon, authenticated;
+revoke all on public.wellness_leads from anon, authenticated;

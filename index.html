@@ -871,6 +871,77 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 .prof .chips button{border:1.5px solid rgba(255,255,255,.4);color:#fff;background:transparent;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}
 .prof .chips button.on{background:var(--lime);color:var(--forest);border-color:var(--lime)}
 .pc .im img.seal{position:absolute;inset:auto auto 10px 10px;width:64px;height:64px;object-fit:contain;z-index:3;opacity:1;transform:rotate(-8deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.pc .im img.seal{background:#FBF6E9;border-radius:50%;padding:2px}
+.seal-lg{background:#FBF6E9;border-radius:50%}
+/* ===== 12-16 completion ===== */
+.house{padding-top:70px}.house-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.house-c{position:relative;border-radius:22px;overflow:hidden;min-height:320px;display:flex;align-items:flex-end;color:#fff;text-decoration:none}
+.house-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}.house-c:hover img{transform:scale(1.05)}
+.house-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,40,28,.85))}
+.house-c div{position:relative;z-index:1;padding:22px}.house-c b{font:700 13px/1 var(--sans,Manrope);letter-spacing:.32em;color:#E0F391}.house-c p{margin-top:8px;font-size:15px;opacity:.95}
+.growing{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:#E0F391;border-radius:22px;padding:22px 26px;margin-top:30px}
+.growing h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,34px);color:#00674B;margin:4px 0}.growing .seal-lg{width:84px}
+.said-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.said-c{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06)}.said-c img{width:100%;aspect-ratio:4/3;object-fit:cover}.said-c>div{padding:18px}
+.said-c h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:6px 0 8px;line-height:1.15}.said-c p{color:var(--muted);font-size:15px;margin-bottom:10px}
+.said-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.said-cats .f{border:1.5px solid #00674B;border-radius:99px;padding:8px 14px;background:#fff;color:#00674B;font-weight:700;cursor:pointer}.said-cats .f.on{background:#00674B;color:#fff}
+.gg-band{position:relative;overflow:hidden;color:#fff;padding:90px 0;margin-top:20px}.gg-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.gg-band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,58,40,.92),rgba(0,58,40,.35))}.gg-band .wrap{position:relative;z-index:1;max-width:1200px}
+.gg-band h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1.02;max-width:640px;margin:10px 0}.gg-band p{max-width:460px;margin-bottom:20px;font-size:18px}
+.gg-hero,.svc-hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.gg-hero>img,.svc-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gg-hero::after,.svc-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,45,30,.88))}
+.gg-hero .wrap,.svc-hero .wrap{position:relative;z-index:1;padding-bottom:56px}.gg-hero h1,.svc-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,9vw,120px);line-height:.95;margin:8px 0 14px}
+.gg-hero p,.svc-hero p{max-width:620px;font-size:18px;margin-bottom:18px}
+.gg-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}.gg-s{background:#fff;border-radius:18px;overflow:hidden}.gg-s img{width:100%;aspect-ratio:1;object-fit:cover}.gg-s div{padding:16px}.gg-s b{color:#65B72E;font-weight:800}.gg-s h3{font-size:18px;margin:4px 0 6px}.gg-s p{font-size:14px;color:var(--muted)}
+.svc-blocks{display:grid;gap:50px;margin-top:60px}.svc-b{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}.svc-b.rev img{order:2}
+.svc-b img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:24px}.svc-b h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,54px);margin:6px 0 12px;color:#00674B}
+.svc-b ul{margin:14px 0 22px;padding-left:20px}.svc-b li{margin:6px 0}
+.crit{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.crit-n{color:#65B72E;font-size:14px;font-weight:800}
+.excl{overflow-x:auto;margin-top:20px}.excl table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:15px}
+.excl th,.excl td{text-align:left;padding:12px 14px;border-bottom:1px solid #eee;vertical-align:top}.excl th{background:#00674B;color:#fff;font-size:13px;letter-spacing:.04em}
+.pol{background:#fff;border-radius:16px;padding:18px 20px;margin-bottom:12px}.pol summary{font-weight:800;font-size:18px;cursor:pointer;color:#00674B}.pol p{margin-top:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 4px}.opts span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-right:4px}
+.opts a{border:1.5px solid #00674B;border-radius:99px;padding:8px 14px;color:#00674B;font-weight:700;text-decoration:none;font-size:14px}.opts a.on{background:#00674B;color:#fff}
+.pstory{margin-top:12px;font-size:17px}.ptag{font-family:var(--serif);font-style:italic;font-size:22px;color:#00674B;margin-top:8px}
+.essay .pull{font-family:var(--serif);font-size:clamp(24px,3vw,32px);line-height:1.2;color:#00674B;border-left:4px solid #E12B36;padding-left:18px;margin:24px 0}
+.fh-ph{position:relative;overflow:hidden}.fh-ph img{width:100%;height:100%;object-fit:cover}.fh-ph .fhm{position:absolute;left:20px;bottom:20px;width:70px;height:auto;background:#FAF9F5;border-radius:16px;padding:8px}
+.fh-pill{display:inline-block;font:800 11px/1 var(--sans,Manrope);letter-spacing:.18em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:99px;padding:7px 12px}
+@media(max-width:900px){.house-g,.said-g,.crit{grid-template-columns:1fr}.gg-steps{grid-template-columns:1fr 1fr}.svc-b{grid-template-columns:1fr;gap:18px}.svc-b.rev img{order:0}.growing{grid-template-columns:1fr;text-align:left}.house-c{min-height:240px}}
+/* ---- Factor Herbals campaign (scoped palette) ---- */
+.fh{--ob:#181A18;--po:#FAF9F5;--bg:#345B43;--st:#D8D8D0;--sa:#A8B6A1;background:var(--po);color:var(--ob);font-family:var(--sans,Manrope),sans-serif}
+.fh h1,.fh h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}.fh h2{font-size:clamp(34px,5vw,64px);line-height:1.02;margin:10px 0 20px}.fh h2 em{color:var(--bg)}
+.fh-w{max-width:1180px;margin:0 auto;padding:0 22px}.fh-sec{padding:100px 0}.fh-two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.fh-eb{font:800 12px/1 var(--sans,Manrope);letter-spacing:.24em;text-transform:uppercase;color:var(--bg)}
+.fh-hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:var(--po)}
+.fh-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}.fh-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(250,249,245,.92) 25%,rgba(250,249,245,.5) 75%)}
+.fh-in{position:relative;z-index:1;padding:110px 22px 80px;max-width:820px}.fh-back{position:absolute;top:28px;left:22px;color:var(--ob);font-weight:700;text-decoration:none;font-size:14px}
+.fh-pre{font:800 12px/1 var(--sans,Manrope);letter-spacing:.3em;text-transform:uppercase;color:var(--bg)}.fh-logo{width:120px;margin:26px auto 12px;display:block;animation:fhIn 1.2s ease both}
+.fh-hero h1{font-family:var(--sans,Manrope);font-weight:800;font-size:clamp(52px,10vw,124px);letter-spacing:.06em;line-height:.9;color:var(--ob)}.fh-hero h1 span{display:block;font-size:.28em;letter-spacing:.9em;font-weight:700;margin-top:14px;padding-left:.9em;color:var(--bg)}
+.fh-slogan{font:600 13px/1.4 var(--sans,Manrope);letter-spacing:.24em;text-transform:uppercase;margin:26px 0 10px}.fh-sub{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);margin-bottom:20px}
+.fh-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.fh-btn{display:inline-block;background:var(--ob);color:var(--po);border:1.5px solid var(--ob);border-radius:99px;padding:15px 26px;font-weight:800;text-decoration:none;letter-spacing:.04em;cursor:pointer;font-size:15px;transition:transform .2s,background .2s}.fh-btn:hover{transform:translateY(-2px);background:var(--bg);border-color:var(--bg)}
+.fh-btn.ghost{background:transparent;color:var(--ob)}.fh-body p{font-size:19px;line-height:1.6;margin-bottom:16px}
+.fh-dna{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--st);border:1px solid var(--st);margin-top:60px}.fh-dna div{background:var(--po);padding:22px}.fh-dna dt{font:800 11px/1 var(--sans,Manrope);letter-spacing:.2em;text-transform:uppercase;color:var(--bg);margin-bottom:10px}.fh-dna dd{margin:0;font-size:16px}
+.fh-founder{background:#fff}.fh-slot{aspect-ratio:4/5;background:var(--st);border-radius:4px;display:grid;place-items:center;text-align:center}.fh-slot img{width:90px;opacity:.6}.fh-slot p{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.fh-founder p{font-size:18px;line-height:1.6;margin-bottom:14px}.fh-video{display:flex;gap:16px;align-items:center;border:1px solid var(--st);padding:18px;margin-top:20px}.fh-video span{width:52px;height:52px;border-radius:50%;background:var(--ob);color:var(--po);display:grid;place-items:center}.fh-video small{display:block;color:#666}
+.fh-dark{background:var(--ob);color:var(--po)}.fh-dark h2 em,.fh-dark .fh-eb{color:var(--sa)}.fh-dark .fh-btn{background:var(--po);color:var(--ob);border-color:var(--po)}
+.fh-mani{text-align:center;padding:140px 0}.mani{font-family:var(--serif);font-size:clamp(30px,5vw,64px);line-height:1.1;margin:18px 0;opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s}.mani.in{opacity:1;transform:none}
+.mani.plus{font-family:var(--sans,Manrope);font-weight:200;font-size:clamp(80px,14vw,180px);color:var(--sa);line-height:.8}.mani.brand{font-family:var(--sans,Manrope);font-weight:800;letter-spacing:.2em;font-size:clamp(28px,4vw,46px);margin-top:70px}.mani.sl{font-family:var(--sans,Manrope);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--sa)}
+.fh-lede{font-size:19px;max-width:680px;line-height:1.6}.fh-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0 30px}.fh-stages div{border-top:3px solid var(--bg);padding-top:16px}.fh-stages small{font-weight:800;color:var(--bg);letter-spacing:.1em}.fh-stages b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;margin:6px 0}
+.fh-fine{font-size:13px;color:#555;margin-top:16px;max-width:760px}.fh-dark .fh-fine{color:var(--sa)}
+.fh-stone{background:var(--st)}.fh-prods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}.fh-prods div{background:var(--po);padding:24px;min-height:280px;display:flex;flex-direction:column}.fh-prods img{width:54px;margin:40px 0 auto;opacity:.85}.fh-prods h3{font-family:var(--serif);font-weight:400;font-size:28px;margin-top:24px}.fh-prods p{color:#555}.fh-prods .fh-pill{align-self:flex-start;color:var(--bg)}
+.fh-time{list-style:none;padding:0;margin:0}.fh-time li{border-left:2px solid var(--st);padding:0 0 26px 24px;position:relative}.fh-time li::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--st)}.fh-time li.now::before{background:var(--bg)}.fh-time small{font-weight:800;color:var(--bg)}.fh-time b{display:block;font-size:20px;margin:2px 0}
+.fh-sec p{margin-bottom:12px}.fh-stories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}.fh-stories article{background:var(--po);padding:20px}.fh-stories img,.fh-ph-s{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:grid;place-items:center;font-size:60px;color:var(--sa);margin-bottom:14px}.fh-stories small{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:var(--bg)}.fh-stories h3{font-size:19px;margin:6px 0}
+.fh-form{display:grid;gap:14px}.fh-form label{display:grid;gap:6px;font-weight:700;font-size:14px}.fh-form input[type=text],.fh-form input:not([type]),.fh-form input[type=email]{background:transparent;border:0;border-bottom:1.5px solid var(--sa);color:var(--po);padding:12px 0;font-size:17px;outline:none}.fh-form input:focus{border-color:var(--po)}
+.fh-form fieldset{border:0;padding:0;margin:6px 0;display:grid;gap:8px}.fh-form legend{font-weight:700;font-size:14px;margin-bottom:8px}.fh-form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}.fh-form .chk input{margin-top:3px;accent-color:var(--sa)}.fh-form .hp{position:absolute;left:-9999px}
+.fh-out{min-height:20px;font-size:16px}.fh-grow{text-align:center}.fh-grow p{font-size:19px;margin-bottom:24px}.fh-legal{text-align:center;font-size:12px;color:#666;padding:0 22px 40px}
+@keyframes fhIn{from{opacity:0;transform:scale(.8) rotate(-8deg)}to{opacity:1;transform:none}}
+@media(max-width:900px){.fh-two{grid-template-columns:1fr;gap:30px}.fh-dna{grid-template-columns:1fr 1fr}.fh-stages,.fh-prods,.fh-stories{grid-template-columns:1fr 1fr}.fh-sec{padding:70px 0}.fh-hero h1 span{letter-spacing:.5em;padding-left:.5em}}
+@media(max-width:520px){.fh-dna,.fh-stages,.fh-prods,.fh-stories,.gg-steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mani{opacity:1;transform:none;transition:none}.fh-logo{animation:none}}
+.grow-feature .fh-ph{min-height:280px}.grow-feature .fh-ph>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grow-feature .fh-ph img.fhm{position:absolute;inset:auto auto 16px 16px;width:72px;height:auto;object-fit:contain;background:#FAF9F5;border-radius:16px;padding:8px}
+.fh-wide{margin:40px 0 0}.fh-wide img{width:100%;aspect-ratio:21/9;object-fit:cover}.fh-wide figcaption{font-size:12px;color:#666;margin-top:6px}@media(max-width:700px){.fh-wide img{aspect-ratio:4/3}}
 
 </style>
 </head>
@@ -944,36 +1015,38 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
       <div class="side hero-wheel" id="heroWheel" aria-hidden="true"></div>
     </div>
   </div>
-  <div class="marq" aria-hidden="true"><div><span>Love Is a Daily Necessity</span><span>Eat Greens, Like Mama Would</span><span>Live Everyday Whole</span><span>Care Is the Standard</span><span>Go Green, Like Mama Would</span><span>Love Is a Daily Necessity</span><span>Eat Greens, Like Mama Would</span><span>Live Everyday Whole</span><span>Care Is the Standard</span><span>Go Green, Like Mama Would</span></div></div>
+  <div class="marq" aria-hidden="true"><div><span>Love Is a Daily Necessity</span><span>Eat Clean, Like Mama Would</span><span>Live Everyday Whole</span><span>Care Is the Standard</span><span>Go Green, Like Mama Would</span><span>Season With Love, Like Mama Would</span><span>Love Is a Daily Necessity</span><span>Eat Clean, Like Mama Would</span><span>Live Everyday Whole</span><span>Care Is the Standard</span><span>Go Green, Like Mama Would</span><span>Season With Love, Like Mama Would</span></div></div>
+  <section class="chap house"><div class="wrap"><div class="chap-no rv"><b>&#9829;</b><i></i>The House of Mama Green</div><h2 class="big rv">Honor the roots. Elevate the route. <em>Nourish the future.</em></h2><p class="lede rv">One home for the whole you. Come as you are: nobody is judged for where they start. We welcome, educate, support and grow together.</p><div class="house-g" id="houseG"></div></div></section>
 
   <section class="chap"><div class="wrap">
     <div class="chap-no rv"><b>01</b><i></i>The marketplace · coming soon</div>
     <div class="shelf-head"><h2 class="big rv">A wellness marketplace <em>for your whole home.</em></h2>
-    <p class="lede rv">Pantry staples, kitchen tools, body care and household goods, each checked against the Mama Standard before it reaches the shelf. Opening soon. Get on the list for first access.</p></div>
+    <p class="lede rv">Whole living essentials for body, home and earth: signature seasonings from the Mama Green Pantry, the Mama Green Reset juice programs, reusable lifestyle goods, and carefully chosen brands. Every product earns its place through Mama Green Approved. Opening soon.</p></div>
   </div>
   <div class="roomrow" id="deptRow"></div>
-  <div class="wrap" style="margin-top:34px"><div class="shelf-head"><h3 class="serif" style="font-size:30px;font-weight:400">A first look at the shelf</h3><a class="link" href="#/shop">See everything →</a></div></div>
+  <div class="wrap" style="margin-top:34px"><div class="shelf-head"><h3 class="serif" style="font-size:30px;font-weight:400">The first collections</h3><a class="link" href="#/shop">See everything →</a></div></div>
   <div class="prow" id="homeRow"></div>
+  <div class="wrap"><div class="growing rv" id="growing"></div></div>
   <div class="wrap"><div class="waitlist rv">
-    <img class="seal-lg" src="img/seal.svg" alt="Mama Green Kitchen, coming soon seal">
-    <div><h3>Be first when the shop opens.</h3><p>VIP early access, launch offers and Mama Notes. No spam, unsubscribe anytime.</p>
+    <img class="seal-lg" src="img/seal-official.svg" alt="Mama Green Wellness seal">
+    <div><h3>Be first when the shop opens.</h3><p>The Mama Green newsletter: early access, launch offers and Mama Said. No spam, unsubscribe anytime.</p>
     <form class="circle" id="circleForm"><label class="sr" for="ce">Email</label><input id="ce" type="email" placeholder="you@email.com" required autocomplete="email"><button class="btn btn-dark">Join the list</button></form><p class="msg" id="circleMsg" role="status"></p></div>
   </div></div>
   </section>
 
-  <section class="ed dark"><div class="ph"><img src="img/patio-sip.jpg" alt="A woman enjoying a fresh red juice on a sunny Atlanta patio" loading="lazy" data-par=".06"></div><div class="tx">
+  <section class="ed dark"><div class="ph"><img src="img/hf-juice-reset.jpg" alt="Six cold-pressed juices on a sunlit counter with kale, ginger and lemon" loading="lazy" data-par=".06"></div><div class="tx">
     <div class="chap-no rv" style="color:var(--lime)"><b style="color:var(--lime)">02</b><i></i>Mama Green Kitchen</div>
-    <h2 class="big rv">Juice cleanses and meal prep, <em>made with love.</em></h2>
-    <p class="lede rv" style="margin-top:18px">Cold-pressed juices with no added sugar and weekly plant-based meal prep, handcrafted in Atlanta by our founder's kitchen. Busy week? Let Mama feed you.</p>
+    <h2 class="big rv">Juice resets, meal prep and catering, <em>made with love.</em></h2>
+    <p class="lede rv" style="margin-top:18px">Cold-pressed juices with no added sugar, personalized plant-forward meal prep, and private catering, handcrafted in Atlanta by our founder's kitchen. Busy week? Let Mama feed you.</p>
     <div class="svc-mini rv" id="homeSvc"></div>
-    <div class="next rv"><a class="btn btn-lime" href="#/consult">Request a consultation</a><a class="btn btn-line" href="#/provider/mama-green-kitchen" style="color:var(--cream)">See the services</a></div>
-    <p class="fine rv" style="opacity:.75;margin-top:14px">Programs, pricing and delivery area are being finalized. Ask about a cleanse before starting if you are pregnant, on medication or managing a health condition.</p>
+    <div class="next rv"><a class="btn btn-lime" href="#/services">Plan a meal prep or catering</a><a class="btn btn-line" href="#/shop/reset" style="color:var(--cream)">See the Juice Resets</a></div>
+    <p class="fine rv" style="opacity:.75;margin-top:14px">Programs, pricing and delivery area are being finalized. Ask your doctor before a juice reset if you are pregnant, on medication or managing a health condition.</p>
   </div></section>
 
   <section class="ed"><div class="ph"><img src="img/chef.jpg" alt="Empress Satis, founder of Mama Green Wellness, in her kitchen" loading="lazy"></div><div class="tx" style="background:var(--paper)">
     <div class="chap-no rv"><b>03</b><i></i>Meet the founder</div>
     <h2 class="big rv">Empress Satis, <em>the heart of Mama Green.</em></h2>
-    <p class="lede rv" style="margin-top:18px">She didn't start cooking until she moved out at nineteen. Her first meal from scratch brought her family to the table. That love became Mama Green Kitchen, and now Mama Green Wellness.</p>
+    <p class="lede rv" style="margin-top:18px">Roots in Mississippi and Louisiana, raised in California. She watched her mother choose a different route, and she elevated it. Her daughter became her first student in what she calls her school of remembering.</p>
     <blockquote class="rv">“I want people to say it felt like love on a plate.”<cite>Empress Satis, founder</cite></blockquote>
     <div class="next rv"><a class="btn btn-dark" href="#/story">Read her story</a></div>
   </div></section>
@@ -983,7 +1056,9 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
     <div class="grow-feature rv" id="homeGrow"></div>
   </div></section>
 
-  <section class="chap" style="padding-top:0"><div class="wrap duo">
+  <section class="chap said-home"><div class="wrap"><div class="chap-no rv"><b>05</b><i></i>Mama Said</div><div class="shelf-head"><h2 class="big rv">Seeds for <em>thought.</em></h2><a class="link" href="#/said">Read Mama Said →</a></div><div class="said-g" id="homeSaid"></div></div></section>
+  <section class="gg-band"><img src="img/tote-3.jpg" alt="" loading="lazy"><div class="wrap"><div class="eyebrow" style="color:var(--lime)">GO GREEN</div><h2>Small choices can cultivate <em>meaningful change.</em></h2><p>Not perfection. Consciousness. Start wherever you are.</p><a class="btn btn-lime" href="#/gogreen">Choose greener</a></div></section>
+  <section class="chap" style="padding-top:60px"><div class="wrap duo">
     <div class="b p"><h3>Bring Mama Green <em>to your business.</em></h3><p style="opacity:.9">Brands, makers, suppliers, providers and community partners.</p><p style="margin-top:18px"><a class="btn btn-lime" href="#/partner">Partner with Mama</a></p></div>
     <div class="b ic" id="socialCard"><h3>Questions? Ask Mama.</h3><p>Our AI helper is here around the clock. If she doesn't know, she'll get a real person to follow up.</p><p style="margin-top:18px"><button class="btn btn-dark" data-ask="">Ask Mama</button></p></div>
   </div></section>
@@ -991,12 +1066,12 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 
 <!-- ================= CONSULTATION ================= -->
 <section class="view" data-view="consult"><div class="wrap" style="max-width:760px">
-  <div class="pagehead"><div class="eyebrow">Mama Green Kitchen</div><h1>Let's talk about <em>your table.</em></h1><p class="lede">Juice cleanses, weekly meal prep, catering questions or something else. Tell us a little and a real person from our team will follow up.</p></div>
+  <div class="pagehead"><div class="eyebrow">Free Wellness Check call · Mama Green Kitchen</div><h1>Let's talk about <em>your table.</em></h1><p class="lede">Book a short call about your Wellness Check, juice resets, weekly meal prep or anything else. Tell us a little and a real person from our team will reach out to schedule.</p><p id="calLink"></p></div>
   <form class="form" id="consultForm">
     <label>First and last name<input name="name" required autocomplete="name"></label>
     <label>Email<input name="email" type="email" required autocomplete="email"></label>
-    <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
-    <label>I'm interested in<select name="interest"><option>Juice cleanse</option><option>Weekly meal prep</option><option>Fresh juices</option><option>The marketplace</option><option>Partnering</option><option>Something else</option></select></label>
+    <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+    <label>I'm interested in<select name="interest"><option>Wellness Check call</option><option>Juice reset</option><option>Weekly meal prep</option><option>Fresh juices</option><option>The marketplace</option><option>Partnering</option><option>Something else</option></select></label>
     <label class="full">How can we help?<textarea name="message" rows="4" placeholder="Tell us what you're looking for."></textarea></label>
     <label class="full chk"><input type="checkbox" name="consent" required><span>Mama Green Wellness may contact me about this request. I can opt out anytime.</span></label>
     <div class="full"><button class="btn btn-dark">Send my request</button></div>
@@ -1065,9 +1140,13 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 
 <!-- ================= STANDARD ================= -->
 <section class="view" data-view="standard"><div class="wrap" style="padding-bottom:40px">
-  <div class="pagehead"><h1>The Mama <em>Standard.</em></h1><p class="lede" style="margin-top:14px">Before anything reaches the shelf, we ask three questions: is it good for the body, does it make sense in a real home, and does it respect the earth? Here is how a product moves through review.</p></div>
+  <div class="pagehead"><div class="eyebrow">Our standard · its foundation is CARE</div><h1>Mama Green <em>Approved.</em></h1><p class="lede" style="margin-top:14px">Mama Green Approved is our own product evaluation and selection standard. We believe companies should show real care for their customers, their ingredients, how they make things, how open they are and what they leave behind. If a product does not show enough care, it does not earn the name.</p><p class="note-box" style="margin-top:16px"><b>An internal standard, not a certification.</b> Mama Green Approved is not a third-party certification. It means our founder has signed off on that exact product. No product has earned it yet.</p></div>
+  <h2 class="big" style="font-size:clamp(30px,4vw,48px);margin-top:20px">How a product <em>moves through review</em></h2>
   <div class="path" id="stdPath"></div>
   <div class="grid3" style="margin-top:40px" id="stdStatus"></div>
+  <h2 class="big" style="font-size:clamp(30px,4vw,48px);margin-top:60px">The nine questions <em>of CARE</em></h2><div class="crit" id="critG"></div>
+  <h2 class="big" style="font-size:clamp(30px,4vw,48px);margin-top:60px">Proposed exclusion list <em>(draft)</em></h2><p class="lede" style="margin-top:10px">Benchmarked against established conscious-retail standards, including Grove Collaborative's published ingredient and sustainability standards. Each restriction must rest on credible evidence and fit the product category. Natural does not automatically mean safe, and this list is not final.</p>
+  <div class="excl" id="exclT"></div><p class="fine" style="margin-top:10px">Proposed for internal review by Mama Green Wellness. Not yet adopted. Sources: IARC, U.S. FDA, EU cosmetics and food-contact regulations, U.S. state PFAS laws; each line to be verified with a qualified reviewer before adoption.</p>
   <div class="note-box" style="margin-top:24px">We never invent certifications, reviews or approvals. A certification is shown as <b>brand-stated</b> until we have reviewed the certificate ourselves.</div>
 </div></section>
 
@@ -1102,18 +1181,78 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 </div></section>
 <section class="view" data-view="provider"><div id="provWrap"></div></section>
 
+<!-- ================= KITCHEN SERVICES ================= -->
+<section class="view" data-view="services">
+  <div class="svc-hero"><img src="img/hf-meal-prep.jpg" alt="Eight glass containers of colorful plant-forward meals" data-par=".05"><div class="wrap"><div class="eyebrow" style="color:var(--lime)">Mama Green Kitchen · by consultation</div><h1>Let Mama <em>feed you.</em></h1><p>Personalized meal prep and private catering, planned with you, prepared with love in Atlanta.</p><a class="btn btn-lime" href="#inq" id="toInq">Start an inquiry</a></div></div>
+  <div class="wrap"><div class="svc-blocks" id="svcBlocks"></div>
+  <div class="panel" style="margin:50px 0 60px" id="inq"><div class="eyebrow">Service inquiry</div><h2 class="serif" style="font-size:clamp(30px,4vw,44px);font-weight:400;margin:6px 0 6px">Tell us about <em>your table.</em></h2><p style="color:var(--muted);margin-bottom:18px">A real person from Mama Green Kitchen will reach out to talk through menus, dates and pricing. Nothing is booked or charged until you confirm.</p>
+  <form class="form" id="svcForm">
+    <label>First and last name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+    <label>Service<select name="service" id="svcSel"><option>Personalized Meal Prep</option><option>Private Catering</option><option>Juice Reset</option><option>Not sure yet</option></select></label>
+    <label>Preferred date(s)<input name="dates" placeholder="e.g. weekly starting Jan 5, or Feb 14 evening"></label>
+    <label>Number of guests or meals<input name="count" inputmode="numeric" placeholder="e.g. 10 meals a week, or 40 guests"></label>
+    <label class="full">Dietary preferences and allergies<input name="diet" placeholder="e.g. vegan, no nuts, gluten-free, no restrictions"></label>
+    <label class="full">Anything else we should know?<textarea name="requirements" rows="3" placeholder="Location, budget range, occasion, pickup or delivery…"></textarea></label>
+    <label class="full chk"><input type="checkbox" name="consent" required><span>Mama Green Wellness may contact me by phone, text or email about this inquiry. I can opt out anytime.</span></label>
+    <div class="full"><button class="btn btn-dark">Send my inquiry</button></div>
+  </form><div class="formout" id="svcOut"></div></div></div>
+</section>
+
+<!-- ================= MAMA SAID ================= -->
+<section class="view" data-view="said"><div class="wrap" style="padding-bottom:60px">
+  <div class="pagehead"><div class="eyebrow">The editorial voice of Mama Green Wellness</div><h1>Mama <em>Said.</em></h1><p class="lede" style="margin-top:14px">Founder reflections, recipes, generational wisdom and everyday conscious living. Warm, knowledgeable and evidence-informed. Seeds for thought, never fear.</p></div>
+  <div class="said-cats" id="saidCats"></div>
+  <div class="said-g big" id="saidG"></div>
+  <div class="waitlist" style="margin-top:40px"><img class="seal-lg" src="img/seal-official.svg" alt="Mama Green Wellness seal"><div><h3>Get Mama Said in your inbox.</h3><p>New stories, recipes and early access. Unsubscribe anytime.</p><a class="btn btn-dark" href="#/contact">Join the newsletter</a></div></div>
+</div></section>
+
+<!-- ================= GO GREEN ================= -->
+<section class="view" data-view="gogreen">
+  <div class="gg-hero"><img src="img/hf-hero-mother-daughter.jpg" alt="A mother and daughter washing and chopping fresh greens in a sunlit kitchen" data-par=".05"><div class="wrap"><div class="eyebrow" style="color:var(--lime)">The Mama Green movement</div><h1>GO GREEN.</h1><p>Green is love, life, nature, nourishment, prosperity and renewal. It is a philosophy of living. Going green is our invitation to live with more intention: about what we eat, what we put on our bodies, what we bring into our homes and what we leave for the Earth.</p></div></div>
+  <div class="wrap" style="padding-bottom:60px"><h2 class="big" style="margin-top:60px">Start wherever <em>you are.</em></h2><p class="lede" style="margin-top:10px">The goal is not simply a longer life. It is your most optimal state of well-being, lived on purpose. Small choices cultivate meaningful change.</p>
+  <div class="gg-steps" id="ggSteps"></div>
+  <div class="duo" style="margin-top:50px"><div class="b p"><h3>Take the <em>Wellness Check.</em></h3><p style="opacity:.9">Eight areas of your life, one honest snapshot and two small steps for this week.</p><p style="margin-top:18px"><a class="btn btn-lime" href="#/assessment">Start now</a></p></div><div class="b ic"><h3>Carry the message.</h3><p>Reusable totes from the Mama Green Lifestyle collection.</p><p style="margin-top:18px"><a class="btn btn-dark" href="#/shop/lifestyle">See the totes</a></p></div></div></div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="view" data-view="contact"><div class="wrap" style="max-width:860px;padding-bottom:60px">
+  <div class="pagehead"><div class="eyebrow">Atlanta, Georgia</div><h1>Say hello to <em>Mama.</em></h1><p class="lede" style="margin-top:12px">Questions, orders, press or partnerships: send us a note and a real person will get back to you. For meal prep and catering, use the <a class="link" href="#/services">service inquiry</a>.</p><p id="igLine" style="margin-top:12px"></p></div>
+  <form class="form panel" id="contactForm">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Topic<select name="topic"><option>General question</option><option>Mama Green Kitchen</option><option>Marketplace</option><option>Partnerships</option><option>Press</option></select></label>
+    <label class="full">Message<textarea name="message" rows="4" required></textarea></label>
+    <label class="full chk"><input type="checkbox" name="newsletter"><span>Also send me the Mama Green newsletter.</span></label>
+    <div class="full"><button class="btn btn-dark">Send message</button></div>
+  </form><div class="formout" id="contactOut"></div>
+  <div class="waitlist" style="margin-top:30px"><img class="seal-lg" src="img/seal-official.svg" alt="Mama Green Wellness seal"><div><h3>The Mama Green newsletter</h3><p>Early access, launch offers and Mama Said. Unsubscribe anytime.</p><form class="circle" id="newsForm"><label class="sr" for="ne">Email</label><input id="ne" type="email" placeholder="you@email.com" required autocomplete="email"><button class="btn btn-dark">Subscribe</button></form><p class="msg" id="newsMsg" role="status"></p></div></div>
+</div></section>
+
+<!-- ================= POLICIES ================= -->
+<section class="view" data-view="policies"><div class="wrap" style="max-width:860px;padding-bottom:60px">
+  <div class="pagehead"><h1>Policies</h1><p class="lede" style="margin-top:12px">Plain-language drafts. They will be reviewed by counsel before the marketplace opens.</p></div>
+  <div id="polG"></div>
+</div></section>
+
 <!-- ================= STORY ================= -->
 <section class="view" data-view="story"><div class="wrap" style="padding-bottom:40px">
-  <div class="banner"><svg class="deco" style="left:-30px;top:-20px" viewBox="0 0 64 64" id="decoA"></svg><svg class="deco" style="right:-20px;bottom:-30px" viewBox="0 0 64 64" id="decoB"></svg><div class="eyebrow">The woman behind the wellness</div><h1>From Mama's table.</h1></div>
+  <div class="banner"><svg class="deco" style="left:-30px;top:-20px" viewBox="0 0 64 64" id="decoA"></svg><svg class="deco" style="right:-20px;bottom:-30px" viewBox="0 0 64 64" id="decoB"></svg><div class="eyebrow">The woman behind the wellness</div><h1>Honor the roots. Elevate the route.</h1></div>
   <div class="essay">
     <div>
-      <p class="drop">Empress Satis grew up in the microwave era, around some of the best Southern cooks she knew, but her granny told her to stay out of the kitchen. She didn't start cooking until she moved out at nineteen.</p>
+      <p class="drop">Mama Green is Empress Satis. Her family roots run through Mississippi and Louisiana, and she was raised in California. Her wellness journey began by watching her mother choose a different route: alternative deodorants, toothpaste, soaps and everyday essentials, small changes that planted the seeds of a larger philosophy.</p>
+      <p>Her family's experiences with breast cancer led her to look more deeply at nourishment, traditional knowledge and holistic living. When she became a mother, she brought what she learned into her own home. Her daughter became her first student in what she calls her school of remembering.</p>
+      <p class="pull">Her mother chose a different route. Mama Green elevated the route. The next generation inherits a new standard.</p>
+      <p>She grew up in the microwave era, around some of the best Southern cooks she knew, but her granny told her to stay out of the kitchen. She didn't start cooking until she moved out at nineteen.</p>
       <p>The first meal she remembers cooking from scratch brought her family together. In her words, a home-cooked meal from the heart truly brings peace. That feeling became Mama Green Kitchen: plant-based food and cold-pressed juices made in Atlanta with ancestral flavor and a lot of love.</p>
       <p>The juices started with one question. After learning what was really in store-bought apple juice, she made her own, the Electric Apple, and kept going. Her favorite today is the Vacay, tropical fruit sweetened with dates. “Everyone wants a vacay without the hidden fees.”</p>
+      <p>Mama Green is not confined to an age or a stereotype. She nurtures, educates, cultivates and leads by example. We honor our roots without carrying forward every habit, and we respect ancestral wisdom while embracing modern knowledge.</p>
       <p>To her, the name means divine feminine nourishment, Mother Earth's wisdom, and love. Mama Green Wellness carries that care from the kitchen into the whole home, with one promise on every shelf: care is the standard.</p>
       <div class="next"><a class="btn btn-dark" href="#/provider/mama-green-kitchen">Visit Mama Green Kitchen</a><button class="btn btn-line" data-ask="Tell me Mama Green's story.">Ask Mama about it</button></div>
     </div>
-    <div><figure class="fig"><img src="img/chef.jpg" alt="Empress Satis in her kitchen" loading="lazy"><figcaption>Fig. A, Empress Satis, founder.</figcaption></figure><figure class="fig" style="margin-top:24px"><img src="img/patio-sip.jpg" alt="A cold-pressed juice on the patio" loading="lazy"><figcaption>Fig. B, where it started: the juices.</figcaption></figure></div>
+    <div><figure class="fig"><img src="img/chef.jpg" alt="Empress Satis in her kitchen" loading="lazy"><figcaption>Fig. A, Empress Satis, founder.</figcaption></figure><figure class="fig" style="margin-top:24px"><img src="img/hf-generations.jpg" alt="Three generations of women laughing together at a sunlit table" loading="lazy"><figcaption>Fig. B, generational wellness. Campaign imagery.</figcaption></figure></div>
   </div>
 </div></section>
 
@@ -1121,12 +1260,12 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 
 <footer class="ft"><div class="wrap">
   <div class="g">
-    <div><img src="img/orchard-reverse.svg" alt="Mama Green Wellness"><p class="tag">Love is a daily necessity.</p><p style="opacity:.85;max-width:320px;margin-top:8px">Nourishing families, inspiring whole living and caring for generations, like Mama would.</p></div>
-    <div><h4>Shop</h4><a href="#/shop">Quick Shop</a><a href="#/guided">Guided</a><a href="#/voice">Mama's Voice</a><a href="#/full">Full Home</a><a href="#/box">Build a Box</a></div>
-    <div><h4>Mama</h4><a href="#/myhome">My Home</a><a href="#/assessment">Wellness Check</a><a href="#/standard">The Mama Standard</a><a href="#/story">Our story</a><a href="#/providers">Providers</a></div>
-    <div><h4>Together</h4><a href="#/grow">Mama Green Grow</a><a href="#/partner">Partner with Mama</a><a href="#/present">Expo presentation</a></div>
+    <div><img src="img/orchard-reverse.svg" alt="Mama Green Wellness"><p class="tag">Love is a daily necessity.</p><p style="opacity:.85;max-width:320px;margin-top:8px">Nourish your family, like Mama would. Care Is the Standard. Live Everyday Whole.</p><p style="margin-top:14px"><a href="#/contact" class="btn btn-lime">Contact & newsletter</a></p></div>
+    <div><h4>Shop</h4><a href="#/shop">Marketplace</a><a href="#/shop/pantry">Mama Green Pantry</a><a href="#/shop/reset">Mama Green Reset</a><a href="#/shop/lifestyle">Lifestyle</a><a href="#/box">My Box</a><a href="#/services">Meal Prep & Catering</a></div>
+    <div><h4>Mama</h4><a href="#/assessment">Wellness Check</a><a href="#/standard">Mama Green Approved</a><a href="#/said">Mama Said</a><a href="#/gogreen">Go Green</a><a href="#/story">Our story</a><a href="#/myhome">My Home</a></div>
+    <div><h4>Together</h4><a href="#/grow">Mama Green Grow</a><a href="#/grow/factor-herbals">Factor Herbals</a><a href="#/partner">Partner with Mama</a><a href="#/contact">Contact</a><a href="#/policies">Policies</a></div>
   </div>
-  <div class="base"><span>© 2026 Mama Green Wellness LLC · Atlanta, GA</span><span>Expo preview. Not a store yet: nothing here is for sale, and forms are not connected. Brand list prices are shown for reference only. Nothing on this site is medical advice.</span></div>
+  <div class="base"><span>© 2026 Mama Green Wellness LLC · Atlanta, GA</span><span id="ftNote">Not a store yet: nothing here is for sale and no payments are taken. Brand list prices are shown for reference only. Nothing on this site is medical advice. <a href="#/policies">Policies</a></span></div>
 </div></footer>
 
 <nav class="bnav" id="bnav" aria-label="Quick navigation"></nav>
@@ -1277,10 +1416,10 @@ const NOTES=[
 
 /* ---- Mama Green Kitchen: provider profile (reusable template) ---- */
 const PROVIDERS=[
- {id:'mama-green-kitchen',name:'Mama Green Kitchen',type:'Plant-based kitchen · juice cleanses · meal prep',city:'Atlanta, GA',img:'patio-sip.jpg',hero:'kitchen-laugh.jpg',founder:'Empress Satis',verified:false,
-  lead:'Cold-pressed juices, juice cleanses and plant-based meal prep from the kitchen where Mama Green began.',
+ {id:'mama-green-kitchen',name:'Mama Green Kitchen',type:'Plant-based kitchen · juice resets · meal prep',city:'Atlanta, GA',img:'patio-sip.jpg',hero:'kitchen-laugh.jpg',founder:'Empress Satis',verified:false,
+  lead:'Cold-pressed juices, juice resets and plant-based meal prep from the kitchen where Mama Green began.',
   services:[
-   {n:'Juice cleanses',d:'Guided cleanse days built from Mama\'s cold-pressed juices. Programs, lengths and pricing to be announced.',ico:'drinks'},
+   {n:'Juice resets',d:'Guided cleanse days built from Mama\'s cold-pressed juices. Programs, lengths and pricing to be announced.',ico:'drinks'},
    {n:'Meal prep',d:'Weekly plant-based meal prep for individuals and families. Menus and delivery area to be announced.',ico:'kitchen'},
    {n:'Fresh juices',d:'Cold-pressed, no added sugar, handcrafted in small batches in Atlanta.',ico:'pantry'}],
   juices:[{n:'Electric Apple',d:'The first one. Made after she found out what was really in store-bought apple juice.'},{n:'Vacay',d:'Tropical fruits sweetened with dates. "A vacay without the hidden fees."'}],
@@ -1322,6 +1461,138 @@ const GROW_FEATURE={name:'Factor Herbals',kicker:'Founding Grow partner · previ
  lead:'Factor Herbals is the first business we are growing together. This is a preview of what a Mama Green Grow page will look like for a founder: their story, their products, their campaign and a path onto our shelf.',
  pending:'Founder story, products, photos and campaign details are being prepared with the Factor Herbals team. Nothing here is a live campaign, and no money is taken.'};
 const SOCIAL={instagram:''};
+const CALENDLY=''; /* paste the Calendly booking link here */
+const BOOK_URL=()=>CALENDLY||'#/consult';
+
+/* =====================================================================
+   WEBSITE COMPLETION (12-16 directive): new departments, products,
+   services, standards, editorial, Factor Herbals campaign.
+   Rule: no invented ingredients, weights, prices, certifications or
+   health outcomes. Unconfirmed details read "To be confirmed" and live
+   in the admin fields below until the business fills them in.
+   ===================================================================== */
+DEPTS.pantry.img='hf-seasonings.jpg';
+DEPTS.pantry.line='Signature seasonings, teas, beans and the staples for plant-forward cooking.';
+Object.assign(DEPTS,{
+ reset:{name:'Mama Green Reset',ico:'drinks',line:'One, two and three-day juice resets from Mama Green Kitchen.',img:'hf-juice-reset.jpg'},
+ lifestyle:{name:'Lifestyle',ico:'box',line:'Reusable goods that carry the message wherever you go.',img:'tote-1.jpg'}
+});
+const TBC='To be confirmed before publication.';
+const SEASON=(id,name,variant,short,story,line,pairs)=>r({id,brand:'Mama Green Pantry',name,variant,dept:'pantry',cat:'Signature Seasonings',img:'hf-seasonings.jpg',pack:'jar',c1:'#00674B',c2:'#E0F391',
+ short,story,tagline:line,pairs,ingredients:'The full ingredient list will be published from the final approved label.',usage:'Perfect for '+pairs+'.',diet:'Vegan and allergen suitability will be listed once the final recipe is verified.',
+ qty:'Net weight to be confirmed.',packaging:TBC,status:'concept',example:false,sub:true,opts:'season',
+ std:{body:'Flavor first, for plant-forward cooking.',home:'One jar for everyday meals.',earth:'Packaging still being chosen.'},concerns:'Final recipe, label, allergens, net weight, shelf life and price.',src:'Website Completion Directive 12-16'});
+PRODUCTS.unshift(
+ SEASON('taco-bout-flava','Taco Bout Flava','Signature Smoky Southwestern Seasoning','Bold Southwestern flavor with a touch of Southern soul.',
+  'A savory, smoky seasoning blend that brings satisfying depth to plant-forward cooking.','Big flava. Endless possibilities.','tacos, mushrooms, jackfruit, beans, meat alternatives, roasted vegetables and grain bowls'),
+ SEASON('godis-garden','Godis Garden','Signature Herbal Seasoning','A robust, garden-inspired blend of aromatic herbs and spices.',
+  'Brings earthy, vibrant flavor to everyday meals.','Bring the garden to your table.','vegetables, soups, grains, potatoes, plant-based proteins and roasted dishes'),
+ SEASON('jerkalicious','Jerkalicious','Signature Caribbean-Inspired Jerk Seasoning','Bold, aromatic, Caribbean-inspired flavor for everyday cooking.',
+  'Designed to elevate everyday cooking.','A little island inspiration. A whole lot of flava.','mushrooms, jackfruit, meat alternatives, vegetables and pan-seared lion\'s mane mushrooms')
+);
+const RESET=(n)=>r({id:'reset-'+n,brand:'Mama Green Kitchen',name:n+'-Day Juice Reset',variant:'The Mama Green Reset · '+n+' day'+(n>1?'s':''),dept:'reset',cat:'Juice Resets',img:'hf-juice-reset.jpg',alt:'hf-hero-mother-daughter.jpg',pack:'bottle',c1:'#65B72E',c2:'#E12B36',
+ short:['','A single day to pause and enjoy fresh, cold-pressed juices.','Two days of fresh, cold-pressed juices, made in small batches.','Three days of cold-pressed juices for a fuller reset of your routine.'][n],
+ story:'Handcrafted in small batches by Mama Green Kitchen in Atlanta, with no added sugar. A reset is a pause in your routine, not a treatment. Enjoy it alongside water, rest and the foods that work for you.',
+ program:{'Juice varieties':TBC,'Bottles per day':TBC,'Daily schedule':TBC,'Preparation':TBC,'Storage':'Keep refrigerated. Full storage guidance will be printed on each bottle.','Price':'Set at launch','Ordering lead time':TBC,'Pickup or delivery area':TBC},
+ ingredients:'Each juice will list its full ingredients on the label and on this page before ordering opens.',usage:'Follow the daily schedule provided with your reset.',
+ diet:'Plant-based juices. Allergen information will be listed per juice.',health:'Juice resets are not for everyone. If you are pregnant or nursing, on medication, managing diabetes, kidney disease or another health condition, or under 18, talk with your doctor first. A juice reset is not intended to diagnose, treat, cure or prevent any disease.',
+ status:'concept',example:false,sub:false,opts:'reset',availability:'Ordering opens soon',
+ std:{body:'Cold-pressed, no added sugar.',home:'Delivered or picked up, ready to enjoy.',earth:'Bottle return program under consideration.'},concerns:'Juices, bottle count, schedule, price, lead time and service area.',related:['reset-1','reset-2','reset-3'],src:'Website Completion Directive 12-16'});
+const TOTE=(n,stmt)=>r({id:'tote-'+n,brand:'Mama Green Lifestyle',name:'Mama Green Tote · '+stmt.replace(/\.$/,''),variant:'Design 0'+n+' · organic cotton canvas (pending supplier confirmation)',dept:'lifestyle',cat:'Totes',img:'tote-'+n+'.jpg',pack:'cloth',c1:'#FBF6E9',c2:'#00674B',
+ short:'A reusable canvas tote with the Mama Green Wellness logo and one statement: '+stmt,story:'Carry your greens, your books and your message. Design mockup shown; final print colors, size and fabric will be confirmed with the supplier.',
+ ingredients:'Organic cotton canvas (claim to be confirmed with the supplier before publication).',qty:'Size to be confirmed.',packaging:TBC,dims:'To be confirmed.',
+ status:'concept',example:false,sub:false,opts:'tote',std:{body:'',home:'A sturdy everyday carry.',earth:'Reusable; replaces single-use bags.'},concerns:'Supplier, organic certification, size, print method and price.',related:['tote-1','tote-2','tote-3'],src:'Website Completion Directive 12-16'});
+PRODUCTS.push(RESET(1),RESET(2),RESET(3),TOTE(1,'DID YOU EAT YOUR GREENS TODAY?'),TOTE(2,'I CHOOSE WEALTH AND WELLNESS.'),TOTE(3,'GO GREEN. MAMA GREEN WELLNESS.'));
+PRODUCTS.forEach(p=>byId[p.id]=p);
+const OPT_GROUPS={season:['taco-bout-flava','godis-garden','jerkalicious'],reset:['reset-1','reset-2','reset-3'],tote:['tote-1','tote-2','tote-3']};
+const OPT_LABEL={season:'Blend',reset:'Duration',tote:'Design'};
+const OPT_SHORT={'taco-bout-flava':'Taco Bout Flava','godis-garden':'Godis Garden','jerkalicious':'Jerkalicious','reset-1':'1 Day','reset-2':'2 Days','reset-3':'3 Days','tote-1':'Eat Your Greens','tote-2':'Wealth & Wellness','tote-3':'Go Green'};
+
+/* ---- Coming soon to the Pantry ---- */
+const COMING={h:'Something good is growing.',p:'Look forward to our signature sauces and specialty batters, coming soon to the Mama Green Pantry.'};
+
+/* ---- The House of Mama Green ---- */
+const HOUSE=[['body','BODY','Nourishment, food, personal care and conscious wellness practices.','#/shop/pantry','hf-seasonings.jpg'],
+ ['home','HOME','Thoughtfully selected household products and everyday living essentials.','#/shop/household','hf-generations.jpg'],
+ ['earth','EARTH','Environmental responsibility, sustainability and conscious consumption.','#/gogreen','tote-3.jpg']];
+
+/* ---- Mama Green Kitchen services (consultation-based) ---- */
+const SERVICES=[
+ {id:'meal-prep',n:'Personalized Meal Prep',img:'hf-meal-prep.jpg',k:'For individuals, families and busy founders',
+  d:'Plant-forward meals planned around your week, your household and your preferences, prepared fresh by Mama Green Kitchen. We start with a conversation about what you love to eat, what you need and how many meals make sense.',
+  li:['Menus built around your dietary preferences','Individual or family portions','Weekly rhythm that fits your schedule']},
+ {id:'catering',n:'Private Catering',img:'hf-catering.jpg',k:'For gatherings, celebrations and teams',
+  d:'Flavorful, plant-forward spreads for the moments that bring people together. Share your date, your guests and your vision, and we will build a menu with you.',
+  li:['Intimate dinners and family celebrations','Corporate lunches and community events','Menus shaped around your guests']}
+];
+
+/* ---- Mama Green Approved: proposed framework (internal draft) ---- */
+const APPROVED_CRITERIA=[
+ ['Ingredient transparency','Every ingredient is disclosed by its common name, including what is inside "fragrance" where the law allows it to be hidden.'],
+ ['Evidence-based ingredient safety','Restrictions follow credible evidence from regulators and peer-reviewed research, judged for the product category and how it is used.'],
+ ['Product quality','It works as promised, is made consistently, and holds up in a real home.'],
+ ['Responsible sourcing','We know where key ingredients come from, and how the people who grow and make them are treated.'],
+ ['Environmental impact','Formulas and materials that respect water, soil and air across the product\'s life.'],
+ ['Packaging and waste','Less packaging, more recyclable, refillable or reusable materials, and honest disposal instructions.'],
+ ['Honest marketing','No disease claims, no fear-based selling, and no certifications we cannot see the certificate for.'],
+ ['Manufacturing practices','Made under recognized good manufacturing practices with batch records and quality testing.'],
+ ['Customer well-being','Clear directions, allergen and safety information, and a company that answers its customers.']];
+const EXCLUSIONS=[
+ ['Formaldehyde and formaldehyde-releasing preservatives (e.g. DMDM hydantoin, quaternium-15)','Body, Home','Formaldehyde is classified as a known human carcinogen by IARC and is a common skin sensitizer.'],
+ ['Certain phthalates (e.g. DBP, DEHP)','Body, Home','Restricted in cosmetics in the EU due to reproductive-toxicity concerns; often hidden in fragrance.'],
+ ['Long-chain parabens (e.g. propyl-, butylparaben) in leave-on products','Body','Several parabens are restricted or banned in EU cosmetics; endocrine activity is under review.'],
+ ['Triclosan and triclocarban','Body, Home','The FDA removed them from consumer antiseptic washes in 2016 for lack of demonstrated benefit and safety data.'],
+ ['Intentionally added PFAS','Home, Kitchen','Extremely persistent chemicals; several U.S. states now restrict them in consumer products.'],
+ ['Bisphenol A (BPA) in food-contact materials','Kitchen','Restricted in food-contact materials by the EU; safer alternatives are widely available.'],
+ ['Plastic microbeads in rinse-off products','Body','Banned in U.S. rinse-off cosmetics under the Microbead-Free Waters Act of 2015.'],
+ ['Partially hydrogenated oils','Pantry','The FDA determined they are no longer generally recognized as safe (2015).'],
+ ['FD&C Red No. 3','Pantry','The FDA revoked its authorization for use in food in 2025.'],
+ ['Undisclosed "fragrance" or "parfum"','Body, Home','We ask brands to disclose fragrance components or allergens so customers can make informed choices.']];
+
+/* ---- Mama Said: editorial voice ---- */
+const SAID_CATS=['Seeds for Thought','From Mama\'s Kitchen','Whole Living','Back to Our Roots','Generational Wellness','Greener Homes','Mama\'s Picks'];
+const SAID=[
+ {cat:'From Mama\'s Kitchen',t:'Oyster mushroom tacos, the Mama Green way',img:'hf-seasonings.jpg',b:'Brown mushrooms in small batches so they sear instead of steam, then season with love. A starting point for taco night, coming soon with Taco Bout Flava.',ask:'How do I make oyster mushroom tacos?'},
+ {cat:'Whole Living',t:'What a juice reset is, and what it isn\'t',img:'hf-juice-reset.jpg',b:'A reset is a pause in your routine and a chance to enjoy more fruits and vegetables. It is not a treatment, and it is not for everyone. Here\'s how to decide if it fits you.',ask:'Is a juice reset right for me?'},
+ {cat:'Generational Wellness',t:'Honor the roots. Elevate the route.',img:'hf-generations.jpg',b:'Some habits we inherit, some we choose. Every generation gets to keep the love and upgrade the routine.',ask:'Tell me Mama Green\'s story.'},
+ {cat:'Greener Homes',t:'Read two labels side by side',img:'handwash.jpg',b:'Circle the surfaces each product lists, then compare. Small, informed choices add up in a household.',ask:'How do I read a cleaning label?'},
+ {cat:'Back to Our Roots',t:'A pitcher of hibiscus for the week',img:'hibiscus-glass.jpg',b:'Brew it strong, pour it over ice, add a sprig of mint. A ruby-red ritual with deep roots across Africa and the Caribbean.',ask:'How do I make hibiscus tea?'},
+ {cat:'Seeds for Thought',t:'Love is a daily necessity',img:'hf-hero-mother-daughter.jpg',b:'Founder reflections from Empress Satis are being recorded now. This space will hold her words, in her voice.',ask:'',soon:true}
+];
+
+/* ---- Go Green: small actions ---- */
+const GOGREEN=[['Eat a few more plants','Add one more vegetable, fruit or herb to a meal you already love.','hf-meal-prep.jpg'],
+ ['Read the label','Look at what goes on your body and into your home before it goes in the cart.','handwash.jpg'],
+ ['Carry it with you','A reusable tote, bottle and container replace a lot of single-use plastic.','tote-1.jpg'],
+ ['Waste less food','Plan the week, cook once and eat twice, and compost what you can.','hf-catering.jpg'],
+ ['Share the table','Cook with the people you love. Wellness grows faster together.','hf-generations.jpg']];
+
+/* ---- Policies (drafts for legal review) ---- */
+const POLICIES=[
+ ['privacy','Privacy Policy',['We collect the information you choose to share with us: your name, email, phone, business details and answers to the Wellness Check or forms on this site.','We use it to respond to you, send the results and updates you asked for, offer a follow-up call, and improve our services. We do not sell your personal information.','Ask Mama conversations are processed by our AI provider to answer you and are stored so our team can improve answers and follow up when you ask us to.','You can ask us to see, correct or delete your information, and you can unsubscribe from emails or reply STOP to texts at any time.','Draft for legal review. The business contact for privacy requests will be added once confirmed.']],
+ ['shipping','Shipping Policy',['Online ordering is not open yet. Shipping methods, regions, costs and timing will be published here before the marketplace opens.','Mama Green Kitchen juice resets and meal prep are prepared locally in Atlanta. Pickup and delivery areas will be confirmed at launch.','Draft for review.']],
+ ['returns','Returns & Refunds',['Because juices and prepared foods are perishable, they generally cannot be returned. If something is wrong with your order, contact us and we will make it right.','Return terms for shelf-stable pantry items and lifestyle goods will be published before the marketplace opens.','Draft for review.']],
+ ['services','Service Terms',['Personalized meal prep and private catering are booked by consultation. A quote, menu, deposit and cancellation terms will be confirmed in writing for each booking.','Please share all allergies and dietary needs during your consultation. Our kitchen may handle common allergens.','Draft for review.']],
+ ['wellness','Wellness Disclaimer',['Content on this site, including the Wellness Check and Ask Mama, is for general education and inspiration. It is not medical advice and does not diagnose, treat, cure or prevent any disease.','Talk with your doctor or a registered dietitian before changing your diet, starting a juice reset, or if you are pregnant, nursing, on medication or managing a health condition.','If you are in crisis, call or text 988 (Suicide and Crisis Lifeline, U.S.).']]];
+
+/* ---- Factor Herbals: Mama Green Grow founding campaign 001 ---- */
+const FH={logo:'fh-mark.png',logoLight:'fh-mark-light.png',
+ slogan:'Find your factor. Make yourself a factor.',
+ stages:[['Establish','Days 01–30','Discover your goals and establish intentional routines.'],['Build','Days 31–60','Develop consistency through education, encouragement and everyday decisions.'],['Reinvent','Days 61–90','Reflect on your progress and strengthen the habits that support your lifestyle.'],['Maintain','Beyond Day 90','Continue building a lifestyle that reflects your personal priorities.']],
+ products:[['OhSh*t','Digestive wellness'],['Mason Moss','Botanical nutrition'],['Clarity Cleanse Tea','Tea and wellness rituals'],['Detox, Who Dis?','Botanical supplementation']],
+ timeline:[['The Foundation','Brand DNA and philosophy.','now'],['The Identity','Creative direction and visual transformation.','now'],['The Experience','Products, personalization and customer journey.','next'],['The Preparation','Quality review and market readiness.','next'],['The Premiere','Official launch, subject to readiness and approval.','next']],
+ interests:['Factor Herbals launch','The 90-Day Factor','Wellness education','Brand collaborations','Mama Green Grow opportunities'],
+ dna:[['Category','Transformative Lifestyle Wellness'],['Purpose','To empower people to become active participants in their own wellness transformation.'],['Mission','Spark healthy conversations that inspire healthier lives.'],['Philosophy','Wellness begins with accountability.'],['Promise','We care about your transformation, not just your transaction.'],['Personality','The Coach. The Mentor. The Disruptor.'],['Values','Accountability, integrity, simplicity, quality, courage and evolution.']],
+ /* The Making of Factor Herbals: add a story object here to publish it; no redesign needed */
+ stories:[{k:'Founder interview',t:'Meet the man behind the factor',d:'A conversation with the founder about why he started.',soon:true},
+  {k:'Behind the design',t:'Adding the plus',d:'How the F, the H, the plus sign and the leaf became one symbol.',soon:false,img:'fh-mark.png'},
+  {k:'Ingredient education',t:'Quality you can trace',d:'How ingredients will be sourced and reviewed.',soon:true},
+  {k:'Packaging',t:'Designing the product house',d:'Early packaging explorations.',soon:true}]};
+PROVIDERS[0].type='Plant-based kitchen · juice resets · meal prep · catering';
+PROVIDERS[0].services=[
+ {n:'Juice resets',d:'One, two and three-day Mama Green Resets built from cold-pressed juices. Details and pricing to be announced.',ico:'drinks'},
+ {n:'Personalized meal prep',d:'Plant-forward meals planned around your week and your household. By consultation.',ico:'kitchen'},
+ {n:'Private catering',d:'Flavorful spreads for gatherings, celebrations and teams. By consultation.',ico:'partner'}];
 
 /* ===================== Mama Green Wellness · Expo edition app ===================== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1443,12 +1714,12 @@ const priceTxt=p=>p.price?`${money(p.price.amt)} <small>· ${esc(p.price.per)} b
  $('#introSkip').onclick=done;el.addEventListener('click',done);setTimeout(done,2600)})();
 
 /* ---------- Navigation: rail, strip, bottom nav, menu ---------- */
-const NAV=[['Home','#/','story'],['Kitchen','#/shop/kitchen','kitchen'],['Pantry','#/shop/pantry','pantry'],['Body','#/shop/body','body'],['Household','#/shop/household','home'],['Guides','#/shop/guides','guides'],['Build a Box','#/box','box'],['My Home','#/myhome','myhome'],['Wellness Check','#/assessment','check'],['Grow','#/grow','grow'],['Partner','#/partner','partner'],['Ask Mama','#ask','ask']];
+const NAV=[['Home','#/','story'],['Wellness Check','#/assessment','check'],['Pantry','#/shop/pantry','pantry'],['Reset','#/shop/reset','drinks'],['Lifestyle','#/shop/lifestyle','box'],['Kitchen','#/shop/kitchen','kitchen'],['Body','#/shop/body','body'],['Household','#/shop/household','home'],['Meal Prep','#/services','partner'],['Mama Said','#/said','guides'],['Grow','#/grow','grow'],['Ask Mama','#ask','ask']];
 const railHTML=()=>NAV.map(([l,h,i])=>`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span></a>`).join('');
 $('#rail').innerHTML=railHTML();$('#strip').innerHTML=railHTML();
 $('#bnav').innerHTML=[['Home','#/','story'],['Shop','#/shop','shop'],['My Box','#/box','box'],['Ask Mama','#ask','ask'],['My Home','#/myhome','myhome']].map(([l,h,i])=>`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span>${h==='#/box'?'<span class="count" id="boxCount2">0</span>':''}</a>`).join('');
 $$('a[href="#ask"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openAsk('')}));
-const MENU=[['Home','#/','hero-table.jpg','Love is a daily necessity.'],['The <em>Marketplace</em>','#/shop','sunday-greens.jpg','Thoughtfully selected.'],['Build a <em>Box</em>','#/box','sunday-greens.jpg','Your home, your box.'],['My <em>Home</em>','#/myhome','towels.jpg','Routines, rhythm, lessons.'],['Wellness <em>Check</em>','#/assessment','patio-sip.jpg','Three minutes for you.'],['Mama Green <em>Grow</em>','#/grow','citrus-salad.jpg','Good things grow together.'],['Providers','#/providers','kitchen-laugh.jpg','Real help nearby.'],['Partner With <em>Mama</em>','#/partner','handwash.jpg','Let\'s build together.'],['Our <em>Story</em>','#/story','chef.jpg','From Mama\'s table.']];
+const MENU=[['Home','#/','hf-hero-mother-daughter.jpg','Love is a daily necessity.'],['Wellness <em>Check</em>','#/assessment','patio-sip.jpg','Three minutes for you.'],['The <em>Marketplace</em>','#/shop','hf-seasonings.jpg','Whole living essentials.'],['Meal Prep & <em>Catering</em>','#/services','hf-catering.jpg','Let Mama feed you.'],['Mama Green <em>Approved</em>','#/standard','handwash.jpg','Care is the standard.'],['Mama <em>Said</em>','#/said','hf-generations.jpg','Seeds for thought.'],['Go <em>Green</em>','#/gogreen','tote-3.jpg','Go green, like Mama would.'],['Mama Green <em>Grow</em>','#/grow','hf-fh-stilllife.jpg','Great brands deserve room to grow.'],['Our <em>Story</em>','#/story','chef.jpg','Honor the roots.'],['Contact','#/contact','hf-meal-prep.jpg','Say hello to Mama.']];
 $('#menuNav').innerHTML=MENU.map(([l,h],i)=>`<a href="${h}" data-i="${i}" style="transition-delay:${.12+i*.05}s"><span>${l}</span><small>0${i+1}</small></a>`).join('');
 $('#menuPic').insertAdjacentHTML('afterbegin',MENU.map(([,,img],i)=>`<img src="img/${img}" alt="" class="${i?'':'on'}">`).join(''));
 const menu=$('#menu');
@@ -1465,14 +1736,14 @@ if($('#xpCards'))$('#xpCards').innerHTML=XP.map(([k,l,h,i,d])=>`<a href="${h}" s
 $$('#xpCards svg').forEach(s=>{s.style.width='48px';s.style.height='48px';s.style.flex='none'});
 
 /* ---------- Product card ---------- */
-function pcard(p){return `<a class="pc" href="#/product/${p.id}"><span class="soon">${p.example?'Example listing':'Coming soon'}</span><button class="add ${qtyOf(p.id)?'on':''}" data-add="${p.id}" aria-label="Add ${esc(p.name)} to your box">${qtyOf(p.id)?'✓':'+'}</button><div class="im">${p.example?'':'<img class="seal" src="img/seal.svg" alt="Mama Green Kitchen coming soon seal">'}${p.img?`<img src="img/${p.img}" alt="${esc(p.name)}" loading="lazy">${p.alt?`<img class="alt" src="img/${p.alt}" alt="" loading="lazy">`:''}`:`<div class="art">${pack(p)}</div><span class="illus">Illustration · photo pending</span>`}</div><div class="tx"><div class="brand">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p>${esc(p.short||p.variant)}</p>${p.example?'<div class="ex">Example listing — partner confirmation pending.</div>':''}<div class="meta"><span class="price">${priceTxt(p)}</span>${statusTag(p)}</div></div></a>`}
+function pcard(p){return `<a class="pc" href="#/product/${p.id}"><span class="soon">${p.example?'Example listing':'Coming soon'}</span><button class="add ${qtyOf(p.id)?'on':''}" data-add="${p.id}" aria-label="Add ${esc(p.name)} to your box">${qtyOf(p.id)?'✓':'+'}</button><div class="im">${p.example?'':'<img class="seal" src="img/seal-official.svg" alt="Mama Green Wellness seal">'}${p.img?`<img src="img/${p.img}" alt="${esc(p.name)}" loading="lazy">${p.alt?`<img class="alt" src="img/${p.alt}" alt="" loading="lazy">`:''}`:`<div class="art">${pack(p)}</div><span class="illus">Illustration · photo pending</span>`}</div><div class="tx"><div class="brand">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p>${esc(p.short||p.variant)}</p>${p.example?'<div class="ex">Example listing — partner confirmation pending.</div>':''}<div class="meta"><span class="price">${priceTxt(p)}</span>${statusTag(p)}</div></div></a>`}
 function bindAdd(root){$$('[data-add]',root).forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.add,on=!qtyOf(id);if(!setQty(id,on?1:0))return;toast(on?`Added ${byId[id].name} to your box`:'Removed from your box');if(b.classList.contains('add')){b.classList.toggle('on',on);b.textContent=on?'✓':'+'}else b.textContent=on?'In your box ✓':'Add to my box';drawXP()})}
 function updateCount(){[$('#boxCount'),$('#boxCount2')].forEach(c=>{if(!c)return;c.textContent=boxCount();c.classList.toggle('on',boxCount()>0)})}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)}
 
 /* ---------- HOME ---------- */
 if($('#deptRow'))$('#deptRow').innerHTML=Object.entries(DEPTS).map(([k,d])=>`<a class="roomcard rv" href="#/shop/${k}"><div class="im"><img src="img/${d.img}" alt="${d.name}" loading="lazy"><span class="ico">${icon(d.ico)}</span></div><h3>${d.name}<span>→</span></h3><p style="color:var(--muted)">${d.line}</p></a>`).join('')+'<div style="flex:0 0 1px"></div>';
-function drawHomeRow(){if(!$('#homeRow'))return;const pick=['sunday-greens','hibiscus','moro-beans','cast-iron','dishcloth','castile','turmeric','unpaper','flavor-guide'];$('#homeRow').innerHTML=pick.map(id=>pcard(byId[id])).join('');bindAdd($('#homeRow'))}
+function drawHomeRow(){if(!$('#homeRow'))return;const pick=['taco-bout-flava','godis-garden','jerkalicious','reset-1','reset-3','tote-1','tote-2','tote-3','hibiscus','cast-iron','unpaper'];$('#homeRow').innerHTML=pick.map(id=>pcard(byId[id])).join('');bindAdd($('#homeRow'))}
 if($('#homeBoxArt'))$('#homeBoxArt').innerHTML=`<div class="box25" style="width:100%">${$('#box25').innerHTML.replace('id="boxItems"','')}</div>`;
 (function(){const it=$('#homeBoxArt .items');if(!it)return;['sunday-greens','hibiscus','cast-iron','dishcloth','castile'].forEach((id,i)=>{const d=document.createElement('div');d.className='itm';d.style.left=(4+i*19)+'%';d.style.zIndex=5+i;d.innerHTML=pack(byId[id]);it.append(d)})})();
 const STD=[['body','Body','Is it good for the people using it? We read every label, so you don\'t have to guess.'],['home','Home','Does it make sense in a real home? Sized right, easy to use, worth the shelf space.'],['environment','Earth','Does it respect the world outside the door? Less plastic, more refills, built to last.']];
@@ -1486,8 +1757,75 @@ $('#circleForm').onsubmit=async e=>{e.preventDefault();const m=$('#circleMsg');i
 if($('#heroDims'))$('#heroDims').innerHTML=DIMS.map(d=>`<span>${icon(d.k)}${d.s}</span>`).join('');
 if($('#heroWheel'))$('#heroWheel').innerHTML=wheelSVG([5,4,3,4,5,3,4,5],{});
 if($('#homeSvc'))$('#homeSvc').innerHTML=PROVIDERS[0].services.map(s=>`<div>${icon(s.ico)}<span><b>${s.n}</b>${esc(s.d)}</span></div>`).join('');
-function growFeature(){return `<div class="ph" style="display:grid;place-items:center"><img src="img/seal.svg" alt="" style="position:static;width:46%;height:auto;object-fit:contain"></div><div class="tx"><div class="eyebrow">${GROW_FEATURE.kicker}</div><h2>${GROW_FEATURE.name}, <em>growing with us.</em></h2><p>${GROW_FEATURE.lead}</p><p class="fine" style="margin-top:12px">${GROW_FEATURE.pending}</p><div class="next"><a class="btn btn-dark" href="#/grow">See Mama Green Grow</a><a class="btn btn-line" href="#/grow/apply">Apply to Grow</a></div></div>`}
+function growFeatureOld(){return `<div class="ph" style="display:grid;place-items:center"><img src="img/seal-official.svg" alt="Mama Green Wellness seal" style="position:static;width:46%;height:auto;object-fit:contain;background:#FBF6E9;border-radius:50%;padding:10px"></div><div class="tx"><div class="eyebrow">${GROW_FEATURE.kicker}</div><h2>${GROW_FEATURE.name}, <em>growing with us.</em></h2><p>${GROW_FEATURE.lead}</p><p class="fine" style="margin-top:12px">${GROW_FEATURE.pending}</p><div class="next"><a class="btn btn-dark" href="#/grow">See Mama Green Grow</a><a class="btn btn-line" href="#/grow/apply">Apply to Grow</a></div></div>`}
+/* ---------- 12-16 completion: helpers ---------- */
+function track(name,props){try{if(window.va)window.va('event',{name,...(props||{})})}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest('a.btn,button.btn');if(a)track('cta_click',{label:(a.textContent||'').trim().slice(0,40),page:location.hash||'#/'})});
+const META_DEFAULT=(document.querySelector('meta[name=description]')||{}).content||'';
+function setMeta(d){const m=document.querySelector('meta[name=description]');if(m)m.content=d}
+function growFeature(){return `<div class="ph fh-ph"><img src="img/hf-fh-stilllife.jpg" alt="Botanical still life: herbal tea, sage and a mineral stone in bright sunlight" loading="lazy"><img class="fhm" src="img/${FH.logo}" alt="Factor Herbals symbol"></div><div class="tx"><div class="eyebrow">Mama Green Grow / Founding Campaign 001 — In development</div><h2>Meet Your <em>Next Factor.</em></h2><p>A new generation of wellness is taking shape. Introducing Factor Herbals, a transformative lifestyle wellness brand built around better decisions, honest conversations and the power of personal accountability.</p><p style="margin-top:10px">Follow the journey as Mama Green Grow supports the evolution of Factor Herbals into a premium wellness house.</p><p style="margin-top:12px"><span class="fh-pill">Coming soon</span></p><div class="next"><a class="btn btn-dark" href="#/grow/factor-herbals">Discover Factor Herbals</a><a class="btn btn-line" href="#/grow/factor-herbals" data-fhaccess>Get Early Access</a></div></div>`}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-fhaccess]');if(!a)return;e.preventDefault();location.hash='#/grow/factor-herbals';setTimeout(()=>{const t=$('#fh-access');t&&t.scrollIntoView()},450)});
+/* home blocks */
+if($('#houseG'))$('#houseG').innerHTML=HOUSE.map(([k,h,t,href,img])=>`<a class="house-c rv" href="${href}"><img src="img/${img}" alt="" loading="lazy"><div><b>${h}</b><p>${t}</p></div></a>`).join('');
+const growingHTML=()=>`<img class="seal-lg" src="img/seal-official.svg" alt="Mama Green Wellness seal"><div><div class="eyebrow">Coming soon to the Mama Green Pantry</div><h3>${COMING.h}</h3><p>${COMING.p}</p></div><a class="btn btn-dark" href="#/contact">Get notified</a>`;
+if($('#growing'))$('#growing').innerHTML=growingHTML();
+const saidCard=a=>`<article class="said-c rv"><img src="img/${a.img}" alt="" loading="lazy"><div><div class="eyebrow">${a.cat}</div><h3>${esc(a.t)}</h3><p>${esc(a.b)}</p>${a.soon?'<span class="fh-pill">Coming soon</span>':`<button class="link" data-ask="${esc(a.ask)}">Ask Mama about it →</button>`}</div></article>`;
+if($('#homeSaid'))$('#homeSaid').innerHTML=SAID.slice(0,3).map(saidCard).join('');
+/* Mama Said */
+let saidCat='';
+function drawSaid(){$('#saidCats').innerHTML=['All',...SAID_CATS].map(c=>`<button class="f ${(c==='All'?'':c)===saidCat?'on':''}" data-c="${c==='All'?'':c}">${c}</button>`).join('');
+ const list=SAID.filter(a=>!saidCat||a.cat===saidCat);
+ $('#saidG').innerHTML=list.length?list.map(saidCard).join(''):`<p class="note-box">New ${esc(saidCat)} stories are being written. <a class="link" href="#/contact">Get them by email →</a></p>`;
+ $$('#saidCats button').forEach(b=>b.onclick=()=>{saidCat=b.dataset.c;drawSaid();requestAnimationFrame(observe)});bindAsk($('#saidG'))}
+drawSaid();bindAsk($('#homeSaid')||document.body);
+/* Go Green */
+$('#ggSteps').innerHTML=GOGREEN.map(([h,t,img],i)=>`<div class="gg-s rv"><img src="img/${img}" alt="" loading="lazy"><div><b>0${i+1}</b><h3>${h}</h3><p>${t}</p></div></div>`).join('');
+/* Approved */
+$('#critG').innerHTML=APPROVED_CRITERIA.map(([h,t],i)=>`<div class="panel"><b class="crit-n">0${i+1}</b><h3>${h}</h3><p>${t}</p></div>`).join('');
+$('#exclT').innerHTML=`<table><thead><tr><th>Proposed exclusion</th><th>Applies to</th><th>Why (evidence to verify)</th></tr></thead><tbody>${EXCLUSIONS.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${b}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>`;
+/* Policies */
+$('#polG').innerHTML=POLICIES.map(([id,h,ps])=>`<details class="pol" id="pol-${id}"><summary>${h}</summary>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join('');
+/* Services */
+$('#svcBlocks').innerHTML=SERVICES.map((s,i)=>`<div class="svc-b ${i%2?'rev':''} rv"><img src="img/${s.img}" alt="" loading="lazy"><div><div class="eyebrow">${s.k}</div><h2>${s.n}</h2><p>${s.d}</p><ul>${s.li.map(l=>`<li>${l}</li>`).join('')}</ul><button class="btn btn-dark" data-svc="${s.n}">Inquire about ${s.n.toLowerCase()}</button></div></div>`).join('');
+$$('[data-svc]').forEach(b=>b.onclick=()=>{$('#svcSel').value=b.dataset.svc;$('#inq').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+$('#toInq').onclick=e=>{e.preventDefault();$('#inq').scrollIntoView({behavior:reduce?'auto':'smooth'})};
+$('#svcForm').onsubmit=e=>{e.preventDefault();previewForm(e.target,$('#svcOut'),'Kitchen service inquiry','<b>Thank you, your inquiry is in.</b> Mama Green Kitchen will reach out to talk through your menu, dates and pricing. Nothing is booked or charged until you confirm.')};
+/* Contact + newsletter */
+$('#contactForm').onsubmit=e=>{e.preventDefault();previewForm(e.target,$('#contactOut'),'Contact message')};
+$('#newsForm').onsubmit=async e=>{e.preventDefault();const m=$('#newsMsg');if(!SITE_API){m.innerHTML='Preview only: this sign-up isn\'t connected here, so nothing was saved.';return}
+ try{await sendForm('Newsletter',{email:$('#ne').value,source:'contact page'});m.textContent='You\'re on the list. Welcome to the family.';e.target.reset()}catch(x){m.textContent='That didn\'t go through. Please try again.'}};
+if(SOCIAL.instagram)$('#igLine').innerHTML=`<a class="btn btn-line" href="https://instagram.com/${SOCIAL.instagram}" target="_blank" rel="noopener">Follow @${SOCIAL.instagram} on Instagram ↗</a>`;
+/* Factor Herbals campaign */
+function drawFactor(W){
+ W.innerHTML=`<div class="fh">
+ <header class="fh-hero"><img class="bg" src="img/hf-fh-stilllife.jpg" alt="" data-par=".05"><div class="fh-in"><a class="fh-back" href="#/grow">← Mama Green Grow</a><div class="fh-pre">Presented by Mama Green Grow</div><img class="fh-logo" src="img/${FH.logo}" alt="Factor Herbals symbol"><h1>FACTOR<span>HERBALS</span></h1><p class="fh-slogan">${FH.slogan}</p><p class="fh-sub">A new approach to intentional living is taking shape.</p><span class="fh-pill">Coming soon</span><div class="fh-cta"><a class="fh-btn" href="#fh-access" data-jump="fh-access">Join the Movement</a><a class="fh-btn ghost" href="#fh-story" data-jump="fh-story">Discover the Story</a></div></div></header>
+ <section class="fh-sec" id="fh-story"><div class="fh-w fh-two"><div><div class="fh-eb">The philosophy</div><h2>Every transformation begins with a <em>decision.</em></h2></div><div class="fh-body rv"><p>Factor Herbals believes wellness begins with accountability.</p><p>With understanding where you are, recognizing where you want to be and making intentional decisions about how you get there.</p><p>Through thoughtfully developed products, honest conversations and personalized lifestyle experiences, Factor Herbals is building a new relationship between people and their well-being.</p></div></div>
+  <div class="fh-w"><dl class="fh-dna">${FH.dna.map(([k,v])=>`<div class="rv"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></section>
+ <section class="fh-sec fh-founder"><div class="fh-w fh-two"><div class="fh-ph rv"><div class="fh-slot"><img src="img/${FH.logo}" alt=""><p>Founder portrait coming soon</p></div></div><div><div class="fh-eb">The founder</div><h2>Meet the man behind <em>the factor.</em></h2><p class="rv">The founder of Factor Herbals is the embodiment of the brand's philosophy: a coach, a mentor and a disruptor who believes the deciding factor in anyone's wellness is the decisions they make every day.</p><p class="rv">His full profile, biography and wellness philosophy will be published here with his approval.</p><div class="fh-video rv"><span>▶</span><div><b>Founder interview</b><small>Short documentary in production</small></div></div></div></div></section>
+ <section class="fh-sec fh-dark fh-mani"><div class="fh-w">${['You didn\'t have to become somebody else.','+','You just had to add something different.','More intention.','More knowledge.','More accountability.','More time for yourself.','One decision becomes another.','One habit becomes a lifestyle.','Look what you added.'].map(l=>`<p class="mani rv ${l==='+'?'plus':''}">${l}</p>`).join('')}<p class="mani rv brand">FACTOR HERBALS</p><p class="mani rv sl">${FH.slogan}</p></div></section>
+ <section class="fh-sec"><div class="fh-w"><div class="fh-eb">A signature experience in development</div><h2>90 Days. One Commitment. <em>Yourself.</em></h2><p class="fh-lede">The 90-Day Factor is a personalized lifestyle experience designed to help you set meaningful goals, build sustainable habits and stay accountable throughout your journey.</p>
+  <figure class="fh-wide rv"><img src="img/hf-fh-journal.jpg" alt="A man writing in a notebook by a sunrise window with a cup of herbal tea" loading="lazy"><figcaption>Campaign imagery. Not the founder.</figcaption></figure><div class="fh-stages">${FH.stages.map(([h,d,t],i)=>`<div class="rv"><small>${d}</small><b>${h}</b><p>${t}</p></div>`).join('')}</div>
+  <a class="fh-btn" href="#fh-access" data-jump="fh-access" data-int="The 90-Day Factor">Register Your Interest</a><p class="fh-fine">A preview of an upcoming experience. It is not a currently available medical, coaching or supplement program, and it does not involve taking cleansing products for 90 days.</p></div></section>
+ <section class="fh-sec fh-stone"><div class="fh-w"><div class="fh-eb">The future product house</div><h2>An upcoming brand and <em>product experience.</em></h2><div class="fh-prods">${FH.products.map(([n,c])=>`<div class="rv"><span class="fh-pill">In development</span><img src="img/${FH.logo}" alt=""><h3>${n}</h3><p>${c}</p></div>`).join('')}</div><p class="fh-fine">Not for sale. Product names, formulas and claims are in development and subject to quality review. These products have not been evaluated for Mama Green Approved.</p></div></section>
+ <section class="fh-sec"><div class="fh-w fh-two"><div><div class="fh-eb">The Mama Green Grow journey</div><h2>Great brands deserve <em>room to grow.</em></h2><p>Mama Green Grow supports emerging wellness entrepreneurs through brand development, business readiness, education and opportunities for marketplace distribution.</p><p>Through our work with Factor Herbals, we invite our community to witness the development of a wellness brand from the inside out. From philosophy and identity to product experience and customer relationships, this is the journey of building something meaningful.</p><a class="fh-btn" href="#/grow">Explore Mama Green Grow</a></div>
+  <ol class="fh-time">${FH.timeline.map(([h,t,s],i)=>`<li class="${s} rv"><small>0${i+1}</small><b>${h}</b><p>${t}</p></li>`).join('')}</ol></div></section>
+ <section class="fh-sec fh-stone"><div class="fh-w"><div class="fh-eb">Behind the scenes</div><h2>The Making of <em>Factor Herbals.</em></h2><div class="fh-stories">${FH.stories.map(s=>`<article class="rv">${s.img?`<img src="img/${s.img}" alt="">`:'<div class="fh-ph-s">+</div>'}<small>${s.k}</small><h3>${s.t}</h3><p>${s.d}</p>${s.soon?'<span class="fh-pill">Coming soon</span>':''}</article>`).join('')}</div></div></section>
+ <section class="fh-sec fh-dark" id="fh-access"><div class="fh-w fh-two"><div><div class="fh-eb">Early access</div><h2>Be part of what's <em>becoming.</em></h2><p>Get an exclusive first look at the evolution of Factor Herbals, upcoming products, founder conversations and The 90-Day Factor.</p></div>
+  <form class="fh-form" id="fhForm"><label>First name<input name="first_name" required autocomplete="given-name"></label><label>Email address<input name="email" type="email" required autocomplete="email"></label><fieldset><legend>I'm interested in (optional)</legend>${FH.interests.map(t=>`<label class="chk"><input type="checkbox" name="interest" value="${t}"><span>${t}</span></label>`).join('')}</fieldset><label class="chk"><input type="checkbox" name="consent" value="yes" required><span>Yes, Mama Green Wellness may email me updates about Factor Herbals and Mama Green Grow. I can unsubscribe anytime.</span></label><input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="fh-btn">Find My Factor</button><div class="fh-out" id="fhOut" role="status"></div></form></div></section>
+ <section class="fh-sec"><div class="fh-w fh-grow"><h2>Building something <em>meaningful?</em></h2><p>Discover how Mama Green Grow can support your next chapter.</p><a class="fh-btn" href="#/grow/apply">Grow With Mama</a></div></section>
+ <p class="fh-legal">Factor Herbals is a prospective founding campaign of Mama Green Grow. Logo and identity are in refinement. Nothing on this page is for sale, an investment offer or a health claim.</p>
+ </div>`;
+ $$('[data-jump]',W).forEach(a=>a.onclick=e=>{e.preventDefault();if(a.dataset.int){const c=$(`#fhForm input[value="${a.dataset.int}"]`);if(c)c.checked=true}$('#'+a.dataset.jump).scrollIntoView({behavior:reduce?'auto':'smooth'})});
+ $('#fhForm').onsubmit=async e=>{e.preventDefault();const f=e.target,out=$('#fhOut');const tags=[...f.querySelectorAll('input[name=interest]:checked')].map(i=>i.value);
+  if(!SITE_API){out.innerHTML='<b>Preview only.</b> This form sends on the live site. Nothing was saved here.';return}
+  const btn=f.querySelector('button');btn.disabled=true;out.textContent='Sending…';
+  try{await sendForm('Factor Herbals early access',{first_name:f.first_name.value,email:f.email.value,interests:tags,tags:['factor-herbals',...tags.map(t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-'))],consent:true,website:f.website.value});track('fh_register',{interests:tags.length});out.innerHTML="<b>You're part of the journey.</b> We'll keep you informed as Factor Herbals prepares for its next chapter.";f.reset()}
+  catch(x){out.innerHTML='That didn\'t go through. Please try again in a moment.'}finally{btn.disabled=false}};
+ bindAsk(W);
+}
+
 if($('#homeGrow'))$('#homeGrow').innerHTML=growFeature();
+if(CALENDLY)$('#calLink').innerHTML=`<a class="btn btn-lime" href="${CALENDLY}" target="_blank" rel="noopener">Pick a time on our calendar ↗</a>`;
 $('#consultForm').onsubmit=e=>{e.preventDefault();previewForm(e.target,$('#consultMsg'),'Consultation request')};
 
 /* ---------- SHOP: Quick Shop ---------- */
@@ -1523,10 +1861,15 @@ function drawProduct(id){
    <div class="maker">${esc(p.brand)}</div><h1>${esc(p.name)}</h1><div class="ex">${esc(p.variant)} · ${statusTag(p)}</div>
    ${p.example?'<p class="note-box" style="margin-top:14px"><b>Example listing — partner confirmation pending.</b> This brand has not partnered with Mama Green Wellness. It appears because it is under research.</p>':''}
    <p class="lead2">${esc(p.short||'')}</p>
+   ${p.opts?`<div class="opts"><span>${OPT_LABEL[p.opts]}</span>${OPT_GROUPS[p.opts].map(i=>`<a href="#/product/${i}" class="${i===p.id?'on':''}" aria-current="${i===p.id}">${OPT_SHORT[i]}</a>`).join('')}</div>`:''}
+   ${p.story?`<p class="pstory">${esc(p.story)}</p>`:''}${p.tagline?`<p class="ptag">${esc(p.tagline)}</p>`:''}
+   ${p.health?`<p class="note-box" style="margin-top:14px"><b>Before you start.</b> ${esc(p.health)}</p>`:''}
    <div class="pricebig">${p.price?money(p.price.amt):'Price at launch'}<small>${p.price?`Brand's own list price for ${esc(p.price.per)}, checked Dec 14, 2026. Mama Green pricing not set.`:'Not for sale yet.'}</small></div>
    <div class="ctas"><div class="qty" aria-label="Quantity"><button data-q="-1" aria-label="Fewer">−</button><span id="pq">${qtyOf(p.id)||1}</span><button data-q="1" aria-label="More">+</button></div><button class="btn btn-dark" id="pAdd">${qtyOf(p.id)?'Update my box':'Add to my box'}</button><button class="btn btn-line" data-ask="Tell me about ${esc(p.name)} by ${esc(p.brand)}. How would I use it at home?">Ask Mama</button></div>
    <h2 id="stdH">Through the Mama Standard</h2>
    <div class="stdl"><b>Body</b><span>${esc(p.std.body||'In review.')}</span><b>Home</b><span>${esc(p.std.home||'In review.')}</span><b>Earth</b><span>${esc(p.std.earth||'In review.')}</span></div>
+   ${p.program?`<h2>Program details</h2><dl class="facts-t">${Object.entries(p.program).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}
+   ${p.diet?`<p class="fine" style="margin-top:10px"><b>Dietary notes:</b> ${esc(p.diet)}</p>`:''}
    <dl class="facts-t">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
   </div></div>
   ${learn.length?`<div class="saidband"><div class="l"><div class="eyebrow">Mama Notes</div><h3>${esc(learn[0].t)}</h3><p style="opacity:.9;max-width:460px">${esc(learn[0].body)}</p><p style="margin-top:20px"><button class="link" style="color:var(--lime)" data-ask="${esc(learn[0].t)}. Tell me more, Mama.">▷ Ask Mama for more</button></p></div><div class="r" style="background-image:url(img/${learn[0].img})"></div></div>`:''}
@@ -1640,6 +1983,7 @@ $('#stdStatus').innerHTML=STD.map(([i,h,t])=>`<div class="panel">${icon(i)}<h3>$
 
 /* ---------- GROW ---------- */
 function drawGrow(arg){const W=$('#growWrap');
+ if(arg==='factor-herbals'){drawFactor(W);return}
  const pct=c=>Math.round(c.raised/c.goal*100);
  if(arg==='apply'||arg==='support'){const sup=arg==='support';W.innerHTML=`<div class="wrap" style="padding:40px 0 60px;max-width:860px"><a class="crumb link" href="#/grow">← Mama Green Grow</a><div class="pagehead" style="padding-top:20px"><h1>${sup?'Support a <em>campaign.</em>':'Apply to <em>Grow.</em>'}</h1><p class="lede" style="margin-top:12px">${sup?'Register your interest and we\'ll tell you when founding campaigns open. No payment is taken, and nothing here is an investment.':'Tell us about your product. Three founding campaigns will be curated for the first season. Applying does not guarantee a campaign or a place in the marketplace.'}</p></div>
   <form class="form panel" id="growForm">${sup?`<label>Your name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label class="full">Which campaign interests you?<select name="c">${CAMPAIGNS.map(c=>`<option>${c.slot}: ${c.title}</option>`).join('')}<option>All of them</option></select></label>`:`<label>Your name<input name="name" required autocomplete="name"></label><label>Brand or product name<input name="brand" required></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Category<select name="cat"><option>Pantry & food</option><option>Body care</option><option>Household</option><option>Kitchen goods</option><option>Guides & education</option><option>Other</option></select></label><label>Stage<select name="stage"><option>Idea</option><option>Prototype</option><option>Selling locally</option><option>Selling online</option></select></label><label>Funding you're seeking (estimate)<input name="goal" inputmode="numeric" placeholder="e.g. 15000"></label><label class="full">What makes it pass the Mama Standard?<textarea name="why" rows="3"></textarea></label>`}<label class="full chk"><input type="checkbox" required><span>Mama Green Wellness may contact me about this. I understand this is not an offer, an investment or a guarantee of marketplace approval.</span></label><div class="full next"><button class="btn btn-dark">Review my ${sup?'interest':'application'}</button></div></form><div class="formout" id="growOut"></div></div>`;
@@ -1664,8 +2008,8 @@ $('#pTypes').innerHTML=[['pantry','Brands, makers & manufacturers','Wellness pro
 $('#pPick').innerHTML=PARTNER_TYPES.map(t=>`<label><input type="checkbox" name="type" value="${t}">${t}</label>`).join('');
 const SITE_API=!window.claude&&/^https?:$/.test(location.protocol)&&!/claudeusercontent|claude\.ai/.test(location.host);
 async function sendForm(kind,data){const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,data,page:location.hash||'#/'})});if(!r.ok)throw new Error('send failed '+r.status);return r.json()}
-async function previewForm(f,out,kind){if(SITE_API){const btn=f.querySelector('button:not([type=button])');if(btn)btn.disabled=true;out.innerHTML='<p class="msg">Sending…</p>';
-  try{await sendForm(kind,Object.fromEntries(new FormData(f)));out.innerHTML=`<div class="note-box"><b>Thank you, we got it.</b> A real person from the Mama Green team will follow up soon.</div>`;f.reset()}
+async function previewForm(f,out,kind,okMsg,extra){if(SITE_API){const btn=f.querySelector('button:not([type=button])');if(btn)btn.disabled=true;out.innerHTML='<p class="msg">Sending…</p>';
+  try{await sendForm(kind,Object.assign(Object.fromEntries(new FormData(f)),extra||{}));track('form_submit',{kind});out.innerHTML=`<div class="note-box">${okMsg||'<b>Thank you, we got it.</b> A real person from the Mama Green team will follow up soon.'}</div>`;f.reset()}
   catch(e){out.innerHTML=`<div class="note-box"><b>That didn't go through.</b> Please try again in a moment, or use our <a href="${LIVE.partner}" target="_blank" rel="noopener">backup form ↗</a>.</div>`}
   finally{if(btn)btn.disabled=false}return}
  previewFormOld(f,out,kind)}
@@ -1679,7 +2023,7 @@ function provCard(p){return `<a href="#/provider/${p.id}" class="rv"><img src="i
 function slotCard(t,s){return `<div class="slotp rv"><div>${icon('partner')}<h3 class="serif" style="font-size:22px;margin:8px 0">${t}</h3><p>${s}</p><p style="margin-top:12px"><a class="link" href="#/partner">Join as a provider →</a></p></div></div>`}
 $('#provDir').innerHTML=PROVIDERS.map(provCard).join('')+slotCard('Wellness coach','Your practice here')+slotCard('Cooking class','Your class here')+slotCard('Community garden','Your program here')+slotCard('Fitness & movement','Your studio here');
 function drawProvider(id){const p=PROVIDERS.find(x=>x.id===id)||PROVIDERS[0];
- $('#provWrap').innerHTML=`<div class="prov-hero"><img src="img/${p.hero}" alt=""><div class="wrap"><div class="eyebrow" style="color:var(--lime)">Provider profile · ${esc(p.city)}</div><h1>${esc(p.name)}</h1><p style="max-width:620px;font-size:19px;margin-top:10px">${esc(p.lead)}</p><div class="next"><a class="btn btn-lime" href="#/partner">Book or inquire</a><button class="btn btn-line" style="color:#fff" data-ask="Tell me about Mama Green Kitchen's juice cleanses and meal prep.">Ask Mama</button></div></div></div>
+ $('#provWrap').innerHTML=`<div class="prov-hero"><img src="img/${p.hero}" alt=""><div class="wrap"><div class="eyebrow" style="color:var(--lime)">Provider profile · ${esc(p.city)}</div><h1>${esc(p.name)}</h1><p style="max-width:620px;font-size:19px;margin-top:10px">${esc(p.lead)}</p><div class="next"><a class="btn btn-lime" href="#/partner">Book or inquire</a><button class="btn btn-line" style="color:#fff" data-ask="Tell me about Mama Green Kitchen's juice resets and meal prep.">Ask Mama</button></div></div></div>
  <section class="chap" style="padding-top:60px"><div class="wrap"><h2 class="big">Services</h2><div class="svc" style="margin-top:30px">${p.services.map(s=>`<div class="panel">${icon(s.ico)}<h3>${s.n}</h3><p>${s.d}</p></div>`).join('')}</div>
  <div class="ed" style="margin-top:60px;min-height:0"><div class="ph"><img src="img/chef.jpg" alt="${esc(p.founder)}" loading="lazy"></div><div class="tx" style="background:var(--paper)"><div class="eyebrow">The founder</div><h2 class="big" style="font-size:clamp(34px,4vw,56px)">${esc(p.founder)}</h2><blockquote>“${esc(p.quote)}”<cite>${esc(p.founder)}</cite></blockquote><a class="link" href="#/story" style="margin-top:20px;align-self:flex-start">Read her story →</a></div></div>
  <div class="grid2" style="margin-top:40px"><div class="panel"><h3>The juices</h3>${p.juices.map(j=>`<p style="margin-top:10px"><b>${j.n}.</b> ${esc(j.d)}</p>`).join('')}<p class="fine">Flavors and ingredients as described by the founder. Full labels will be posted with each product.</p></div><div class="panel"><h3>Where to find them</h3><p>${esc(p.where)}</p><p style="margin-top:12px">${esc(p.contact)}</p></div></div>
@@ -1694,11 +2038,11 @@ const PROF=[
  ['household','People in your household',['Just me','2','3 to 4','5+']],
  ['meals','Home-cooked meals in a typical week',['0 to 2','3 to 5','6 to 10','11+']],
  ['focus','What you most want more of right now',['Energy','Less stress','Better sleep','Eating better','Movement','Family time','Time for me','Hydration']],
- ['interest','What sounds helpful (pick any)',['Juice cleanse','Weekly meal prep','Healthy home goods','Wellness tips by email','Just the check for now'],true]
+ ['interest','What sounds helpful (pick any)',['Juice reset','Weekly meal prep','Healthy home goods','Wellness tips by email','Just the check for now'],true]
 ];
 AS.prof=AS.prof||{};
-function profHTML(){return `<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">You, your business and your home</div><h2>A little about <em>your world.</em></h2><p class="lede" style="margin-top:10px">Eight quick taps so your snapshot fits your life. Skip anything you like.</p>
- <form id="profForm" class="prof"><label class="full">Business name (optional)<input id="pBiz" autocomplete="organization" value="${esc(AS.prof.biz||'')}"></label>
+function profHTML(){return `<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">You, your business and your home</div><h2>A little about <em>your world.</em></h2><p class="lede" style="margin-top:10px">A few quick taps so your snapshot fits your life and your business.</p>
+ <form id="profForm" class="prof"><label class="full">Business name<input id="pBiz" required autocomplete="organization" value="${esc(AS.prof.biz||'')}"></label>
  ${PROF.map(([k,l,opts,multi])=>`<div class="full pq"><b>${l}</b><div class="chips" data-k="${k}" data-multi="${multi?1:''}">${opts.map(o=>`<button type="button" class="${[].concat(AS.prof[k]||[]).includes(o)?'on':''}">${o}</button>`).join('')}</div></div>`).join('')}
  <div class="full as-nav"><button type="button" class="btn btn-line" id="asBack" style="color:var(--cream)">← Back</button><button class="btn btn-lime">Next →</button></div></form></div>`}
 function drawAS(){
@@ -1711,11 +2055,11 @@ function drawAS(){
   ${d.q.map((q,qi)=>`<div class="q"><p>${q}</p><div class="scale" data-q="${s-1}-${qi}">${[1,2,3,4,5].map(v=>`<button class="${AS.ans[(s-1)+'-'+qi]===v?'on':''}" data-v="${v}" aria-label="${v}, ${LABELS[v-1]}">${v}<small>${LABELS[v-1]}</small></button>`).join('')}</div></div>`).join('')}
   <div class="as-nav"><button class="btn btn-line" id="asBack" style="color:var(--cream)">← Back</button><button class="btn btn-lime" id="asNext" ${AS.ans[(s-1)+'-0']&&AS.ans[(s-1)+'-1']?'':'disabled'}>${s===8?'See my wheel →':'Next →'}</button></div></div></div></div>`}
  else if(s===9){h=profHTML()}
- else if(s===10){h=`<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">Almost there</div><h2>Want a copy of your <em>wheel?</em></h2><p class="lede" style="margin-top:12px">Your results show right away either way. ${SITE_API?'We keep your answers private and use them only to follow up with you.':'This preview form is not connected, so nothing you type is sent.'} To save your results with our team today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>.</p>
-  <form id="asForm"><label>First name<input id="fFn" autocomplete="given-name" required></label><label>Email<input id="fEm" type="email" autocomplete="email" required></label><label>Phone (optional)<input id="fPh" type="tel" autocomplete="tel"></label><label>Instagram (optional)<input id="fIg" placeholder="@yourhandle" autocomplete="off"></label>
+ else if(s===10){h=`<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">Almost there</div><h2>Where should we send <em>your wheel?</em></h2><p class="lede" style="margin-top:12px">Your results show right away. ${SITE_API?'We keep your answers private and use them only to follow up with you.':'This preview form is not connected, so nothing you type is sent.'} To save your results with our team today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>.</p>
+  <form id="asForm"><label>First name<input id="fFn" autocomplete="given-name" required></label><label>Email<input id="fEm" type="email" autocomplete="email" required></label><label>Phone<input id="fPh" type="tel" autocomplete="tel" required></label><label>Instagram (optional)<input id="fIg" placeholder="@yourhandle" autocomplete="off"></label>
   <label class="full">Which best describes you?<select id="fRole"><option>Founder or professional (shopper)</option><option>Product brand or maker</option><option>Wellness or service provider</option><option>Supporter and neighbor</option></select></label>
-  <label class="full chk"><input type="checkbox" id="fOk"><span>Yes, email me my results, VIP launch access and Mama Green Wellness news. I can unsubscribe anytime.</span></label>
-  <div class="full as-nav"><button class="btn btn-lime">Show my wheel →</button><button type="button" class="btn btn-line" style="color:var(--cream)" id="asSkip">Skip, just show me</button></div></form></div>`}
+  <label class="full chk"><input type="checkbox" id="fOk" checked><span>Send me VIP launch access and Mama Green Wellness news too.</span></label><p class="full fine" style="opacity:.85">By continuing, you agree that Mama Green Wellness may contact you by phone, text and email about your results, a free Wellness Check call and our services. Reply STOP to opt out of texts anytime.</p>
+  <div class="full as-nav"><button class="btn btn-lime">Show my wheel →</button></div></form></div>`}
  else{h=resultHTML()}
  el.innerHTML='<div class="wrap">'+asProg()+h+'</div>';
  if(s===0)$('#asGo').onclick=()=>{AS.step=1;drawAS();scrollTo(0,0)};
@@ -1723,7 +2067,7 @@ function drawAS(){
    if(AS.ans[s1+'-0']&&AS.ans[s1+'-1']&&sc.dataset.q.endsWith('-1'))setTimeout(()=>{if(AS.step===s1+1){AS.step++;drawAS();scrollTo(0,0)}},450)}));
  if($('#asBack'))$('#asBack').onclick=()=>{AS.step--;drawAS()};
  if($('#asNext'))$('#asNext').onclick=()=>{AS.step++;drawAS();scrollTo(0,0)};
- if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.step=11;AS.sent=SITE_API?'sending':null;drawAS();scrollTo(0,0);if(SITE_API)sendAS()};$('#asSkip').onclick=()=>{AS.step=11;drawAS();scrollTo(0,0)}}
+ if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.step=11;AS.sent=SITE_API?'sending':null;drawAS();scrollTo(0,0);if(SITE_API)sendAS()};if($('#asSkip'))$('#asSkip').onclick=()=>{AS.step=11;drawAS();scrollTo(0,0)}}
  if(s===9){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k;if(c.dataset.multi){let v=[].concat(AS.prof[k]||[]);v=v.includes(b.textContent)?v.filter(x=>x!==b.textContent):v.concat(b.textContent);AS.prof[k]=v;b.classList.toggle('on')}else{AS.prof[k]=b.textContent;$$('button',c).forEach(x=>x.classList.toggle('on',x===b))}}));$('#profForm').onsubmit=e=>{e.preventDefault();AS.prof.biz=$('#pBiz').value.trim();AS.step=10;drawAS();scrollTo(0,0)}}
  if(s===11){requestAnimationFrame(()=>requestAnimationFrame(()=>$('.res',el).classList.add('go')));bindAsk(el);$('#asAgain').onclick=()=>{AS.step=0;AS.ans={};drawAS()};$('#asBox').onclick=()=>{S.report.picks.forEach(id=>setQty(id,Math.max(1,qtyOf(id))));location.hash='#/box'}}
 }
@@ -1749,7 +2093,7 @@ function resultHTML(){
   <div class="band" style="margin-top:12px"><h4>From Mama's shelf · coming soon</h4><div class="picks">${picks.map(id=>`<a href="#/product/${id}"><div style="aspect-ratio:1;background:var(--paper);display:grid;place-items:center">${thumb(byId[id])}</div><span>${byId[id].name}</span></a>`).join('')}</div></div>
   <div class="as-nav" style="flex-wrap:wrap"><button class="btn btn-lime" data-ask="My Wellness Check: ${DIMS.map((d,i)=>d.s+' '+sc[i].toFixed(1)).join(', ')}. My focus areas are ${top.map(i=>DIMS[i].s).join(' and ')}. Help me make a simple plan for this week.">Make a plan with Mama</button><a class="btn btn-line" style="color:var(--cream)" href="#/myhome">Open my Home Report</a><button class="btn btn-line" style="color:var(--cream)" id="asBox">Build a box from this</button><button class="btn btn-line" style="color:var(--cream)" id="asAgain">Retake</button></div>
   ${AS.lead&&SITE_API?`<p class="fine" id="asSent">${AS.sent==='ok'?'Saved. We\'ll follow up by email.':AS.sent==='fail'?'We couldn\'t save your details. <button class="link" id="asRetry" style="color:var(--lime)">Try again</button>':'Saving your results…'}</p>`:''}${AS.lead&&!SITE_API?`<p class="fine">Preview only: your details were not sent anywhere. To get your results by email today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>, which saves to our CRM.</p>`:''}
-  <div class="bands" style="margin-top:12px"><div class="band"><h4>Next: Mama Green Kitchen</h4><p style="opacity:.9">Juice cleanses and weekly plant-based meal prep from our founder's kitchen.</p><p style="margin-top:10px"><a class="btn btn-sm btn-lime" href="#/consult">Request a consultation</a></p></div><div class="band"><h4>The marketplace is coming soon</h4><p style="opacity:.9">Pantry, kitchen, body and household goods that pass the Mama Standard.</p><p style="margin-top:10px"><a class="btn btn-sm btn-line" style="color:var(--cream)" href="#/shop">Take a first look</a></p></div></div>
+  <div class="bands" style="margin-top:12px"><div class="band"><h4>Next: your free Wellness Check call</h4><p style="opacity:.9">A short call with our team to talk through your wheel, your week and how Mama Green Kitchen's juice resets and meal prep could help.</p><p style="margin-top:10px"><a class="btn btn-sm btn-lime" href="${BOOK_URL()}" ${CALENDLY?'target="_blank" rel="noopener"':''}>Book my Wellness Check call</a></p></div><div class="band"><h4>The marketplace is coming soon</h4><p style="opacity:.9">Pantry, kitchen, body and household goods that pass the Mama Standard.</p><p style="margin-top:10px"><a class="btn btn-sm btn-line" style="color:var(--cream)" href="#/shop">Take a first look</a></p></div></div>
   ${care}<p class="fine">This self-check is for reflection and goal-setting, not a clinical diagnosis. Scores of 1 to 2 mark a priority area, 3 is steady, 4 to 5 is a strength. For health concerns, talk with your doctor.</p>
  </div></div></div>`;
 }
@@ -1761,10 +2105,10 @@ async function sendAS(){const sc=DIMS.map((d,i)=>((AS.ans[i+'-0']||3)+(AS.ans[i+
 
 
 /* ---------- Router ---------- */
-const TITLES={home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'The Mama Standard',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
+const TITLES={services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
 function route(){
  let h=location.hash||'#/';if(h==='#ask')return;if(h==='#main'){return}
- const [,v,arg]=h.split('/');let view=v||'home';
+ const [,v,arg]=h.split('/');let view=v||'home';if(view==='approved')view='standard';
  if(view==='present'){presStart();view='home'}else if($('#pres').classList.contains('on'))presExit(true);
  if(view==='intro')view='home';
  const cur=TITLES[view]?view:'home';
@@ -1779,9 +2123,11 @@ function route(){
  if(cur==='grow')drawGrow(arg);
  if(cur==='provider')drawProvider(arg);
  if(cur==='home')drawHomeRow();
+ if(cur==='product')track('product_view',{id:arg});if(cur==='grow'&&arg==='factor-herbals')track('campaign_visit',{campaign:'factor-herbals'});
  drawXP();
  $$('.rail a,.strip a,.bnav a').forEach(a=>{const r=a.dataset.route;a.classList.toggle('on',r===h||(r!=='#/'&&r!=='#ask'&&h.startsWith(r)))});
- document.title=cur==='home'?TITLES.home:(cur==='product'&&byId[arg]?byId[arg].name:TITLES[cur])+' | Mama Green Wellness';
+ document.title=cur==='home'?TITLES.home:(cur==='grow'&&arg==='factor-herbals')?'Factor Herbals Coming Soon | Mama Green Grow':(cur==='product'&&byId[arg]?byId[arg].name:TITLES[cur])+' | Mama Green Wellness';
+ setMeta(cur==='grow'&&arg==='factor-herbals'?'Discover Factor Herbals, an emerging transformative lifestyle wellness brand. Follow its development through Mama Green Grow and register for exclusive launch updates.':META_DEFAULT);
  if(!presOn)scrollTo({top:0,behavior:'instant'});
  requestAnimationFrame(observe);
 }
@@ -1803,17 +2149,23 @@ $$('.roomrow').forEach(r=>{let d=false,sx,sl;r.addEventListener('pointerdown',e=
 /* ---------- Ask Mama: live AI when available, offline guided demo otherwise ---------- */
 const P_LINE=p=>`${p.id} = ${p.name} (${p.brand}; ${DEPTS[p.dept].name}; status ${STATUS[p.status].l}${p.example?'; example listing, partner confirmation pending':''}${p.price?'; brand list price '+money(p.price.amt)+' '+p.price.per:'; price at launch'})`;
 const MGK=PROVIDERS[0];
-const SYSTEM=`You are Mama, the AI helper on the Mama Green Wellness website. Brand essence: LOVE. "Love is a daily necessity." Taglines: "Live Everyday Whole", "Care Is the Standard". The phrase "like Mama would" is never used alone: always put an action before it with a comma, e.g. "Eat greens, like Mama would." Atlanta based. Founder: Empress Satis. The brand began as Mama Green Kitchen, a plant-based kitchen known for cold-pressed juices; today Mama Green Kitchen focuses on juice cleanses and meal prep (programs, pricing and delivery area to be announced). Its juices are reported to be carried through Get Fruity Cafe and YOL Juice Market across eight Atlanta stores; never give store addresses.
+const SYSTEM=`You are Mama, the AI helper on the Mama Green Wellness website. Brand essence: LOVE. "Love is a daily necessity." Taglines: "Live Everyday Whole", "Care Is the Standard". The phrase "like Mama would" is never used alone: always put an action before it with a comma, e.g. "Eat greens, like Mama would." Atlanta based. Founder: Empress Satis. The brand began as Mama Green Kitchen, a plant-based kitchen known for cold-pressed juices; today Mama Green Kitchen focuses on juice resets and meal prep (programs, pricing and delivery area to be announced). Its juices are reported to be carried through Get Fruity Cafe and YOL Juice Market across eight Atlanta stores; never give store addresses.
 Voice: warm, energetic, practical, Southern-hospitable, plain everyday words. Short paragraphs, no emoji, no markdown headings or bullet symbols. Two or three short paragraphs at most unless a recipe is asked for.
 Food you suggest: plant-based; no soy, no added refined sugar or syrups (fruit and dates are fine), no imitation meats.
 Honesty: you are an AI and say so if asked. This is an Expo preview: nothing is for sale yet and no orders, payments or bookings can be made. Never invent prices, stock, shipping, reviews, partnerships, certifications or statistics. Only quote prices below, and call them "the brand's own list price"; Mama Green pricing is not set. Never call anything "Mama Green Approved" (only the founder grants that, and nothing has it yet). Items marked example listing are not confirmed partners; say so when relevant.
-Health: never diagnose, never say a food, juice or cleanse treats, cures or detoxes anything. Suggest a doctor or registered dietitian for health questions, and before any cleanse if someone is pregnant, on medication or managing a condition. If someone mentions crisis or self-harm, respond with care and point them to the 988 Suicide and Crisis Lifeline (call or text 988 in the US).
-Today's journey, in order: 1) the free Wellness Check (8 areas of life, business and home; about 3 minutes), 2) the marketplace, coming soon (join the early-access list), 3) Mama Green Kitchen services: juice cleanses and weekly plant-based meal prep (request a consultation), 4) the founder's story. Many visitors are entrepreneurs at the Atlanta Small Business Expo. Gently guide people to the next useful step, usually the Wellness Check first, without being pushy.
+Health: never diagnose, never say a food, juice or cleanse treats, cures or detoxes anything. Suggest a doctor or registered dietitian for health questions, and before any juice reset if someone is pregnant, on medication or managing a condition. If someone mentions crisis or self-harm, respond with care and point them to the 988 Suicide and Crisis Lifeline (call or text 988 in the US).
+Today's journey, in order: 1) the free Wellness Check (8 areas of life, business and home; about 3 minutes), 2) the marketplace, coming soon (join the early-access list), 3) Mama Green Kitchen services: juice resets and weekly plant-based meal prep (request a consultation), 4) the founder's story. Many visitors are entrepreneurs at the Atlanta Small Business Expo. Gently guide people to the next useful step, usually the Wellness Check first, without being pushy.
 If you don't know something, or it needs a real person (pricing, scheduling, custom plans, orders, partnerships, anything not in these notes), say warmly: "Let me get back to you on that," and call request_followup so the visitor can leave their contact. Never guess.
-Site: Marketplace (Kitchen, Pantry, Body, Household, Guides & Kits), Build a Box, My Home (Home Report, routines, subscriptions, lessons), Wellness Check (8 areas), Mama Green Grow (founding campaign slots for Atlanta makers, illustrative only, no payments), Partner With Mama, Providers (Mama Green Kitchen), Our Story. Pages for go_to also include consult (request a consultation). Use add_to_box when someone wants items added (exact ids only) and go_to to offer a button to a page.
+Brand pillars: Love Is a Daily Necessity; Care Is the Standard; Live Everyday Whole; GO GREEN; Generational Wellness. "Honor the roots. Elevate the route. Nourish the future." Mama Green Wellness is plant-forward, not vegan-only, and never judges anyone's diet; meet people where they are. Never use fear-based language. The House of Mama Green has three areas: BODY, HOME, EARTH.
+Founder story (only these facts): Empress Satis; family roots in Mississippi and Louisiana; raised in California; her mother chose a different route with alternative personal-care and household products; her family's experiences with breast cancer deepened her study of nourishment and holistic living (never imply any food or product prevents or cures cancer or any disease); her daughter was her first student in her "school of remembering".
+New products (concepts, not for sale yet, no prices, ingredients or weights published): Mama Green Pantry signature seasonings Taco Bout Flava (smoky Southwestern), Godis Garden (herbal), Jerkalicious (Caribbean-inspired jerk); the Mama Green Reset 1-, 2- and 3-Day Juice Resets (juices, bottle counts, schedule, price and lead time to be confirmed; not a treatment; doctor first if pregnant, nursing, on medication, diabetic, kidney disease or under 18); Mama Green Lifestyle organic cotton canvas totes (organic claim pending supplier confirmation): "Did you eat your greens today?", "I choose wealth and wellness.", "Go Green. Mama Green Wellness." Signature sauces and specialty batters are coming soon.
+Mama Green Kitchen services by consultation: Personalized Meal Prep and Private Catering (inquiry form on the services page; nothing is booked or charged until confirmed).
+Mama Green Approved is an internal CARE standard, not a third-party certification; nothing has earned it yet. Its proposed ingredient exclusion list is a draft under internal review.
+Mama Green Grow's founding campaign 001 is Factor Herbals ("Find your factor. Make yourself a factor."), a transformative lifestyle wellness brand in development; its founder's name and details are not published yet; The 90-Day Factor is a preview of an upcoming experience, not a coaching, medical or supplement program; its products (OhSh*t, Mason Moss, Clarity Cleanse Tea, Detox, Who Dis?) are in development, not for sale, with no health claims.
+Site: Marketplace (Kitchen, Pantry, Body, Household, Guides & Kits), Build a Box, My Home (Home Report, routines, subscriptions, lessons), Wellness Check (8 areas), Mama Green Grow (founding campaign slots for Atlanta makers, illustrative only, no payments), Partner With Mama, Providers (Mama Green Kitchen), Our Story. Pages for go_to also include consult (Wellness Check call), services (meal prep and catering inquiry), approved (Mama Green Approved), said (Mama Said editorial), gogreen, contact, policies, factor (Factor Herbals campaign), reset, lifestyle. Use add_to_box when someone wants items added (exact ids only) and go_to to offer a button to a page.
 Catalog:
 ${PRODUCTS.map(P_LINE).join('\n')}`;
-const PAGES={home:'#/',consult:'#/consult',shop:'#/shop',kitchen:'#/shop/kitchen',pantry:'#/shop/pantry',body:'#/shop/body',household:'#/shop/household',guides:'#/shop/guides',box:'#/box',myhome:'#/myhome',assessment:'#/assessment',standard:'#/standard',grow:'#/grow',partner:'#/partner',providers:'#/providers','mama-green-kitchen':'#/provider/mama-green-kitchen',story:'#/story',guided:'#/guided',voice:'#/voice',full:'#/full'};
+const PAGES={home:'#/',consult:'#/consult',services:'#/services',approved:'#/standard',said:'#/said',gogreen:'#/gogreen',contact:'#/contact',policies:'#/policies',factor:'#/grow/factor-herbals',reset:'#/shop/reset',lifestyle:'#/shop/lifestyle',shop:'#/shop',kitchen:'#/shop/kitchen',pantry:'#/shop/pantry',body:'#/shop/body',household:'#/shop/household',guides:'#/shop/guides',box:'#/box',myhome:'#/myhome',assessment:'#/assessment',standard:'#/standard',grow:'#/grow',partner:'#/partner',providers:'#/providers','mama-green-kitchen':'#/provider/mama-green-kitchen',story:'#/story',guided:'#/guided',voice:'#/voice',full:'#/full'};
 let pendingNote='',pendingGo=null,pendingFollow=false;
 function toolAdd(ids,room){const ok=[];(ids||[]).forEach(id=>{if(byId[id]&&setQty(id,qtyOf(id)+1))ok.push(byId[id].name)});if(DEPTS[room]&&room!=='guides')S.box.room=room;save();pendingNote=ok.length?'Added to your box: '+ok.join(', '):'';if(ok.length)pendingGo='#/box';return ok}
 const TOOLS=[
@@ -1835,7 +2187,7 @@ const askEl=$('#ask'),logEl=$('#log'),inp=$('#askIn'),sendBtn=$('#sendBtn');
 function setText(el,t){el.innerHTML='';String(t).split(/\n{2,}/).forEach(par=>{const p=document.createElement('p');p.textContent=par.trim();if(p.textContent)el.append(p)})}
 function addMsg(role,t){const d=document.createElement('div');d.className='msg '+role;setText(d,t);logEl.append(d);logEl.scrollTop=logEl.scrollHeight;return d}
 function starters(list){const s=document.createElement('div');s.className='starters';list.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>send(t);s.append(b)});logEl.append(s);logEl.scrollTop=logEl.scrollHeight}
-function greet(){if(greeted)return;greeted=true;addMsg('mama',"Hey, baby. I'm Mama, the AI helper here. Tell me what's going on at home, and we'll figure out something good together.");starters(['Where should I start with my wellness?','Tell me about the juice cleanses','How does weekly meal prep work?','What is coming to the marketplace?','I own a business. Can we partner?'])}
+function greet(){if(greeted)return;greeted=true;addMsg('mama',"Hey, baby. I'm Mama, the AI helper here. Tell me what's going on at home, and we'll figure out something good together.");starters(['Where should I start with my wellness?','Tell me about the juice resets','How does meal prep or catering work?','What is coming to the marketplace?','I own a business. Can we partner?'])}
 function openAsk(q){askEl.classList.add('open');askEl.setAttribute('aria-hidden','false');document.body.classList.add('asking');document.body.style.overflow='hidden';greet();setTimeout(()=>inp.focus({preventScroll:true}),400);if(q)send(q)}
 function closeAsk(){askEl.classList.remove('open');askEl.setAttribute('aria-hidden','true');document.body.classList.remove('asking');document.body.style.overflow='';if(ctrl)ctrl.abort()}
 function bindAsk(root){$$('[data-ask]',root).forEach(b=>{if(b._a)return;b._a=1;b.addEventListener('click',e=>{e.preventDefault();openAsk(b.dataset.ask||'')})})}
@@ -1844,12 +2196,16 @@ function bindAsk(root){$$('[data-ask]',root).forEach(b=>{if(b._a)return;b._a=1;b
 const DEMO=[
  [/crisis|suicid|kill myself|hurt myself|self.?harm/i,()=>({t:"I'm really glad you told me. You deserve care right now. Please call or text 988 to reach the Suicide and Crisis Lifeline, any time, day or night. If you're in danger, call 911. I'm still right here with you."})],
  [/diagnos|cure|treat|disease|diabet|blood pressure|cancer|medic|pregnan/i,()=>({t:"I can't diagnose or tell you what will fix a health condition, and I won't pretend to. A doctor or registered dietitian is the right person for that.\n\nWhat I can do is help with the everyday: a simple plate, a calmer routine, a kitchen that makes the good choice easy.",go:'#/assessment',gl:'Take the Wellness Check'})],
- [/cleanse|juice|meal prep|electric apple|vacay|kitchen provider|satis/i,()=>({t:`Mama Green Kitchen is where it all began. Empress Satis makes cold-pressed juices with no added sugar, and today the kitchen focuses on juice cleanses and weekly plant-based meal prep. Electric Apple was the first juice. Vacay is tropical fruit sweetened with dates.\n\nPrograms, pricing and delivery area are still being set, so I can't quote those yet. If you're pregnant, on medication or managing a condition, check with your doctor before any cleanse.`,go:'#/provider/mama-green-kitchen',gl:'See Mama Green Kitchen'})],
+ [/factor|90.?day|ohsh|mason moss|clarity/i,()=>({t:"Factor Herbals is the first founding campaign of Mama Green Grow: a transformative lifestyle wellness brand in development. Their slogan says it best: find your factor, make yourself a factor.\n\nIts products and The 90-Day Factor are still in development, so nothing is for sale yet. You can join their early-access list for first news.",go:'#/grow/factor-herbals',gl:'Discover Factor Herbals'})],
+ [/cater|event|party|wedding|meal prep/i,()=>({t:"Mama Green Kitchen offers personalized meal prep and private catering by consultation. Tell us your dates, your guests or meals, and your dietary needs, and a real person will reach out to plan the menu and pricing with you.",go:'#/services',gl:'Start an inquiry'})],
+ [/season|taco|jerk|godis|garden blend|spice/i,()=>({t:"Our signature Mama Green Pantry seasonings are coming soon: Taco Bout Flava, smoky Southwestern; Godis Garden, a robust herbal blend; and Jerkalicious, Caribbean-inspired jerk. Ingredients, sizes and prices will be published from the final labels.\n\nSeason with love, like Mama would.",go:'#/shop/pantry',gl:'See the Pantry'})],
+ [/tote|bag|merch/i,()=>({t:"The Mama Green Lifestyle collection starts with three canvas totes: \"Did you eat your greens today?\", \"I choose wealth and wellness.\" and \"Go Green.\" We're confirming the organic cotton details with our supplier before they go on sale.",go:'#/shop/lifestyle',gl:'See the totes'})],
+ [/cleanse|juice|meal prep|electric apple|vacay|kitchen provider|satis/i,()=>({t:`Mama Green Kitchen is where it all began. Empress Satis makes cold-pressed juices with no added sugar, and today the kitchen focuses on juice resets and weekly plant-based meal prep. Electric Apple was the first juice. Vacay is tropical fruit sweetened with dates.\n\nPrograms, pricing and delivery area are still being set, so I can't quote those yet. If you're pregnant, on medication or managing a condition, check with your doctor before any juice reset.`,go:'#/provider/mama-green-kitchen',gl:'See Mama Green Kitchen'})],
  [/where.*(buy|find|get)|store|locat|address/i,()=>({t:"Mama Green Kitchen juices are reported to be carried through Get Fruity Cafe and YOL Juice Market across eight Atlanta stores. We'll post the exact locations once they're verified. The online shop isn't open yet. This is our Expo preview.",go:'#/providers',gl:'See providers'})],
- [/coming|marketplace|shop|products/i,()=>({t:"The Mama Green marketplace is coming soon: pantry staples like our Sunday Greens Seasoning and Hibiscus Tea, kitchen tools, body care and household goods. Every product gets checked against the Mama Standard first.\n\nJoin the early-access list on the home page and you'll be first to know.",go:'#/shop',gl:'Take a first look'})],
+ [/coming|marketplace|shop|products/i,()=>({t:"The Mama Green marketplace is coming soon: signature seasonings, the Mama Green Reset juice programs, reusable totes, kitchen tools, body care and household goods. Every product has to earn its place through Mama Green Approved.\n\nJoin the early-access list on the home page and you'll be first to know.",go:'#/shop',gl:'Take a first look'})],
  [/box|bundle|fill|kitchen box|build/i,q=>{const room=/body|bath|skin/i.test(q)?'body':/house|clean|household/i.test(q)?'household':/pantry|spice|season/i.test(q)?'pantry':'kitchen';const ids=PRODUCTS.filter(p=>p.dept===room).slice(0,3).map(p=>p.id);const ok=toolAdd(ids,room);return {t:`Let's start you a ${DEPTS[room].name} box. I put in ${ok.join(', ')||'a few favorites'}. Open your box to change amounts, swap things out or set how often it comes.\n\nThese are example picks while partners are confirmed.`}}],
  [/grow|campaign|crowdfund|invest|kickstarter|factor/i,()=>({t:"Mama Green Grow is how we help founders get to the shelf. Factor Herbals is the first business we're growing together, with more founding slots opening. Good things grow together.\n\nRight now the figures are illustrative and no money is taken. Pledging only opens after legal and payment review, and nothing promises a spot in the marketplace.",go:'#/grow',gl:'See Mama Green Grow'})],
- [/partner|vendor|wholesale|supplier|my product|brand|sell/i,()=>({t:"We'd love to hear from you. We look for clean, honest ingredients, packaging that respects the earth and makers who care like Mama would.\n\nPick what fits you on the partner page. For the Expo, the live partner form on our current site is the one that sends.",go:'#/partner',gl:'Partner With Mama'})],
+ [/partner|vendor|wholesale|supplier|my product|brand|sell/i,()=>({t:"We'd love to hear from you. We look for clean, honest ingredients, packaging that respects the earth and makers who care, like Mama would.\n\nPick what fits you on the partner page. For the Expo, the live partner form on our current site is the one that sends.",go:'#/partner',gl:'Partner With Mama'})],
  [/greens|collard|cook|dinner|recipe|taco|meal/i,q=>/taco/i.test(q)?{t:"Taco night, Mama style. Pull oyster mushrooms into strips and brown them in a hot cast-iron pan, in small batches so they crisp. Warm black beans with cumin, garlic and a squeeze of lime.\n\nPile it in warm tortillas with cabbage, avocado and salsa. Nobody misses a thing.",go:'#/product/taco-kit',gl:'See the taco kit'}:{t:"Let's keep it simple. Wash a big bunch of collards, strip the stems and slice them thin. Soften onion and garlic in a little oil, add the greens with a splash of water and a pinch of seasoning, and let them go low and slow until tender.\n\nFinish with lemon or a little vinegar. Serve with beans and cornbread and call the family in.",go:'#/product/sunday-greens',gl:'Sunday Greens Seasoning'}],
  [/start|where should|wellness|check|assess|score|stress|tired|sleep|encourag/i,()=>({t:"Sounds like you could use a moment for yourself. The Wellness Check takes about three minutes. It looks at eight parts of life, from rest to home to spirit, and gives you a couple of small, doable ideas for the week.\n\nIt's not medical. It's a mirror and a little encouragement.",go:'#/assessment',gl:'Take the Wellness Check'})],
  [/book|schedul|appointment|consult|order|deliver/i,()=>({t:"Let's get you connected with a real person. Leave your name and the best way to reach you, and the team will follow up about it.",follow:true})],
@@ -1900,7 +2256,7 @@ const SLIDES=[
  {img:'patio-sip.jpg',n:'04 · Personal',h:'A Wellness Check that <em>listens.</em>',p:'Eight areas of life in about three minutes. You get a wheel, your strengths, and two small, doable ideas for the week. Never a diagnosis.',li:['Feeds My Home and Build a Box','Take it now at our booth QR']},
  {img:'towels.jpg',n:'05 · Trust',h:'The Mama <em>Standard.</em>',p:'Good for the body, good for the home, good for the earth. Nothing is Mama Green Approved until our founder signs off on that exact product.',li:['Concept · Under review · Conditional · Approved','No invented reviews or claims']},
  {img:'citrus-salad.jpg',n:'06 · Grow together',h:'Good things <em>grow together.</em>',p:'Mama Green Grow opens three founding slots for Atlanta makers, and Partner With Mama welcomes brands, suppliers, providers and community groups.',li:['Register interest today','Figures shown are illustrative']},
- {img:'kitchen-laugh.jpg',n:'07 · Where it began',h:'Mama Green <em>Kitchen.</em>',p:'Empress Satis\' cold-pressed juices, juice cleanses and plant-based meal prep. Ask Mama, our AI helper, is on every page to guide you.',li:['Go Green. Just Like Mama!','Scan the QR to take the Wellness Check']}
+ {img:'kitchen-laugh.jpg',n:'07 · Where it began',h:'Mama Green <em>Kitchen.</em>',p:'Empress Satis\' cold-pressed juices, juice resets and plant-based meal prep. Ask Mama, our AI helper, is on every page to guide you.',li:['Go Green. Just Like Mama!','Scan the QR to take the Wellness Check']}
 ];
 let presOn=false,presI=0,presT=null,presPaused=false,presStartAt=0,presLeft=0;
 const PDUR=13000;

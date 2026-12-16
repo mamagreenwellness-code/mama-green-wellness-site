@@ -1,5 +1,5 @@
 import {readJson,send,insert,clip} from './_lib.mjs';
-const KINDS=new Set(['Wellness Check','Waitlist','Consultation request','Ask Mama follow-up','Partner inquiry','Grow application','Grow interest']);
+const KINDS=new Set(['Wellness Check','Waitlist','Consultation request','Ask Mama follow-up','Partner inquiry','Grow application','Grow interest','Kitchen service inquiry','Factor Herbals early access','Newsletter','Contact message']);
 export default async function handler(req,res){
   if(req.method!=='POST')return send(res,405,{error:'POST only'});
   try{

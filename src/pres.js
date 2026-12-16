@@ -6,7 +6,7 @@ const SLIDES=[
  {img:'patio-sip.jpg',n:'04 · Personal',h:'A Wellness Check that <em>listens.</em>',p:'Eight areas of life in about three minutes. You get a wheel, your strengths, and two small, doable ideas for the week. Never a diagnosis.',li:['Feeds My Home and Build a Box','Take it now at our booth QR']},
  {img:'towels.jpg',n:'05 · Trust',h:'The Mama <em>Standard.</em>',p:'Good for the body, good for the home, good for the earth. Nothing is Mama Green Approved until our founder signs off on that exact product.',li:['Concept · Under review · Conditional · Approved','No invented reviews or claims']},
  {img:'citrus-salad.jpg',n:'06 · Grow together',h:'Good things <em>grow together.</em>',p:'Mama Green Grow opens three founding slots for Atlanta makers, and Partner With Mama welcomes brands, suppliers, providers and community groups.',li:['Register interest today','Figures shown are illustrative']},
- {img:'kitchen-laugh.jpg',n:'07 · Where it began',h:'Mama Green <em>Kitchen.</em>',p:'Empress Satis\' cold-pressed juices, juice cleanses and plant-based meal prep. Ask Mama, our AI helper, is on every page to guide you.',li:['Go Green. Just Like Mama!','Scan the QR to take the Wellness Check']}
+ {img:'kitchen-laugh.jpg',n:'07 · Where it began',h:'Mama Green <em>Kitchen.</em>',p:'Empress Satis\' cold-pressed juices, juice resets and plant-based meal prep. Ask Mama, our AI helper, is on every page to guide you.',li:['Go Green. Just Like Mama!','Scan the QR to take the Wellness Check']}
 ];
 let presOn=false,presI=0,presT=null,presPaused=false,presStartAt=0,presLeft=0;
 const PDUR=13000;
