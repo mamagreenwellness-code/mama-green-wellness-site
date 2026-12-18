@@ -943,6 +943,29 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 .grow-feature .fh-ph img.fhm{position:absolute;inset:auto auto 16px 16px;width:72px;height:auto;object-fit:contain;background:#FAF9F5;border-radius:16px;padding:8px}
 .fh-wide{margin:40px 0 0}.fh-wide img{width:100%;aspect-ratio:21/9;object-fit:cover}.fh-wide figcaption{font-size:12px;color:#666;margin-top:6px}@media(max-width:700px){.fh-wide img{aspect-ratio:4/3}}
 
+/* ===== Hero v3 (12-17): calm cream, wellness-symbol slides ===== */
+.hero.hero-check{color:#14261F;background:#FBF6E9;align-items:center}
+.hero-check::after{z-index:1;background:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(251,246,233,.96) 35%,rgba(251,246,233,.55) 75%,rgba(251,246,233,.15) 100%)}
+.hero-check .wrap{position:relative;z-index:2;grid-template-columns:1fr;text-align:center;justify-items:center}
+.hero-check .wrap>div:first-child{max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.hero-check h1{color:#00674B}.hero-check h1 em{color:#E12B36;font-style:italic}
+.hero-check .eyebrow{color:#008653}.hero-check .note{opacity:.75;padding-left:0}
+.hero-check .hero-sub{margin-left:auto;margin-right:auto}.hero-check .hero-cta{justify-content:center}
+.hero-check .btn-line{color:#00674B;border-color:#00674B}
+.hero-check .hero-wheel{display:none}.hero-check .hero-dims{justify-content:center}
+.hero-check .hero-dims span{background:rgba(255,255,255,.6);border-color:rgba(0,103,75,.18);color:#14261F}
+.hero-slides{inset:0;background:none;transform:none}
+.hero-slides .hs{position:absolute;inset:0;background:url(img/hf-symbols.jpg) var(--pos)/cover no-repeat;opacity:0;transform:scale(var(--z));transform-origin:var(--pos);transition:opacity 1.6s ease}
+.hero-slides .hs.on{opacity:1;animation:hsKB 8s linear forwards}
+@keyframes hsKB{from{transform:scale(var(--z))}to{transform:scale(calc(var(--z) + .08))}}
+.hs-cap{position:absolute;z-index:2;right:clamp(16px,3vw,40px);bottom:clamp(14px,3vh,30px);display:flex;align-items:center;gap:12px;font:800 11.5px var(--sans,Manrope),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#00674B;background:rgba(251,246,233,.85);backdrop-filter:blur(8px);border-radius:999px;padding:8px 14px}
+.hs-dots{display:flex;gap:6px}.hs-dots em{width:6px;height:6px;border-radius:50%;background:rgba(0,103,75,.25)}.hs-dots em.on{background:#E12B36}
+.hero h1 .ln span{animation-fill-mode:both}
+@media (prefers-reduced-motion:reduce){.hero h1 .ln span{transform:none;animation:none}.hero-slides .hs.on{animation:none}}
+@media(max-width:860px){.hero.hero-check{min-height:calc(100svh - var(--hdr));align-items:center}.hero-check::after{background:radial-gradient(ellipse 95% 55% at 50% 50%,rgba(251,246,233,.97) 45%,rgba(251,246,233,.6) 85%,rgba(251,246,233,.3) 100%)}.hero-check .hero-dims{display:none}.hero-check .hero-cta .btn-line{flex:0 0 auto;border:0;text-decoration:underline;padding:6px 0}.hs-cap{left:50%;right:auto;transform:translateX(-50%);bottom:12px;white-space:nowrap}}
+.hero-check .bg.hero-slides{background-image:none!important;transform:none!important}
+@media(max-width:860px){.hs-cap{top:12px;bottom:auto}}
+
 </style>
 </head>
 <body>
@@ -1002,13 +1025,14 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 <!-- ================= HOME ================= -->
 <section class="view" data-view="home">
   <div class="hero hero-check">
-    <div class="bg" data-par=".12"></div>
+    <div class="bg hero-slides" aria-hidden="true"><i class="hs on" style="--pos:center 50%;--z:1.0" data-cap="Cowrie shells · wealth"></i><i class="hs" style="--pos:22% 30%;--z:1.35" data-cap="Mortar &amp; pestle · roots"></i><i class="hs" style="--pos:80% 35%;--z:1.45" data-cap="Hibiscus &amp; tea · love"></i><i class="hs" style="--pos:30% 85%;--z:1.4" data-cap="Shea &amp; aloe · care"></i></div>
+    <div class="hs-cap" aria-hidden="true"><span>Cowrie shells · wealth</span><b class="hs-dots"><em class=on></em><em></em><em></em><em></em></b></div>
     <div class="wrap">
       <div>
-        <div class="eyebrow">Free · About 3 minutes · Made for entrepreneurs</div>
-        <h1><span class="ln"><span>How is the</span></span><span class="ln"><span><em>whole you</em> doing?</span></span></h1>
-        <p class="hero-sub">Take the Mama Green Wellness Check. Eight areas of your life, business and home, one honest snapshot, and two small steps for this week.</p>
-        <div class="row hero-cta"><a class="btn btn-lime btn-big" href="#/assessment">Start my Wellness Check →</a><button class="btn btn-line" data-ask="">Ask Mama a question</button></div>
+        <div class="eyebrow">Love is a daily necessity</div>
+        <h1><span class="ln"><span>Check in with</span></span><span class="ln"><span><em>the whole you.</em></span></span></h1>
+        <p class="hero-sub">The free Mama Green Wellness Check: eight areas of your life, one honest snapshot, two small steps for this week. About 3 minutes.</p>
+        <div class="row hero-cta"><a class="btn btn-lime btn-big" href="#/assessment">Start my Wellness Check →</a><button class="btn btn-line" data-ask="">or ask Mama a question</button></div>
         <div class="hero-dims" id="heroDims"></div>
         <p class="note">Not medical advice. Your answers stay private.</p>
       </div>
@@ -2278,6 +2302,11 @@ addEventListener('keydown',e=>{if(!presOn)return;if(e.key==='ArrowRight')presGo(
 $('#decoA').innerHTML=icon('kitchen').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoA').setAttribute('fill','none');$('#decoA').setAttribute('stroke','#14261F');$('#decoA').setAttribute('stroke-width','2');
 $('#decoB').innerHTML=icon('drinks').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoB').setAttribute('fill','none');$('#decoB').setAttribute('stroke','#14261F');$('#decoB').setAttribute('stroke-width','2');
 updateCount();setHdr();route();par();railTop();
+
+/* hero slides */
+(function(){const s=[...document.querySelectorAll('.hero-slides .hs')];if(s.length<2)return;const cap=document.querySelector('.hs-cap span'),dots=[...document.querySelectorAll('.hs-dots em')];let i=0;
+const go=n=>{s[i].classList.remove('on');dots[i]&&dots[i].classList.remove('on');i=n%s.length;s[i].classList.add('on');dots[i]&&dots[i].classList.add('on');if(cap)cap.textContent=s[i].dataset.cap};
+window.__heroGo=go;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{if(!document.hidden)go(i+1)},6000)})();
 
 </script>
 </body>

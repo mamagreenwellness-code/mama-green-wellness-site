@@ -432,3 +432,8 @@ $$('.roomrow').forEach(r=>{let d=false,sx,sl;r.addEventListener('pointerdown',e=
 $('#decoA').innerHTML=icon('kitchen').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoA').setAttribute('fill','none');$('#decoA').setAttribute('stroke','#14261F');$('#decoA').setAttribute('stroke-width','2');
 $('#decoB').innerHTML=icon('drinks').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoB').setAttribute('fill','none');$('#decoB').setAttribute('stroke','#14261F');$('#decoB').setAttribute('stroke-width','2');
 updateCount();setHdr();route();par();railTop();
+
+/* hero slides */
+(function(){const s=[...document.querySelectorAll('.hero-slides .hs')];if(s.length<2)return;const cap=document.querySelector('.hs-cap span'),dots=[...document.querySelectorAll('.hs-dots em')];let i=0;
+const go=n=>{s[i].classList.remove('on');dots[i]&&dots[i].classList.remove('on');i=n%s.length;s[i].classList.add('on');dots[i]&&dots[i].classList.add('on');if(cap)cap.textContent=s[i].dataset.cap};
+window.__heroGo=go;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{if(!document.hidden)go(i+1)},6000)})();
