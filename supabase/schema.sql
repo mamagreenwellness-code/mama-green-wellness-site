@@ -34,3 +34,21 @@ drop policy if exists "website can add ask logs" on public.ask_logs;
 create policy "website can add ask logs" on public.ask_logs for insert to anon with check (char_length(question) <= 2000);
 revoke select, update, delete on public.submissions, public.ask_logs from anon, authenticated;
 revoke all on public.wellness_leads from anon, authenticated;
+-- 2026-12-19: live campaign tracker. Contributions get written by a future payment webhook (service role).
+create table if not exists public.contributions (
+  id bigint generated always as identity primary key, created_at timestamptz not null default now(),
+  amount_cents integer not null check (amount_cents > 0), currency text not null default 'usd',
+  status text not null default 'pending', provider text, provider_ref text unique);
+alter table public.contributions enable row level security;
+revoke all on public.contributions from anon, authenticated;
+-- Aggregates only (no personal data), callable by the website: /api/stats
+create or replace function public.campaign_stats() returns json language sql stable security definer set search_path = public as $$
+  select json_build_object(
+    'wellness_checks', (select count(*) from public.submissions where kind = 'Wellness Check' and coalesce(email,'') not ilike '%@example.com'),
+    'checks_today', (select count(*) from public.submissions where kind = 'Wellness Check' and coalesce(email,'') not ilike '%@example.com' and created_at >= date_trunc('day', now() at time zone 'America/New_York') at time zone 'America/New_York'),
+    'raised_cents', (select coalesce(sum(amount_cents),0) from public.contributions where status = 'paid'),
+    'backers', (select count(*) from public.contributions where status = 'paid'),
+    'as_of', now());
+$$;
+revoke all on function public.campaign_stats() from public;
+grant execute on function public.campaign_stats() to anon;

@@ -432,3 +432,21 @@ $$('.roomrow').forEach(r=>{let d=false,sx,sl;r.addEventListener('pointerdown',e=
 $('#decoA').innerHTML=icon('kitchen').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoA').setAttribute('fill','none');$('#decoA').setAttribute('stroke','#14261F');$('#decoA').setAttribute('stroke-width','2');
 $('#decoB').innerHTML=icon('drinks').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoB').setAttribute('fill','none');$('#decoB').setAttribute('stroke','#14261F');$('#decoB').setAttribute('stroke-width','2');
 updateCount();setHdr();route();par();railTop();
+
+/* live campaign tracker */
+(function(){const btn=document.getElementById('trk'),panel=document.getElementById('trkPanel');if(!btn)return;
+const all=k=>[...document.querySelectorAll('[data-trk="'+k+'"]')];let shown={checks:null},S=null;
+const fmt$=c=>'$'+Math.round(c/100).toLocaleString('en-US');
+const count=(el,to)=>{const from=+(el.dataset.v||0);el.dataset.v=to;if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){el.textContent=to.toLocaleString('en-US');return}const t0=performance.now(),d=1200;const step=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const draw=s=>{S=s;const prev=shown.checks;all('checks').forEach(el=>count(el,s.wellness_checks));all('today').forEach(el=>count(el,s.checks_today));all('backers').forEach(el=>count(el,s.backers));
+ all('raised2').forEach(el=>el.textContent=fmt$(s.raised_cents));
+ all('raised').forEach(el=>el.textContent=s.raised_cents>0?fmt$(s.raised_cents):'Crowdfunding');all('raisedLbl').forEach(el=>el.textContent=s.raised_cents>0?'raised':'opens soon');
+ const arc=document.getElementById('trkArc');if(arc){const lap=Math.max(100,Math.pow(10,Math.ceil(Math.log10(Math.max(1,s.wellness_checks+1)))));arc.style.strokeDashoffset=314-314*Math.min(1,s.wellness_checks/lap)}
+ all('asof').forEach(el=>el.textContent=s.as_of?'Last update '+new Date(s.as_of).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.':'');
+ if(prev!==null&&s.wellness_checks>prev){const n=s.wellness_checks-prev;btn.querySelectorAll('[data-trk="checks"]').forEach(el=>{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')});const pop=document.getElementById('trkPop');if(pop){pop.innerHTML='+'+n+'<span class="trk-l"> just now</span>';pop.classList.add('on');setTimeout(()=>pop.classList.remove('on'),4000)}}
+ shown.checks=s.wellness_checks};
+const load=()=>{if(typeof SITE_API!=='undefined'&&!SITE_API)return;fetch('/api/stats',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(s=>{if(s&&!s.error)draw(s)}).catch(()=>{})};
+load();setInterval(()=>{if(!document.hidden)load()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+window.__trkDraw=draw;window.__trkBumpLocal=()=>{if(S)draw({...S,wellness_checks:S.wellness_checks+1,checks_today:S.checks_today+1})};
+const toggle=open=>{if(open){const u=btn.closest('.util');panel.style.top=Math.max(0,u?u.getBoundingClientRect().bottom:0)+'px'}panel.hidden=!open;btn.setAttribute('aria-expanded',open);if(open&&S)draw(S);if(open)track&&track('tracker_open')};
+btn.addEventListener('click',()=>toggle(panel.hidden));document.getElementById('trkX').addEventListener('click',()=>toggle(false))})();
