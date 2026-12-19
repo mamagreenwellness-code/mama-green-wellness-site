@@ -1,0 +1,103 @@
+/* ===== Mama Green community: welcome, member profile, feed, Me (12-19) =====
+   Profiles live on this device (localStorage) and a copy goes to the CRM as 'Member profile'.
+   Cross-device sign-in (Google) switches on when AUTH_GOOGLE is set. Nothing is forced: "Just browse" always works. */
+const AUTH_GOOGLE=false;
+const PKEY='mgw.member.v1';
+const ME=(()=>{try{return JSON.parse(localStorage.getItem(PKEY)||'null')}catch(e){return null}})()||{};
+function meSave(){try{localStorage.setItem(PKEY,JSON.stringify(ME))}catch(e){}}
+const isMember=()=>!!ME.name;
+const GROW=()=>DIMS.map(d=>({k:d.k,s:d.s}));
+/* daily streak: counts consecutive days with a visit */
+(function(){const t=new Date().toISOString().slice(0,10);if(!isMember()||ME.last===t)return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);ME.streak=ME.last===y?(ME.streak||1)+1:1;ME.last=t;meSave()})();
+const initials=n=>esc((n||'?').trim().charAt(0).toUpperCase());
+const avatar=(cls='')=>ME.photo?`<img class="mg-av ${cls}" src="${ME.photo}" alt="">`:`<span class="mg-av ${cls}">${initials(ME.name)}</span>`;
+
+/* ---------- Welcome sheet (first visit, never forced) ---------- */
+function welcomeHTML(){return `<div class="mg-wel" id="mgWel" role="dialog" aria-modal="true" aria-labelledby="mgWelH"><div class="mg-wel-card">
+ <img src="img/orchard.svg" alt="Mama Green Wellness" class="mg-wel-logo">
+ <p class="mg-eye">Welcome to the family</p>
+ <h2 id="mgWelH">Love is a <em>daily necessity.</em></h2>
+ <p class="mg-wel-sub">Check in on the whole you, shop Mama Green Approved goods, and grow with a community that cares.</p>
+ ${AUTH_GOOGLE?`<button class="mg-btn mg-google" id="mgGoogle"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Continue with Google</button>`:''}
+ <a class="mg-btn mg-primary" href="#/me/setup" id="mgJoin">Create my free profile</a>
+ <button class="mg-link" id="mgBrowse">Just browse the shop</button>
+ <p class="mg-fine">Free. No password. Your profile is saved on this device. See our <a href="#/policies">Policies</a>.</p>
+</div></div>`}
+function showWelcome(){if(document.getElementById('mgWel'))return;document.body.insertAdjacentHTML('beforeend',welcomeHTML());const w=$('#mgWel');requestAnimationFrame(()=>w.classList.add('on'));
+ const close=()=>{w.classList.remove('on');setTimeout(()=>w.remove(),300);try{localStorage.setItem('mgw.welcomed','1')}catch(e){}};
+ $('#mgBrowse').onclick=()=>{close();track('welcome_browse')};$('#mgJoin').onclick=()=>{close();track('welcome_join')};w.addEventListener('click',e=>{if(e.target===w)close()});
+ addEventListener('keydown',function k(e){if(e.key==='Escape'){close();removeEventListener('keydown',k)}})}
+(function(){let seen=false;try{seen=localStorage.getItem('mgw.welcomed')==='1'}catch(e){}
+ if(seen||isMember()||/assessment|me\/setup|policies/.test(location.hash))return;setTimeout(()=>{if(!/assessment|me\/setup/.test(location.hash))showWelcome()},4200)})();
+
+/* ---------- Profile setup ---------- */
+function drawSetup(W){const sel=new Set(ME.grow||[]);
+ W.innerHTML=`<div class="wrap mg-setup"><div class="mg-steps"><i class="on"></i><i class="on"></i><i></i></div>
+ <p class="mg-eye">Step 2 of 3 · Your profile</p><h1>Let Mama <em>get to know you.</em></h1>
+ <form id="mgForm" class="mg-form">
+  <label class="mg-photo"><input type="file" accept="image/*" id="mgPhoto" hidden><span id="mgPhotoPrev">${ME.photo?`<img src="${ME.photo}" alt="">`:'+'}</span><span><b>Add a profile photo</b><small>Stays on this device.</small></span></label>
+  <label>First name<input name="name" required autocomplete="given-name" value="${esc(ME.name||'')}"></label>
+  <div class="mg-two"><label>City<input name="city" autocomplete="address-level2" value="${esc(ME.city||'')}" placeholder="Atlanta"></label><label>ZIP<input name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" value="${esc(ME.zip||'')}"></label></div>
+  <label>Email (optional, to save your profile with our team)<input name="email" type="email" autocomplete="email" value="${esc(ME.email||'')}"></label>
+  <label class="mg-chk"><input type="checkbox" name="news" ${ME.news===false?'':'checked'}><span>Email me Mama Green news, VIP launch access and my weekly small step.</span></label>
+  <p class="mg-q">What do you want to grow this season?</p>
+  <div class="mg-chips">${GROW().map(g=>`<button type="button" data-k="${g.k}" class="${sel.has(g.k)?'on':''}">${icon(g.k)}${esc(g.s)}</button>`).join('')}</div>
+  <button class="btn btn-lime btn-big mg-wide">Save and take my Wellness Check →</button>
+  <a class="mg-link" href="#/feed" id="mgSkip">Skip for now</a>
+ </form></div>`;
+ $$('.mg-chips button',W).forEach(b=>b.onclick=()=>{const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on')});
+ $('#mgPhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas'),s=240,r=Math.max(s/img.width,s/img.height);c.width=c.height=s;c.getContext('2d').drawImage(img,(s-img.width*r)/2,(s-img.height*r)/2,img.width*r,img.height*r);ME.photo=c.toDataURL('image/jpeg',.82);$('#mgPhotoPrev').innerHTML=`<img src="${ME.photo}" alt="">`;URL.revokeObjectURL(u)};img.src=u};
+ const keep=()=>{const fd=new FormData($('#mgForm'));Object.assign(ME,{name:String(fd.get('name')||'').trim(),city:String(fd.get('city')||'').trim(),zip:String(fd.get('zip')||'').trim(),email:String(fd.get('email')||'').trim(),news:!!fd.get('news'),grow:[...sel]});if(!ME.joined)ME.joined=new Date().toISOString();ME.last=new Date().toISOString().slice(0,10);ME.streak=ME.streak||1;meSave()};
+ $('#mgSkip').onclick=()=>{if($('#mgForm [name=name]').value.trim())keep()};
+ $('#mgForm').onsubmit=e=>{e.preventDefault();keep();track('profile_saved');
+  if(SITE_API&&ME.email){const at=new Date().toISOString();sendForm('Member profile',{first_name:ME.name,email:ME.email,city:ME.city,zip:ME.zip,grow:ME.grow,profile:{city:ME.city,zip:ME.zip,grow:ME.grow},consents:{email:{granted:ME.news,at:ME.news?at:null}}}).catch(()=>{})}
+  location.hash='#/assessment'}}
+
+/* ---------- Feed ---------- */
+const STORIES=[['Check in','#/assessment',null,'plus'],['Mama','#/story','img/orchard-mark.svg'],['Kitchen','#/services','img/hf-seasonings.jpg'],['Recipes','#/said','img/citrus-salad.jpg'],['Factor','#/grow/factor-herbals','img/fh-mark.png'],['Eats','#/eats','img/plates.jpg'],['Go Green','#/gogreen','img/sunday-greens.jpg']];
+function feedPosts(){const P=[];
+ SAID.forEach((s,i)=>P.push({id:'said-'+i,who:'Mama Green Kitchen',sub:'Mama Said · '+s.cat,img:'img/'+s.img,title:s.t,body:s.b,ask:s.ask,link:'#/said'}));
+ const feat=['taco-bout-flava','reset-1','tote-1','tote-2'].filter(id=>byId[id]);
+ feat.forEach((id,i)=>{const p=byId[id];P.splice(1+i*2,0,{id:'p-'+id,who:'Mama Green Wellness',sub:'Coming to the shop',img:p.img?('img/'+p.img):null,title:p.name,body:p.tagline||p.short||p.blurb||'',shop:id})});
+ return P}
+function weakest(){const R=S.report;if(!R||!R.sc)return null;let i=0;R.sc.forEach((v,j)=>{if(v<R.sc[i])i=j});return DIMS[i]}
+function drawFeed(W){const liked=new Set(ME.liked||[]),saved=new Set(ME.saved||[]);const w=weakest();
+ const step=w?`<b>Today's small step for ${esc(w.s)}:</b> ${esc(w.tip)}`:'<b>Start your streak:</b> take the free Wellness Check and get one small step a day.';
+ W.innerHTML=`<div class="wrap mg-feed">
+ <div class="mg-feed-top"><div>${isMember()?`<p class="mg-eye">Welcome back</p><h1>Hey ${esc(ME.name)}, <em>how's the whole you?</em></h1>`:`<p class="mg-eye">The Mama Green community</p><h1>Good things <em>grow together.</em></h1>`}</div></div>
+ <div class="mg-stories">${STORIES.map(([l,h,img,k])=>`<a href="${h}" class="mg-story">${k==='plus'?`<span class="mg-ring add">+</span>`:`<span class="mg-ring"><img src="${img}" alt=""></span>`}<span>${l}</span></a>`).join('')}</div>
+ <a class="mg-daily" href="${w?'#/myhome':'#/assessment'}"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#ffffff22" stroke-width="5"/><circle cx="20" cy="20" r="17" fill="none" stroke="#E0F391" stroke-width="5" stroke-dasharray="${Math.min(7,ME.streak||0)/7*107} 107" transform="rotate(-90 20 20)" stroke-linecap="round"/><text x="20" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#E0F391">Day ${ME.streak||0}</text></svg><span>${step}</span></a>
+ <div class="mg-posts">${feedPosts().map(p=>`<article class="mg-post" data-id="${p.id}">
+  <header><img src="img/orchard-mark.svg" alt=""><div><b>${esc(p.who)}</b> <span class="mg-ok">✔</span><small>${esc(p.sub)}</small></div></header>
+  ${p.img?`<div class="mg-media"><img src="${p.img}" alt="" loading="lazy">${p.shop?`<a class="mg-shoptag" href="#/product/${p.shop}">🛍 Shop this post</a>`:''}</div>`:''}
+  <div class="mg-acts"><button class="mg-like ${liked.has(p.id)?'on':''}" aria-label="Love">♥</button>${p.ask?`<button data-ask="${esc(p.ask)}" aria-label="Ask Mama">💬</button>`:''}<button class="mg-share" aria-label="Share">↗</button><button class="mg-save ${saved.has(p.id)?'on':''}" aria-label="Save">🔖</button></div>
+  <p><b>${esc(p.title)}.</b> ${esc(p.body)}</p>${p.link?`<a class="mg-more" href="${p.link}">Read on Mama Said →</a>`:''}
+ </article>`).join('')}</div>
+ ${isMember()?'':`<div class="mg-join"><p>Make it yours: save favorites, keep your streak and get a feed picked for your Wellness Check.</p><a class="btn btn-lime" href="#/me/setup">Create my free profile</a></div>`}
+ </div>`;
+ bindAsk&&bindAsk(W);
+ $$('.mg-post',W).forEach(a=>{const id=a.dataset.id;
+  $('.mg-like',a).onclick=e=>{const b=e.currentTarget;liked.has(id)?liked.delete(id):liked.add(id);b.classList.toggle('on');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');ME.liked=[...liked];meSave();track('post_love')};
+  $('.mg-save',a).onclick=e=>{saved.has(id)?saved.delete(id):saved.add(id);e.currentTarget.classList.toggle('on');ME.saved=[...saved];meSave()};
+  $('.mg-share',a).onclick=()=>{const url=location.origin+'/'+(ME.name?'?ref='+encodeURIComponent(ME.name.toLowerCase()):'')+'#/feed';if(navigator.share)navigator.share({title:'Mama Green Wellness',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);a.querySelector('.mg-share').textContent='✓'}track('post_share')}})}
+
+/* ---------- Me ---------- */
+let meTab='saved';
+function drawMe(W){if(!isMember()){W.innerHTML=`<div class="wrap mg-me-empty"><img src="img/orchard.svg" alt=""><h1>Your Mama Green <em>profile.</em></h1><p>Keep your wellness wheel, streak, saved posts and favorite places in one place. Free, no password.</p><a class="btn btn-lime btn-big" href="#/me/setup">Create my free profile</a><a class="mg-link" href="#/assessment">or take the Wellness Check first</a></div>`;return}
+ const R=S.report,g=(ME.grow||[]).map(k=>(DIMS.find(d=>d.k===k)||{}).s).filter(Boolean),saved=feedPosts().filter(p=>(ME.saved||[]).includes(p.id));
+ const since=ME.joined?new Date(ME.joined).toLocaleDateString([], {month:'long',year:'numeric'}):'';
+ W.innerHTML=`<div class="mg-cover"></div><div class="wrap mg-me">
+ <div class="mg-me-head">${avatar('big')}<div class="mg-me-btns"><a class="mg-pill" href="#/me/setup">Edit profile</a><button class="mg-pill lime" id="mgShareMe">Share</button></div></div>
+ <h1>${esc(ME.name)}</h1><p class="mg-me-sub">${esc([ME.city,g.length?'Growing: '+g.join(', '):''].filter(Boolean).join(' · '))}</p>
+ <div class="mg-badges"><span>🌱 Seedling member${since?' since '+since:''}</span><span>🔥 ${ME.streak||1}-day streak</span>${R?'<span>✅ Wellness Check done</span>':''}</div>
+ <a class="mg-wheel-card" href="${R?'#/myhome':'#/assessment'}"><div class="w">${wheelSVG(R?R.sc:[3,3,3,3,3,3,3,3],R?{icons:false}:{})}</div><div><p class="mg-eye">My wellness wheel</p>${R?`<p>Focus this week: <b>${R.top.map(i=>esc(DIMS[i].s)).join('</b> and <b>')}</b>.</p><span>See my plan →</span>`:`<p>Take the free Wellness Check to fill your wheel.</p><span>Start now →</span>`}</div></a>
+ <div class="mg-tabs">${[['saved','Saved'],['box','My Box'],['places','Places']].map(([k,l])=>`<button data-t="${k}" class="${meTab===k?'on':''}">${l}</button>`).join('')}</div>
+ <div class="mg-tab-body">${meTab==='saved'?(saved.length?`<div class="mg-grid">${saved.map(p=>`<a href="${p.shop?'#/product/'+p.shop:'#/feed'}">${p.img?`<img src="${p.img}" alt="">`:''}<span>${esc(p.title)}</span></a>`).join('')}</div>`:`<p class="mg-none">Tap 🔖 on any post in your <a href="#/feed">feed</a> to save it here.</p>`)
+  :meTab==='box'?`<p class="mg-none">${Object.keys((S.box&&S.box.items)||{}).length?'Your box is waiting.':'Your box is empty.'} <a href="#/box">Open Build a Box →</a></p>`
+  :`<p class="mg-none">Save Mama Green Approved restaurants and deals from <a href="#/eats">Mama Green Eats</a>.</p>`}</div>
+ </div>`;
+ $$('.mg-tabs button',W).forEach(b=>b.onclick=()=>{meTab=b.dataset.t;drawMe(W)});
+ $('#mgShareMe').onclick=()=>{const url=location.origin+'/?ref='+encodeURIComponent(ME.name.toLowerCase())+'#/assessment';if(navigator.share)navigator.share({title:'Check in with the whole you',text:'Take the free Mama Green Wellness Check with me.',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);$('#mgShareMe').textContent='Link copied'}}}
+
+function drawSocial(view,arg){const W=$(`.view[data-view="${view}"] .mg-root`);if(!W)return;
+ if(view==='feed')drawFeed(W);if(view==='me')(arg==='setup'?drawSetup:drawMe)(W)}

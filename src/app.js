@@ -69,7 +69,7 @@ const priceTxt=p=>p.price?`${money(p.price.amt)} <small>· ${esc(p.price.per)} b
 const NAV=[['Home','#/','story'],['Wellness Check','#/assessment','check'],['Pantry','#/shop/pantry','pantry'],['Reset','#/shop/reset','drinks'],['Lifestyle','#/shop/lifestyle','box'],['Kitchen','#/shop/kitchen','kitchen'],['Body','#/shop/body','body'],['Household','#/shop/household','home'],['Meal Prep','#/services','partner'],['Eats','#/eats','kitchen'],['Mama Said','#/said','guides'],['Grow','#/grow','grow'],['Ask Mama','#ask','ask']];
 const railHTML=()=>NAV.map(([l,h,i])=>`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span></a>`).join('');
 $('#rail').innerHTML=railHTML();$('#strip').innerHTML=railHTML();
-$('#bnav').innerHTML=[['Home','#/','story'],['Shop','#/shop','shop'],['My Box','#/box','box'],['Ask Mama','#ask','ask'],['My Home','#/myhome','myhome']].map(([l,h,i])=>`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span>${h==='#/box'?'<span class="count" id="boxCount2">0</span>':''}</a>`).join('');
+$('#bnav').innerHTML=[['Home','#/feed','story'],['Shop','#/shop','shop'],['Check in','#/assessment','plus'],['My Box','#/box','box'],['Me','#/me','me']].map(([l,h,i])=>i==='plus'?`<a href="${h}" data-route="${h}" class="bn-plus" aria-label="Take the Wellness Check"><span class="bn-plus-b">+</span><span>${l}</span></a>`:i==='me'?`<a href="${h}" data-route="${h}"><span class="bn-me" id="bnMe"></span><span>${l}</span></a>`:`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span>${h==='#/box'?'<span class="count" id="boxCount2">0</span>':''}</a>`).join('');
 $$('a[href="#ask"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openAsk('')}));
 const MENU=[['Home','#/','hf-hero-mother-daughter.jpg','Love is a daily necessity.'],['Wellness <em>Check</em>','#/assessment','patio-sip.jpg','Three minutes for you.'],['The <em>Marketplace</em>','#/shop','hf-seasonings.jpg','Whole living essentials.'],['Meal Prep & <em>Catering</em>','#/services','hf-catering.jpg','Let Mama feed you.'],['Mama Green <em>Eats</em>','#/eats','hf-catering.jpg','Eat well, waste less.'],['Mama Green <em>Approved</em>','#/standard','handwash.jpg','Care is the standard.'],['Mama <em>Said</em>','#/said','hf-generations.jpg','Seeds for thought.'],['Go <em>Green</em>','#/gogreen','tote-3.jpg','Go green, like Mama would.'],['Mama Green <em>Grow</em>','#/grow','hf-fh-stilllife.jpg','Great brands deserve room to grow.'],['Our <em>Story</em>','#/story','chef.jpg','Honor the roots.'],['Contact','#/contact','hf-meal-prep.jpg','Say hello to Mama.']];
 $('#menuNav').innerHTML=MENU.map(([l,h],i)=>`<a href="${h}" data-i="${i}" style="transition-delay:${.12+i*.05}s"><span>${l}</span><small>0${i+1}</small></a>`).join('');
@@ -392,7 +392,7 @@ function drawProvider(id){const p=PROVIDERS.find(x=>x.id===id)||PROVIDERS[0];
 /*ASSESS*/
 
 /* ---------- Router ---------- */
-const TITLES={eats:'Mama Green Eats: Restaurant Deals in Atlanta',services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
+const TITLES={feed:'Community',me:'My Profile',eats:'Mama Green Eats: Restaurant Deals in Atlanta',services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
 function route(){
  let h=location.hash||'#/';if(h==='#ask')return;if(h==='#main'){return}
  const [,v,arg]=h.split('/');let view=v||'home';if(view==='approved')view='standard';
@@ -410,6 +410,8 @@ function route(){
  if(cur==='grow')drawGrow(arg);
  if(cur==='provider')drawProvider(arg);
  if(cur==='eats')drawEats(arg);
+ if(cur==='feed'||cur==='me')drawSocial(cur,arg);
+ {const b=document.getElementById('bnMe');if(b)b.innerHTML=typeof avatar==='function'&&isMember()?avatar():icon('myhome')}
  if(cur==='home')drawHomeRow();
  if(cur==='product')track('product_view',{id:arg});if(cur==='grow'&&arg==='factor-herbals')track('campaign_visit',{campaign:'factor-herbals'});
  drawXP();
@@ -437,6 +439,7 @@ $$('.roomrow').forEach(r=>{let d=false,sx,sl;r.addEventListener('pointerdown',e=
 /*ASK*/
 /*PRES*/
 /*EATS*/
+/*SOCIAL*/
 
 /* ---------- Init ---------- */
 $('#decoA').innerHTML=icon('kitchen').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoA').setAttribute('fill','none');$('#decoA').setAttribute('stroke','#14261F');$('#decoA').setAttribute('stroke-width','2');
