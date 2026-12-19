@@ -457,7 +457,7 @@ const draw=s=>{S=s;const prev=shown.checks;all('checks').forEach(el=>count(el,s.
  const arc=document.getElementById('trkArc');if(arc){const lap=Math.max(100,Math.pow(10,Math.ceil(Math.log10(Math.max(1,s.wellness_checks+1)))));arc.style.strokeDashoffset=314-314*Math.min(1,s.wellness_checks/lap)}
  all('asof').forEach(el=>el.textContent=s.as_of?'Last update '+new Date(s.as_of).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.':'');
  if(prev!==null&&s.wellness_checks>prev){const n=s.wellness_checks-prev;btn.querySelectorAll('[data-trk="checks"]').forEach(el=>{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')});const pop=document.getElementById('trkPop');if(pop){pop.innerHTML='+'+n+'<span class="trk-l"> just now</span>';pop.classList.add('on');setTimeout(()=>pop.classList.remove('on'),4000)}}
- shown.checks=s.wellness_checks};
+ window.__trkGoals&&window.__trkGoals(s);shown.checks=s.wellness_checks};
 const load=()=>{if(typeof SITE_API!=='undefined'&&!SITE_API)return;fetch('/api/stats',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(s=>{if(s&&!s.error)draw(s)}).catch(()=>{})};
 load();setInterval(()=>{if(!document.hidden)load()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 window.__trkDraw=draw;window.__trkBumpLocal=()=>{if(S)draw({...S,wellness_checks:S.wellness_checks+1,checks_today:S.checks_today+1})};
@@ -467,3 +467,12 @@ btn.addEventListener('click',()=>toggle(panel.hidden));document.getElementById('
 (function(){const s=[...document.querySelectorAll('.hero-slides .hs')];if(s.length<2)return;const cap=document.querySelector('.hs-cap span'),dots=[...document.querySelectorAll('.hs-dots em')];let i=0;
 const go=n=>{s[i].classList.remove('on');dots[i]&&dots[i].classList.remove('on');i=n%s.length;s[i].classList.add('on');dots[i]&&dots[i].classList.add('on');if(cap)cap.textContent=s[i].dataset.cap;const q=document.querySelector('.hs-q');if(q){q.classList.add('out');setTimeout(()=>{q.innerHTML=`<b>${s[i].dataset.cap}.</b> <span>${s[i].dataset.q}</span>`;q.classList.remove('out')},450)}};
 window.__heroGo=go;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{if(!document.hidden)go(i+1)},5000)})();
+
+(function(){const G={checks:[[1000,'1,000','Village launch goal'],[10000000,'10 million','Americans checked in']],money:[[150000,'$150K','This season'],[100000000,'$100M','The big goal']]};
+const fmt=n=>n.toLocaleString('en-US');
+function goals(s){if(!s)return;const v={checks:s.wellness_checks||0,money:Math.round((s.raised_cents||0)/100)};
+ document.querySelectorAll('[data-goal]').forEach(el=>{const k=el.dataset.goal,ms=G[k],val=v[k];const nx=ms.find(m=>val<m[0])||ms[ms.length-1];
+  el.querySelector('[data-gn]').textContent=(k==='money'?'$'+fmt(val)+' of $'+fmt(nx[0]):fmt(val)+' of '+fmt(nx[0]));
+  el.querySelector('[data-gb]').style.width=Math.min(100,100*val/nx[0])+'%';
+  el.querySelector('[data-gm]').innerHTML=ms.map(m=>`<li class="${val>=m[0]?'done':m===nx?'nx':''}"><b>${m[1]}</b>${m[2]}</li>`).join('')})}
+window.__trkGoals=goals;goals({wellness_checks:0,raised_cents:0})})();
