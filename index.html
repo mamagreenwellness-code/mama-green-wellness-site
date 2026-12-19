@@ -1186,6 +1186,33 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 .bn-me{width:30px;height:30px;display:grid;place-items:center}.bn-me .mg-av{width:28px;height:28px;font-size:13px}.bn-me svg{width:30px;height:30px}
 .bnav a.on .bn-me .mg-av{outline:2px solid #00674B;outline-offset:1px}
 @media (prefers-reduced-motion:reduce){.mg-wel,.mg-wel-card,.mg-like.pop{transition:none;animation:none}}
+/* ===== Hero v3 (12-17): calm cream, wellness-symbol slides ===== */
+.hero.hero-check{color:#14261F;background:#FBF6E9;align-items:center}
+.hero-check::after{z-index:1;background:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(251,246,233,.96) 35%,rgba(251,246,233,.55) 75%,rgba(251,246,233,.15) 100%)}
+.hero-check .wrap{position:relative;z-index:2;grid-template-columns:1fr;text-align:center;justify-items:center}
+.hero-check .wrap>div:first-child{max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.hero-check h1{color:#00674B}.hero-check h1 em{color:#E12B36;font-style:italic}
+.hero-check .eyebrow{color:#008653}.hero-check .note{opacity:.75;padding-left:0}
+.hero-check .hero-sub{margin-left:auto;margin-right:auto}.hero-check .hero-cta{justify-content:center}
+.hero-check .btn-line{color:#00674B;border-color:#00674B}
+.hero-check .hero-wheel{display:none}.hero-check .hero-dims{justify-content:center}
+.hero-check .hero-dims span{background:rgba(255,255,255,.6);border-color:rgba(0,103,75,.18);color:#14261F}
+.hero-slides{inset:0;background:none;transform:none}
+.hero-slides .hs{position:absolute;inset:0;background:url(img/hf-symbols.jpg) var(--pos)/cover no-repeat;opacity:0;transform:scale(var(--z));transform-origin:var(--pos);transition:opacity 1.6s ease}
+.hero-slides .hs.on{opacity:1;animation:hsKB 8s linear forwards}
+@keyframes hsKB{from{transform:scale(var(--z))}to{transform:scale(calc(var(--z) + .08))}}
+.hs-cap{position:absolute;z-index:2;right:clamp(16px,3vw,40px);bottom:clamp(14px,3vh,30px);display:flex;align-items:center;gap:12px;font:800 11.5px var(--sans,Manrope),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#00674B;background:rgba(251,246,233,.85);backdrop-filter:blur(8px);border-radius:999px;padding:8px 14px}
+.hs-dots{display:flex;gap:6px}.hs-dots em{width:6px;height:6px;border-radius:50%;background:rgba(0,103,75,.25)}.hs-dots em.on{background:#E12B36}
+.hero h1 .ln span{animation-fill-mode:both}
+@media (prefers-reduced-motion:reduce){.hero h1 .ln span{transform:none;animation:none}.hero-slides .hs.on{animation:none}}
+@media(max-width:860px){.hero.hero-check{min-height:calc(100svh - var(--hdr));align-items:center}.hero-check::after{background:radial-gradient(ellipse 95% 55% at 50% 50%,rgba(251,246,233,.97) 45%,rgba(251,246,233,.6) 85%,rgba(251,246,233,.3) 100%)}.hero-check .hero-dims{display:none}.hero-check .hero-cta .btn-line{flex:0 0 auto;border:0;text-decoration:underline;padding:6px 0}.hs-cap{left:50%;right:auto;transform:translateX(-50%);bottom:12px;white-space:nowrap}}
+.hero-check .bg.hero-slides{background-image:none!important;transform:none!important}
+@media(max-width:860px){.hs-cap{top:12px;bottom:auto}}
+
+.hs-q{font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);line-height:1.25;color:#14261F;margin:18px auto 0;max-width:640px;min-height:2.5em;transition:opacity .45s ease,transform .45s ease}
+.hs-q b{font-weight:400;color:#E12B36;font-style:italic}.hs-q.out{opacity:0;transform:translateY(6px)}
+.hero-check .hero-sub{font-size:clamp(15px,1.2vw,17px);opacity:.8}
+@media(max-width:860px){.hs-q{font-size:21px;margin-top:14px}}
 
 </style>
 </head>
@@ -1255,13 +1282,15 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 <!-- ================= HOME ================= -->
 <section class="view" data-view="home">
   <div class="hero hero-check">
-    <div class="bg" data-par=".12"></div>
+    <div class="bg hero-slides" aria-hidden="true"><i class="hs on" style="--pos:center 50%;--z:1.0" data-cap="Wealth &amp; work" data-q="Is your money bringing you peace, or pressure?"></i><i class="hs" style="--pos:30% 85%;--z:1.35" data-cap="Physical health" data-q="When did your body last feel truly rested?"></i><i class="hs" style="--pos:22% 30%;--z:1.3" data-cap="Nutrition" data-q="Did you eat your greens today?"></i><i class="hs" style="--pos:80% 35%;--z:1.4" data-cap="Emotional health" data-q="Where do your heavy days go?"></i><i class="hs" style="--pos:70% 70%;--z:1.3" data-cap="Mental health" data-q="When was your mind last quiet enough to think?"></i><i class="hs" style="--pos:15% 60%;--z:1.35" data-cap="Social health" data-q="Who checks on you, and who do you check on?"></i><i class="hs" style="--pos:60% 20%;--z:1.3" data-cap="Spiritual health" data-q="Do your days match what matters most?"></i><i class="hs" style="--pos:90% 80%;--z:1.35" data-cap="Home health" data-q="Does your home help you rest?"></i></div>
+    <div class="hs-cap" aria-hidden="true"><span>Wealth &amp; work</span><b class="hs-dots"><em class=on></em><em></em><em></em><em></em><em></em><em></em><em></em><em></em></b></div>
     <div class="wrap">
       <div>
-        <div class="eyebrow">Free · About 3 minutes · Made for entrepreneurs</div>
-        <h1><span class="ln"><span>How is the</span></span><span class="ln"><span><em>whole you</em> doing?</span></span></h1>
-        <p class="hero-sub">Take the Mama Green Wellness Check. Eight areas of your life, business and home, one honest snapshot, and two small steps for this week.</p>
-        <div class="row hero-cta"><a class="btn btn-lime btn-big" href="#/assessment">Start my Wellness Check →</a><button class="btn btn-line" data-ask="">Ask Mama a question</button></div>
+        <div class="eyebrow">Your health is your wealth</div>
+        <h1><span class="ln"><span>Check in with</span></span><span class="ln"><span><em>the whole you.</em></span></span></h1>
+        <p class="hs-q" aria-live="off"><b>Wealth &amp; work.</b> <span>Is your money bringing you peace, or pressure?</span></p>
+        <p class="hero-sub">The free Mama Green Wellness Check: eight areas of your life, one honest snapshot, two small steps for this week. About 3 minutes.</p>
+        <div class="row hero-cta"><a class="btn btn-lime btn-big" href="#/assessment">Start my Wellness Check →</a><button class="btn btn-line" data-ask="">or ask Mama a question</button></div>
         <div class="hero-dims" id="heroDims"></div>
         <p class="note">Not medical advice. Your answers stay private.</p>
       </div>
@@ -2796,6 +2825,10 @@ load();setInterval(()=>{if(!document.hidden)load()},30000);document.addEventList
 window.__trkDraw=draw;window.__trkBumpLocal=()=>{if(S)draw({...S,wellness_checks:S.wellness_checks+1,checks_today:S.checks_today+1})};
 const toggle=open=>{if(open){const u=btn.closest('.util');panel.style.top=Math.max(0,u?u.getBoundingClientRect().bottom:0)+'px'}panel.hidden=!open;btn.setAttribute('aria-expanded',open);if(open&&S)draw(S);if(open)track&&track('tracker_open')};
 btn.addEventListener('click',()=>toggle(panel.hidden));document.getElementById('trkX').addEventListener('click',()=>toggle(false))})();
+/* hero slides */
+(function(){const s=[...document.querySelectorAll('.hero-slides .hs')];if(s.length<2)return;const cap=document.querySelector('.hs-cap span'),dots=[...document.querySelectorAll('.hs-dots em')];let i=0;
+const go=n=>{s[i].classList.remove('on');dots[i]&&dots[i].classList.remove('on');i=n%s.length;s[i].classList.add('on');dots[i]&&dots[i].classList.add('on');if(cap)cap.textContent=s[i].dataset.cap;const q=document.querySelector('.hs-q');if(q){q.classList.add('out');setTimeout(()=>{q.innerHTML=`<b>${s[i].dataset.cap}.</b> <span>${s[i].dataset.q}</span>`;q.classList.remove('out')},450)}};
+window.__heroGo=go;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{if(!document.hidden)go(i+1)},5000)})();
 
 </script>
 </body>
