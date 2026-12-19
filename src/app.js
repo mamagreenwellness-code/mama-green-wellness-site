@@ -359,7 +359,15 @@ function drawGrow(arg){const W=$('#growWrap');
 $('#pTypes').innerHTML=[['pantry','Brands, makers & manufacturers','Wellness product brands, private-label suppliers, packaging and manufacturing partners.'],['partner','Distribution & services','Distribution partners and wellness service providers who share the Mama Standard.'],['grow','Community & education','Schools, community organizations and emerging entrepreneurs.']].map(([i,h,t])=>`<div class="panel">${icon(i)}<h3>${h}</h3><p>${t}</p></div>`).join('');$$('#pTypes svg').forEach(s=>{s.style.width='60px';s.style.height='60px'});
 $('#pPick').innerHTML=PARTNER_TYPES.map(t=>`<label><input type="checkbox" name="type" value="${t}">${t}</label>`).join('');
 const SITE_API=!window.claude&&/^https?:$/.test(location.protocol)&&!/claudeusercontent|claude\.ai/.test(location.host);
-async function sendForm(kind,data){const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,data,page:location.hash||'#/'})});if(!r.ok)throw new Error('send failed '+r.status);return r.json()}
+/* first-touch attribution for segmentation: ?src= ?event= ?ref= utm_* */
+const SEG=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('mgw.seg')||'{}')}catch(e){}
+ const q=new URLSearchParams(location.search),pick=k=>(q.get(k)||'').slice(0,80);
+ const now={source:pick('src')||pick('source')||pick('utm_source'),event:pick('event'),referred_by:pick('ref'),utm_source:pick('utm_source'),utm_medium:pick('utm_medium'),utm_campaign:pick('utm_campaign')};
+ if(!s.first_visit){s={...now,landing:location.pathname+location.hash,referrer:(document.referrer||'').slice(0,200),first_visit:new Date().toISOString()};if(!s.source)s.source=s.referrer?new URL(s.referrer).hostname.replace(/^www\./,''):'direct'}
+ else{for(const k in now)if(now[k]&&!s[k])s[k]=now[k];if(now.event)s.last_event=now.event;if(now.utm_campaign)s.last_campaign=now.utm_campaign}
+ s.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';try{localStorage.setItem('mgw.seg',JSON.stringify(s))}catch(e){}
+ return ()=>({...s,zip:(typeof AS!=='undefined'&&AS.prof&&AS.prof.zip)||s.zip||'',city:(typeof AS!=='undefined'&&AS.prof&&AS.prof.city)||''})})();
+async function sendForm(kind,data){data=Object.assign({},data);if(!data.segment)data.segment=SEG();const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,data,page:location.hash||'#/'})});if(!r.ok)throw new Error('send failed '+r.status);return r.json()}
 async function previewForm(f,out,kind,okMsg,extra){if(SITE_API){const btn=f.querySelector('button:not([type=button])');if(btn)btn.disabled=true;out.innerHTML='<p class="msg">Sending…</p>';
   try{await sendForm(kind,Object.assign(Object.fromEntries(new FormData(f)),extra||{}));track('form_submit',{kind});out.innerHTML=`<div class="note-box">${okMsg||'<b>Thank you, we got it.</b> A real person from the Mama Green team will follow up soon.'}</div>`;f.reset()}
   catch(e){out.innerHTML=`<div class="note-box"><b>That didn't go through.</b> Please try again in a moment, or use our <a href="${LIVE.partner}" target="_blank" rel="noopener">backup form ↗</a>.</div>`}

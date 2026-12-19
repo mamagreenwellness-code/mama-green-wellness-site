@@ -52,3 +52,6 @@ create or replace function public.campaign_stats() returns json language sql sta
 $$;
 revoke all on function public.campaign_stats() from public;
 grant execute on function public.campaign_stats() to anon;
+-- 2026-12-19: segmentation views (back office only; revoked from anon). crm_contacts = one row per submission,
+-- crm_customers = one row per email (latest Wellness Check wins) with first/last seen and touchpoints.
+-- See migration crm_segment_views in Supabase for the full definitions.
