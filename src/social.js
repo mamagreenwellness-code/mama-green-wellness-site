@@ -54,7 +54,7 @@ function drawSetup(W){const sel=new Set(ME.grow||[]);
   location.hash='#/assessment'}}
 
 /* ---------- Feed ---------- */
-const STORIES=[['Check in','#/assessment',null,'plus'],['Mama','#/story','img/orchard-mark.svg'],['Kitchen','#/services','img/hf-seasonings.jpg'],['Recipes','#/said','img/citrus-salad.jpg'],['Factor','#/grow/factor-herbals','img/fh-mark.png'],['Eats','#/eats','img/plates.jpg'],['Go Green','#/gogreen','img/sunday-greens.jpg']];
+const STORIES=[['Check in','#/assessment',null,'plus'],['Mama','#/story','img/orchard-mark.svg'],['Kitchen','#/services','img/seasonings-labeled.jpg'],['Recipes','#/said','img/citrus-salad.jpg'],['Factor','#/grow/factor-herbals','img/fh-mark.png'],['Eats','#/eats','img/plates.jpg'],['Go Green','#/gogreen','img/sunday-greens.jpg']];
 function feedPosts(){const P=[];
  SAID.forEach((s,i)=>P.push({id:'said-'+i,who:'Mama Green Kitchen',sub:'Mama Said · '+s.cat,img:'img/'+s.img,title:s.t,body:s.b,ask:s.ask,link:'#/said'}));
  const feat=['taco-bout-flava','reset-1','tote-1','tote-2'].filter(id=>byId[id]);

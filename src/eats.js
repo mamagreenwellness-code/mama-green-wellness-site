@@ -7,7 +7,7 @@ const EATS=[
  {id:'get-fruity-cafe',name:'Get Fruity Cafe',hood:'College Park · Old National · Greenbriar',mi:null,img:'hibiscus-glass.jpg',kind:'Juice bar · smoothies · cafe',cats:['juice','plant','delivery'],open:'Several Atlanta-area locations',anchor:true,q:'Get Fruity Cafe, Atlanta, GA',
   deals:[{app:'mg',t:'Carries Mama Green Kitchen juices',w:'Ask for them at the counter'},{app:'ue',t:'Order pickup or delivery',w:'Available on Uber Eats'}],
   why:['Anchor brand','Fresh juice and smoothies','Home of Mama Green Kitchen juices']},
- {id:'yol-juice-market',name:'YOL Juice Market',hood:'Decatur',mi:null,img:'hf-juice-reset.jpg',kind:'Cold-pressed juice · plant-based market',cats:['juice','plant'],open:'Check hours on Google',anchor:true,q:'YOL Juice Market, Decatur, GA',
+ {id:'yol-juice-market',name:'YOL Juice Market',hood:'Decatur',mi:null,img:'juice-reset-labeled.jpg',kind:'Cold-pressed juice · plant-based market',cats:['juice','plant'],open:'Check hours on Google',anchor:true,q:'YOL Juice Market, Decatur, GA',
   deals:[{app:'mg',t:'Carries Mama Green Kitchen juices',w:'Fresh, cold-pressed, small batch'}],
   why:['Anchor brand','Cold-pressed juice','Bright, plant-forward menu']},
  {id:'sunny-greens',name:'Sunny Greens Kitchen',hood:'West End',mi:1.2,x:34,y:58,img:'hf-meal-prep.jpg',kind:'Plant-based soul bowls',cats:['plant','soul','rescue','under10'],open:'Open until 9 PM',
@@ -25,7 +25,7 @@ const EATS=[
  {id:'green-hour',name:'Green Hour Smoothie Co.',hood:'Midtown',mi:3.0,x:52,y:28,img:'patio-sip.jpg',kind:'Smoothies · acai · wellness shots',cats:['juice','under10','rescue'],open:'Open until 8 PM',
   deals:[{app:'tgtg',t:'Smoothie pack rescue bag',p:'$3.99',was:'$12',w:'Pick up 7:30 to 8:00 PM',left:4}],
   why:['Real-fruit only','No syrups','Plant-based protein']},
- {id:'mama-green-kitchen',name:'Mama Green Kitchen',hood:'Atlanta pop-ups',mi:null,x:44,y:48,img:'hf-juice-reset.jpg',kind:'Juice resets · meal prep · catering',cats:['juice','plant'],open:'Pop-up dates soon',own:true,
+ {id:'mama-green-kitchen',name:'Mama Green Kitchen',hood:'Atlanta pop-ups',mi:null,x:44,y:48,img:'juice-reset-labeled.jpg',kind:'Juice resets · meal prep · catering',cats:['juice','plant'],open:'Pop-up dates soon',own:true,
   deals:[{app:'mg',t:'Juice reset pre-orders open soon',w:'Be first on the list'}],
   why:['Founder-made','Cold-pressed','Plant-forward']}
 ];

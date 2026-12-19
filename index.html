@@ -1344,7 +1344,7 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
   </div></div>
   </section>
 
-  <section class="ed dark"><div class="ph"><img src="img/hf-juice-reset.jpg" alt="Six cold-pressed juices on a sunlit counter with kale, ginger and lemon" loading="lazy" data-par=".06"></div><div class="tx">
+  <section class="ed dark"><div class="ph"><img src="img/juice-reset-labeled.jpg" alt="Six cold-pressed juices on a sunlit counter with kale, ginger and lemon" loading="lazy" data-par=".06"></div><div class="tx">
     <div class="chap-no rv" style="color:var(--lime)"><b style="color:var(--lime)">02</b><i></i>Mama Green Kitchen</div>
     <h2 class="big rv">Juice resets, meal prep and catering, <em>made with love.</em></h2>
     <p class="lede rv" style="margin-top:18px">Cold-pressed juices with no added sugar, personalized plant-forward meal prep, and private catering, handcrafted in Atlanta by our founder's kitchen. Busy week? Let Mama feed you.</p>
@@ -1622,7 +1622,7 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
    ===================================================================== */
 const DEPTS={
  kitchen:{name:'Kitchen',ico:'kitchen',line:'Cookware, storage and tools for the heart of the home.',img:'kitchen-laugh.jpg'},
- pantry:{name:'Pantry',ico:'pantry',line:'Seasonings, teas, beans and the staples Mama cooks with.',img:'hibiscus-tin.jpg'},
+ pantry:{name:'Pantry',ico:'pantry',line:'Seasonings, teas, beans and the staples Mama cooks with.',img:'hibiscus-tin-labeled.jpg'},
  body:{name:'Body',ico:'body',line:'For the sink, the shower and the bath shelf.',img:'handwash.jpg'},
  household:{name:'Household',ico:'home',line:'Cleaning, paper and air for a calmer home.',img:'towels.jpg'},
  guides:{name:'Guides & Kits',ico:'guides',line:'Recipes, lessons and DIY kits from Mama\'s kitchen.',img:'citrus-salad.jpg'}
@@ -1646,7 +1646,7 @@ const PRODUCTS=[
   sub:true,example:false,learn:['greens'],related:['moro-beans','turmeric','cast-iron'],src:'Catalog + Fella Shortlist MGW-01'}),
  r({id:'taco-kit',brand:'Mama Green Kitchen',name:'Meatless Taco Spice Kit',variant:'Kit contents in testing',dept:'guides',cat:'DIY Kits',img:'citrus-salad.jpg',pack:'box',c1:'#65B72E',c2:'#E12B36',
   short:'Build a taco night around mushrooms and beans.',usage:'Brown mushrooms in small batches to build flavor.',status:'concept',example:false,learn:['tacos'],related:['moro-beans','black-beans','cast-iron'],src:'Catalog concept'}),
- r({id:'hibiscus',brand:'Mama Green Kitchen',name:'Hibiscus Tea',variant:'Loose flower · size to be set',dept:'pantry',cat:'Teas & Herbs',img:'hibiscus-tin.jpg',alt:'hibiscus-glass.jpg',pack:'tin',c1:'#E12B36',c2:'#E0F391',
+ r({id:'hibiscus',brand:'Mama Green Kitchen',name:'Hibiscus Tea',variant:'Loose flower · size to be set',dept:'pantry',cat:'Teas & Herbs',img:'hibiscus-tin-labeled.jpg',alt:'hibiscus-glass.jpg',pack:'tin',c1:'#E12B36',c2:'#E0F391',
   short:'A tart, ruby-red cup, warm or iced.',usage:'Compare a warm cup with a chilled glass. Check with your doctor about hibiscus if you take blood pressure medicine.',status:'concept',example:false,sub:true,learn:['hibiscus'],related:['hibiscus-frontier','peppermint','glass-storage'],src:'Catalog concept'}),
  r({id:'peppermint',brand:'Mama Green Kitchen',name:'Dried Peppermint Leaf',variant:'Loose leaf · size to be set',dept:'pantry',cat:'Teas & Herbs',pack:'bag',c1:'#008653',c2:'#E0F391',
   short:'Loose peppermint leaf for a minty cup of tea.',usage:'Use a strainer you already own.',status:'concept',example:false,sub:true,related:['hibiscus'],src:'Catalog concept'}),
@@ -1786,14 +1786,14 @@ const BOOK_URL=()=>CALENDLY||'#/consult';
    health outcomes. Unconfirmed details read "To be confirmed" and live
    in the admin fields below until the business fills them in.
    ===================================================================== */
-DEPTS.pantry.img='hf-seasonings.jpg';
+DEPTS.pantry.img='seasonings-labeled.jpg';
 DEPTS.pantry.line='Signature seasonings, teas, beans and the staples for plant-forward cooking.';
 Object.assign(DEPTS,{
- reset:{name:'Mama Green Reset',ico:'drinks',line:'One, two and three-day juice resets from Mama Green Kitchen.',img:'hf-juice-reset.jpg'},
+ reset:{name:'Mama Green Reset',ico:'drinks',line:'One, two and three-day juice resets from Mama Green Kitchen.',img:'juice-reset-labeled.jpg'},
  lifestyle:{name:'Lifestyle',ico:'box',line:'Reusable goods that carry the message wherever you go.',img:'tote-1.jpg'}
 });
 const TBC='To be confirmed before publication.';
-const SEASON=(id,name,variant,short,story,line,pairs)=>r({id,brand:'Mama Green Pantry',name,variant,dept:'pantry',cat:'Signature Seasonings',img:'hf-seasonings.jpg',pack:'jar',c1:'#00674B',c2:'#E0F391',
+const SEASON=(id,name,variant,short,story,line,pairs)=>r({id,brand:'Mama Green Pantry',name,variant,dept:'pantry',cat:'Signature Seasonings',img:'seasonings-labeled.jpg',pack:'jar',c1:'#00674B',c2:'#E0F391',
  short,story,tagline:line,pairs,ingredients:'The full ingredient list will be published from the final approved label.',usage:'Perfect for '+pairs+'.',diet:'Vegan and allergen suitability will be listed once the final recipe is verified.',
  qty:'Net weight to be confirmed.',packaging:TBC,status:'concept',example:false,sub:true,opts:'season',
  std:{body:'Flavor first, for plant-forward cooking.',home:'One jar for everyday meals.',earth:'Packaging still being chosen.'},concerns:'Final recipe, label, allergens, net weight, shelf life and price.',src:'Website Completion Directive 12-16'});
@@ -1805,7 +1805,7 @@ PRODUCTS.unshift(
  SEASON('jerkalicious','Jerkalicious','Signature Caribbean-Inspired Jerk Seasoning','Bold, aromatic, Caribbean-inspired flavor for everyday cooking.',
   'Designed to elevate everyday cooking.','A little island inspiration. A whole lot of flava.','mushrooms, jackfruit, meat alternatives, vegetables and pan-seared lion\'s mane mushrooms')
 );
-const RESET=(n)=>r({id:'reset-'+n,brand:'Mama Green Kitchen',name:n+'-Day Juice Reset',variant:'The Mama Green Reset · '+n+' day'+(n>1?'s':''),dept:'reset',cat:'Juice Resets',img:'hf-juice-reset.jpg',alt:'hf-hero-mother-daughter.jpg',pack:'bottle',c1:'#65B72E',c2:'#E12B36',
+const RESET=(n)=>r({id:'reset-'+n,brand:'Mama Green Kitchen',name:n+'-Day Juice Reset',variant:'The Mama Green Reset · '+n+' day'+(n>1?'s':''),dept:'reset',cat:'Juice Resets',img:'juice-reset-labeled.jpg',alt:'hf-hero-mother-daughter.jpg',pack:'bottle',c1:'#65B72E',c2:'#E12B36',
  short:['','A single day to pause and enjoy fresh, cold-pressed juices.','Two days of fresh, cold-pressed juices, made in small batches.','Three days of cold-pressed juices for a fuller reset of your routine.'][n],
  story:'Handcrafted in small batches by Mama Green Kitchen in Atlanta, with no added sugar. A reset is a pause in your routine, not a treatment. Enjoy it alongside water, rest and the foods that work for you.',
  program:{'Juice varieties':TBC,'Bottles per day':TBC,'Daily schedule':TBC,'Preparation':TBC,'Storage':'Keep refrigerated. Full storage guidance will be printed on each bottle.','Price':'Set at launch','Ordering lead time':TBC,'Pickup or delivery area':TBC},
@@ -1827,7 +1827,7 @@ const OPT_SHORT={'taco-bout-flava':'Taco Bout Flava','godis-garden':'Godis Garde
 const COMING={h:'Something good is growing.',p:'Look forward to our signature sauces and specialty batters, coming soon to the Mama Green Pantry.'};
 
 /* ---- The House of Mama Green ---- */
-const HOUSE=[['body','BODY','Nourishment, food, personal care and conscious wellness practices.','#/shop/pantry','hf-seasonings.jpg'],
+const HOUSE=[['body','BODY','Nourishment, food, personal care and conscious wellness practices.','#/shop/pantry','seasonings-labeled.jpg'],
  ['home','HOME','Thoughtfully selected household products and everyday living essentials.','#/shop/household','hf-generations.jpg'],
  ['earth','EARTH','Environmental responsibility, sustainability and conscious consumption.','#/gogreen','tote-3.jpg']];
 
@@ -1867,8 +1867,8 @@ const EXCLUSIONS=[
 /* ---- Mama Said: editorial voice ---- */
 const SAID_CATS=['Seeds for Thought','From Mama\'s Kitchen','Whole Living','Back to Our Roots','Generational Wellness','Greener Homes','Mama\'s Picks'];
 const SAID=[
- {cat:'From Mama\'s Kitchen',t:'Oyster mushroom tacos, the Mama Green way',img:'hf-seasonings.jpg',b:'Brown mushrooms in small batches so they sear instead of steam, then season with love. A starting point for taco night, coming soon with Taco Bout Flava.',ask:'How do I make oyster mushroom tacos?'},
- {cat:'Whole Living',t:'What a juice reset is, and what it isn\'t',img:'hf-juice-reset.jpg',b:'A reset is a pause in your routine and a chance to enjoy more fruits and vegetables. It is not a treatment, and it is not for everyone. Here\'s how to decide if it fits you.',ask:'Is a juice reset right for me?'},
+ {cat:'From Mama\'s Kitchen',t:'Oyster mushroom tacos, the Mama Green way',img:'seasonings-labeled.jpg',b:'Brown mushrooms in small batches so they sear instead of steam, then season with love. A starting point for taco night, coming soon with Taco Bout Flava.',ask:'How do I make oyster mushroom tacos?'},
+ {cat:'Whole Living',t:'What a juice reset is, and what it isn\'t',img:'juice-reset-labeled.jpg',b:'A reset is a pause in your routine and a chance to enjoy more fruits and vegetables. It is not a treatment, and it is not for everyone. Here\'s how to decide if it fits you.',ask:'Is a juice reset right for me?'},
  {cat:'Generational Wellness',t:'Honor the roots. Elevate the route.',img:'hf-generations.jpg',b:'Some habits we inherit, some we choose. Every generation gets to keep the love and upgrade the routine.',ask:'Tell me Mama Green\'s story.'},
  {cat:'Greener Homes',t:'Read two labels side by side',img:'handwash.jpg',b:'Circle the surfaces each product lists, then compare. Small, informed choices add up in a household.',ask:'How do I read a cleaning label?'},
  {cat:'Back to Our Roots',t:'A pitcher of hibiscus for the week',img:'hibiscus-glass.jpg',b:'Brew it strong, pour it over ice, add a sprig of mint. A ruby-red ritual with deep roots across Africa and the Caribbean.',ask:'How do I make hibiscus tea?'},
@@ -2035,7 +2035,7 @@ const railHTML=()=>NAV.map(([l,h,i])=>`<a href="${h}" data-route="${h}">${icon(i
 $('#rail').innerHTML=railHTML();$('#strip').innerHTML=railHTML();
 $('#bnav').innerHTML=[['Home','#/feed','story'],['Shop','#/shop','shop'],['Check in','#/assessment','plus'],['My Box','#/box','box'],['Me','#/me','me']].map(([l,h,i])=>i==='plus'?`<a href="${h}" data-route="${h}" class="bn-plus" aria-label="Take the Wellness Check"><span class="bn-plus-b">+</span><span>${l}</span></a>`:i==='me'?`<a href="${h}" data-route="${h}"><span class="bn-me" id="bnMe"></span><span>${l}</span></a>`:`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span>${h==='#/box'?'<span class="count" id="boxCount2">0</span>':''}</a>`).join('');
 $$('a[href="#ask"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openAsk('')}));
-const MENU=[['Home','#/','hf-hero-mother-daughter.jpg','Love is a daily necessity.'],['Wellness <em>Check</em>','#/assessment','patio-sip.jpg','Three minutes for you.'],['The <em>Marketplace</em>','#/shop','hf-seasonings.jpg','Whole living essentials.'],['Meal Prep & <em>Catering</em>','#/services','hf-catering.jpg','Let Mama feed you.'],['Mama Green <em>Eats</em>','#/eats','hf-catering.jpg','Eat well, waste less.'],['Mama Green <em>Approved</em>','#/standard','handwash.jpg','Care is the standard.'],['Mama <em>Said</em>','#/said','hf-generations.jpg','Seeds for thought.'],['Go <em>Green</em>','#/gogreen','tote-3.jpg','Go green, like Mama would.'],['Mama Green <em>Grow</em>','#/grow','hf-fh-stilllife.jpg','Great brands deserve room to grow.'],['Our <em>Story</em>','#/story','chef.jpg','Honor the roots.'],['Contact','#/contact','hf-meal-prep.jpg','Say hello to Mama.']];
+const MENU=[['Home','#/','hf-hero-mother-daughter.jpg','Love is a daily necessity.'],['Wellness <em>Check</em>','#/assessment','patio-sip.jpg','Three minutes for you.'],['The <em>Marketplace</em>','#/shop','seasonings-labeled.jpg','Whole living essentials.'],['Meal Prep & <em>Catering</em>','#/services','hf-catering.jpg','Let Mama feed you.'],['Mama Green <em>Eats</em>','#/eats','hf-catering.jpg','Eat well, waste less.'],['Mama Green <em>Approved</em>','#/standard','handwash.jpg','Care is the standard.'],['Mama <em>Said</em>','#/said','hf-generations.jpg','Seeds for thought.'],['Go <em>Green</em>','#/gogreen','tote-3.jpg','Go green, like Mama would.'],['Mama Green <em>Grow</em>','#/grow','hf-fh-stilllife.jpg','Great brands deserve room to grow.'],['Our <em>Story</em>','#/story','chef.jpg','Honor the roots.'],['Contact','#/contact','hf-meal-prep.jpg','Say hello to Mama.']];
 $('#menuNav').innerHTML=MENU.map(([l,h],i)=>`<a href="${h}" data-i="${i}" style="transition-delay:${.12+i*.05}s"><span>${l}</span><small>0${i+1}</small></a>`).join('');
 $('#menuPic').insertAdjacentHTML('afterbegin',MENU.map(([,,img],i)=>`<img src="img/${img}" alt="" class="${i?'':'on'}">`).join(''));
 const menu=$('#menu');
@@ -2635,7 +2635,7 @@ inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=Math.
 /* ---------- Expo presentation mode (#/present): ~90 seconds, 7 points, works offline ---------- */
 const SLIDES=[
  {img:'hero-table.jpg',n:'01 · Who we are',h:'Love is a daily <em>necessity.</em>',p:'Mama Green Wellness is an Atlanta wellness home: plant-forward pantry, body and household goods, guides and real local providers.',li:['Live Everyday Whole','Care Is the Standard','Eat greens, like Mama would']},
- {img:'hibiscus-tin.jpg',n:'02 · Shop four ways',h:'Shop the way <em>you</em> shop.',p:'Quick Shop to search and filter. Guided to answer a few questions. Mama\'s Voice to talk it through. Full Home to walk room by room.',li:['One shared box across every mode','Every product shows its review status']},
+ {img:'hibiscus-tin-labeled.jpg',n:'02 · Shop four ways',h:'Shop the way <em>you</em> shop.',p:'Quick Shop to search and filter. Guided to answer a few questions. Mama\'s Voice to talk it through. Full Home to walk room by room.',li:['One shared box across every mode','Every product shows its review status']},
  {img:'sunday-greens.jpg',n:'03 · Signature',h:'Build a <em>Box.</em>',p:'Fill a branded box room by room. Watch it pack, adjust amounts, save it, set how often it comes, or send it as a gift.',li:['Live estimate from brand list prices','Recommendations from your Home Report']},
  {img:'patio-sip.jpg',n:'04 · Personal',h:'A Wellness Check that <em>listens.</em>',p:'Eight areas of life in about three minutes. You get a wheel, your strengths, and two small, doable ideas for the week. Never a diagnosis.',li:['Feeds My Home and Build a Box','Take it now at our booth QR']},
  {img:'towels.jpg',n:'05 · Trust',h:'The Mama <em>Standard.</em>',p:'Good for the body, good for the home, good for the earth. Nothing is Mama Green Approved until our founder signs off on that exact product.',li:['Concept · Under review · Conditional · Approved','No invented reviews or claims']},
@@ -2666,7 +2666,7 @@ const EATS=[
  {id:'get-fruity-cafe',name:'Get Fruity Cafe',hood:'College Park · Old National · Greenbriar',mi:null,img:'hibiscus-glass.jpg',kind:'Juice bar · smoothies · cafe',cats:['juice','plant','delivery'],open:'Several Atlanta-area locations',anchor:true,q:'Get Fruity Cafe, Atlanta, GA',
   deals:[{app:'mg',t:'Carries Mama Green Kitchen juices',w:'Ask for them at the counter'},{app:'ue',t:'Order pickup or delivery',w:'Available on Uber Eats'}],
   why:['Anchor brand','Fresh juice and smoothies','Home of Mama Green Kitchen juices']},
- {id:'yol-juice-market',name:'YOL Juice Market',hood:'Decatur',mi:null,img:'hf-juice-reset.jpg',kind:'Cold-pressed juice · plant-based market',cats:['juice','plant'],open:'Check hours on Google',anchor:true,q:'YOL Juice Market, Decatur, GA',
+ {id:'yol-juice-market',name:'YOL Juice Market',hood:'Decatur',mi:null,img:'juice-reset-labeled.jpg',kind:'Cold-pressed juice · plant-based market',cats:['juice','plant'],open:'Check hours on Google',anchor:true,q:'YOL Juice Market, Decatur, GA',
   deals:[{app:'mg',t:'Carries Mama Green Kitchen juices',w:'Fresh, cold-pressed, small batch'}],
   why:['Anchor brand','Cold-pressed juice','Bright, plant-forward menu']},
  {id:'sunny-greens',name:'Sunny Greens Kitchen',hood:'West End',mi:1.2,x:34,y:58,img:'hf-meal-prep.jpg',kind:'Plant-based soul bowls',cats:['plant','soul','rescue','under10'],open:'Open until 9 PM',
@@ -2684,7 +2684,7 @@ const EATS=[
  {id:'green-hour',name:'Green Hour Smoothie Co.',hood:'Midtown',mi:3.0,x:52,y:28,img:'patio-sip.jpg',kind:'Smoothies · acai · wellness shots',cats:['juice','under10','rescue'],open:'Open until 8 PM',
   deals:[{app:'tgtg',t:'Smoothie pack rescue bag',p:'$3.99',was:'$12',w:'Pick up 7:30 to 8:00 PM',left:4}],
   why:['Real-fruit only','No syrups','Plant-based protein']},
- {id:'mama-green-kitchen',name:'Mama Green Kitchen',hood:'Atlanta pop-ups',mi:null,x:44,y:48,img:'hf-juice-reset.jpg',kind:'Juice resets · meal prep · catering',cats:['juice','plant'],open:'Pop-up dates soon',own:true,
+ {id:'mama-green-kitchen',name:'Mama Green Kitchen',hood:'Atlanta pop-ups',mi:null,x:44,y:48,img:'juice-reset-labeled.jpg',kind:'Juice resets · meal prep · catering',cats:['juice','plant'],open:'Pop-up dates soon',own:true,
   deals:[{app:'mg',t:'Juice reset pre-orders open soon',w:'Be first on the list'}],
   why:['Founder-made','Cold-pressed','Plant-forward']}
 ];
@@ -2782,7 +2782,7 @@ function drawSetup(W){const sel=new Set(ME.grow||[]);
   location.hash='#/assessment'}}
 
 /* ---------- Feed ---------- */
-const STORIES=[['Check in','#/assessment',null,'plus'],['Mama','#/story','img/orchard-mark.svg'],['Kitchen','#/services','img/hf-seasonings.jpg'],['Recipes','#/said','img/citrus-salad.jpg'],['Factor','#/grow/factor-herbals','img/fh-mark.png'],['Eats','#/eats','img/plates.jpg'],['Go Green','#/gogreen','img/sunday-greens.jpg']];
+const STORIES=[['Check in','#/assessment',null,'plus'],['Mama','#/story','img/orchard-mark.svg'],['Kitchen','#/services','img/seasonings-labeled.jpg'],['Recipes','#/said','img/citrus-salad.jpg'],['Factor','#/grow/factor-herbals','img/fh-mark.png'],['Eats','#/eats','img/plates.jpg'],['Go Green','#/gogreen','img/sunday-greens.jpg']];
 function feedPosts(){const P=[];
  SAID.forEach((s,i)=>P.push({id:'said-'+i,who:'Mama Green Kitchen',sub:'Mama Said · '+s.cat,img:'img/'+s.img,title:s.t,body:s.b,ask:s.ask,link:'#/said'}));
  const feat=['taco-bout-flava','reset-1','tote-1','tote-2'].filter(id=>byId[id]);

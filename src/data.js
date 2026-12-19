@@ -13,7 +13,7 @@
    ===================================================================== */
 const DEPTS={
  kitchen:{name:'Kitchen',ico:'kitchen',line:'Cookware, storage and tools for the heart of the home.',img:'kitchen-laugh.jpg'},
- pantry:{name:'Pantry',ico:'pantry',line:'Seasonings, teas, beans and the staples Mama cooks with.',img:'hibiscus-tin.jpg'},
+ pantry:{name:'Pantry',ico:'pantry',line:'Seasonings, teas, beans and the staples Mama cooks with.',img:'hibiscus-tin-labeled.jpg'},
  body:{name:'Body',ico:'body',line:'For the sink, the shower and the bath shelf.',img:'handwash.jpg'},
  household:{name:'Household',ico:'home',line:'Cleaning, paper and air for a calmer home.',img:'towels.jpg'},
  guides:{name:'Guides & Kits',ico:'guides',line:'Recipes, lessons and DIY kits from Mama\'s kitchen.',img:'citrus-salad.jpg'}
@@ -37,7 +37,7 @@ const PRODUCTS=[
   sub:true,example:false,learn:['greens'],related:['moro-beans','turmeric','cast-iron'],src:'Catalog + Fella Shortlist MGW-01'}),
  r({id:'taco-kit',brand:'Mama Green Kitchen',name:'Meatless Taco Spice Kit',variant:'Kit contents in testing',dept:'guides',cat:'DIY Kits',img:'citrus-salad.jpg',pack:'box',c1:'#65B72E',c2:'#E12B36',
   short:'Build a taco night around mushrooms and beans.',usage:'Brown mushrooms in small batches to build flavor.',status:'concept',example:false,learn:['tacos'],related:['moro-beans','black-beans','cast-iron'],src:'Catalog concept'}),
- r({id:'hibiscus',brand:'Mama Green Kitchen',name:'Hibiscus Tea',variant:'Loose flower · size to be set',dept:'pantry',cat:'Teas & Herbs',img:'hibiscus-tin.jpg',alt:'hibiscus-glass.jpg',pack:'tin',c1:'#E12B36',c2:'#E0F391',
+ r({id:'hibiscus',brand:'Mama Green Kitchen',name:'Hibiscus Tea',variant:'Loose flower · size to be set',dept:'pantry',cat:'Teas & Herbs',img:'hibiscus-tin-labeled.jpg',alt:'hibiscus-glass.jpg',pack:'tin',c1:'#E12B36',c2:'#E0F391',
   short:'A tart, ruby-red cup, warm or iced.',usage:'Compare a warm cup with a chilled glass. Check with your doctor about hibiscus if you take blood pressure medicine.',status:'concept',example:false,sub:true,learn:['hibiscus'],related:['hibiscus-frontier','peppermint','glass-storage'],src:'Catalog concept'}),
  r({id:'peppermint',brand:'Mama Green Kitchen',name:'Dried Peppermint Leaf',variant:'Loose leaf · size to be set',dept:'pantry',cat:'Teas & Herbs',pack:'bag',c1:'#008653',c2:'#E0F391',
   short:'Loose peppermint leaf for a minty cup of tea.',usage:'Use a strainer you already own.',status:'concept',example:false,sub:true,related:['hibiscus'],src:'Catalog concept'}),
@@ -177,14 +177,14 @@ const BOOK_URL=()=>CALENDLY||'#/consult';
    health outcomes. Unconfirmed details read "To be confirmed" and live
    in the admin fields below until the business fills them in.
    ===================================================================== */
-DEPTS.pantry.img='hf-seasonings.jpg';
+DEPTS.pantry.img='seasonings-labeled.jpg';
 DEPTS.pantry.line='Signature seasonings, teas, beans and the staples for plant-forward cooking.';
 Object.assign(DEPTS,{
- reset:{name:'Mama Green Reset',ico:'drinks',line:'One, two and three-day juice resets from Mama Green Kitchen.',img:'hf-juice-reset.jpg'},
+ reset:{name:'Mama Green Reset',ico:'drinks',line:'One, two and three-day juice resets from Mama Green Kitchen.',img:'juice-reset-labeled.jpg'},
  lifestyle:{name:'Lifestyle',ico:'box',line:'Reusable goods that carry the message wherever you go.',img:'tote-1.jpg'}
 });
 const TBC='To be confirmed before publication.';
-const SEASON=(id,name,variant,short,story,line,pairs)=>r({id,brand:'Mama Green Pantry',name,variant,dept:'pantry',cat:'Signature Seasonings',img:'hf-seasonings.jpg',pack:'jar',c1:'#00674B',c2:'#E0F391',
+const SEASON=(id,name,variant,short,story,line,pairs)=>r({id,brand:'Mama Green Pantry',name,variant,dept:'pantry',cat:'Signature Seasonings',img:'seasonings-labeled.jpg',pack:'jar',c1:'#00674B',c2:'#E0F391',
  short,story,tagline:line,pairs,ingredients:'The full ingredient list will be published from the final approved label.',usage:'Perfect for '+pairs+'.',diet:'Vegan and allergen suitability will be listed once the final recipe is verified.',
  qty:'Net weight to be confirmed.',packaging:TBC,status:'concept',example:false,sub:true,opts:'season',
  std:{body:'Flavor first, for plant-forward cooking.',home:'One jar for everyday meals.',earth:'Packaging still being chosen.'},concerns:'Final recipe, label, allergens, net weight, shelf life and price.',src:'Website Completion Directive 12-16'});
@@ -196,7 +196,7 @@ PRODUCTS.unshift(
  SEASON('jerkalicious','Jerkalicious','Signature Caribbean-Inspired Jerk Seasoning','Bold, aromatic, Caribbean-inspired flavor for everyday cooking.',
   'Designed to elevate everyday cooking.','A little island inspiration. A whole lot of flava.','mushrooms, jackfruit, meat alternatives, vegetables and pan-seared lion\'s mane mushrooms')
 );
-const RESET=(n)=>r({id:'reset-'+n,brand:'Mama Green Kitchen',name:n+'-Day Juice Reset',variant:'The Mama Green Reset · '+n+' day'+(n>1?'s':''),dept:'reset',cat:'Juice Resets',img:'hf-juice-reset.jpg',alt:'hf-hero-mother-daughter.jpg',pack:'bottle',c1:'#65B72E',c2:'#E12B36',
+const RESET=(n)=>r({id:'reset-'+n,brand:'Mama Green Kitchen',name:n+'-Day Juice Reset',variant:'The Mama Green Reset · '+n+' day'+(n>1?'s':''),dept:'reset',cat:'Juice Resets',img:'juice-reset-labeled.jpg',alt:'hf-hero-mother-daughter.jpg',pack:'bottle',c1:'#65B72E',c2:'#E12B36',
  short:['','A single day to pause and enjoy fresh, cold-pressed juices.','Two days of fresh, cold-pressed juices, made in small batches.','Three days of cold-pressed juices for a fuller reset of your routine.'][n],
  story:'Handcrafted in small batches by Mama Green Kitchen in Atlanta, with no added sugar. A reset is a pause in your routine, not a treatment. Enjoy it alongside water, rest and the foods that work for you.',
  program:{'Juice varieties':TBC,'Bottles per day':TBC,'Daily schedule':TBC,'Preparation':TBC,'Storage':'Keep refrigerated. Full storage guidance will be printed on each bottle.','Price':'Set at launch','Ordering lead time':TBC,'Pickup or delivery area':TBC},
@@ -218,7 +218,7 @@ const OPT_SHORT={'taco-bout-flava':'Taco Bout Flava','godis-garden':'Godis Garde
 const COMING={h:'Something good is growing.',p:'Look forward to our signature sauces and specialty batters, coming soon to the Mama Green Pantry.'};
 
 /* ---- The House of Mama Green ---- */
-const HOUSE=[['body','BODY','Nourishment, food, personal care and conscious wellness practices.','#/shop/pantry','hf-seasonings.jpg'],
+const HOUSE=[['body','BODY','Nourishment, food, personal care and conscious wellness practices.','#/shop/pantry','seasonings-labeled.jpg'],
  ['home','HOME','Thoughtfully selected household products and everyday living essentials.','#/shop/household','hf-generations.jpg'],
  ['earth','EARTH','Environmental responsibility, sustainability and conscious consumption.','#/gogreen','tote-3.jpg']];
 
@@ -258,8 +258,8 @@ const EXCLUSIONS=[
 /* ---- Mama Said: editorial voice ---- */
 const SAID_CATS=['Seeds for Thought','From Mama\'s Kitchen','Whole Living','Back to Our Roots','Generational Wellness','Greener Homes','Mama\'s Picks'];
 const SAID=[
- {cat:'From Mama\'s Kitchen',t:'Oyster mushroom tacos, the Mama Green way',img:'hf-seasonings.jpg',b:'Brown mushrooms in small batches so they sear instead of steam, then season with love. A starting point for taco night, coming soon with Taco Bout Flava.',ask:'How do I make oyster mushroom tacos?'},
- {cat:'Whole Living',t:'What a juice reset is, and what it isn\'t',img:'hf-juice-reset.jpg',b:'A reset is a pause in your routine and a chance to enjoy more fruits and vegetables. It is not a treatment, and it is not for everyone. Here\'s how to decide if it fits you.',ask:'Is a juice reset right for me?'},
+ {cat:'From Mama\'s Kitchen',t:'Oyster mushroom tacos, the Mama Green way',img:'seasonings-labeled.jpg',b:'Brown mushrooms in small batches so they sear instead of steam, then season with love. A starting point for taco night, coming soon with Taco Bout Flava.',ask:'How do I make oyster mushroom tacos?'},
+ {cat:'Whole Living',t:'What a juice reset is, and what it isn\'t',img:'juice-reset-labeled.jpg',b:'A reset is a pause in your routine and a chance to enjoy more fruits and vegetables. It is not a treatment, and it is not for everyone. Here\'s how to decide if it fits you.',ask:'Is a juice reset right for me?'},
  {cat:'Generational Wellness',t:'Honor the roots. Elevate the route.',img:'hf-generations.jpg',b:'Some habits we inherit, some we choose. Every generation gets to keep the love and upgrade the routine.',ask:'Tell me Mama Green\'s story.'},
  {cat:'Greener Homes',t:'Read two labels side by side',img:'handwash.jpg',b:'Circle the surfaces each product lists, then compare. Small, informed choices add up in a household.',ask:'How do I read a cleaning label?'},
  {cat:'Back to Our Roots',t:'A pitcher of hibiscus for the week',img:'hibiscus-glass.jpg',b:'Brew it strong, pour it over ice, add a sprig of mint. A ruby-red ritual with deep roots across Africa and the Caribbean.',ask:'How do I make hibiscus tea?'},
