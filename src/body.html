@@ -17,8 +17,17 @@
 </div>
 
 <div class="util"><div class="wrap">
-  <div class="ticker"><span>Expo preview · Care Is the Standard · Live Everyday Whole · Eat greens, like Mama would · Every product goes through the Mama Standard before it reaches the shelf · Mama is an AI helper, warm and honest, never a doctor ·</span></div>
+  <button class="trk" id="trk" aria-expanded="false" aria-controls="trkPanel"><i class="trk-live">LIVE</i><span><b data-trk="checks">–</b> <span class="trk-l">Wellness Checks</span><span class="trk-s">checks</span></span><span class="trk-pop" id="trkPop"></span><span class="trk-sep">·</span><span class="trk-raised"><b data-trk="raised">Crowdfunding</b> <em data-trk="raisedLbl">opens soon</em></span></button>
   <a href="#/assessment">Take the Wellness Check →</a>
+</div></div>
+
+<div class="trk-panel" id="trkPanel" hidden><div class="wrap">
+  <div class="trk-head"><p class="trk-eye">Health of the Nation · live tracker</p><button class="trk-x" id="trkX" aria-label="Close tracker">✕</button></div>
+  <div class="trk-grid">
+    <div class="trk-card"><svg viewBox="0 0 120 120" class="trk-ring"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50" class="trk-arc" id="trkArc"/></svg><div class="trk-big"><b data-trk="checks">–</b><span>Wellness Checks taken</span></div><p class="trk-sub"><b data-trk="today">0</b> today. Every check helps us see how our community is really doing.</p><a class="btn btn-lime" href="#/assessment">Add my check-in →</a></div>
+    <div class="trk-card"><div class="trk-big"><b data-trk="raised2">$0</b><span>raised for the Mama Green Wellness marketplace</span></div><p class="trk-sub"><b data-trk="backers">0</b> backers. Crowdfunding opens soon, so no money is collected yet.</p><a class="btn btn-line" href="#/grow">Get early access →</a></div>
+  </div>
+  <p class="trk-fine">Live counts from our database, updated about every 30 seconds. <span data-trk="asof"></span></p>
 </div></div>
 
 <header class="hdr" id="hdr"><div class="wrap">

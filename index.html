@@ -1021,6 +1021,35 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 .soon.anc{background:var(--lime);color:var(--forest)}
 .btn.dis{opacity:.55;cursor:default}.btn.dis:hover{transform:none}
 .dmap{width:100%;aspect-ratio:4/3;border:0;border-radius:14px;margin-bottom:12px}
+/* ===== Live campaign tracker (12-19) ===== */
+.trk{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;min-width:0;flex:1;position:relative}
+.trk b{font-variant-numeric:tabular-nums;color:var(--lime,#E0F391);font-weight:800}
+.trk em{font-style:normal;opacity:.8}.trk-sep{opacity:.5}
+.trk-live{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.12em;background:#E12B36;color:#fff;border-radius:999px;padding:3px 8px 3px 18px;position:relative}
+.trk-live::before{content:"";position:absolute;left:7px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;animation:trkPulse 1.6s infinite}
+@keyframes trkPulse{0%{box-shadow:0 0 0 0 #fff9}70%{box-shadow:0 0 0 6px #fff0}100%{box-shadow:0 0 0 0 #fff0}}
+.trk b.bump{animation:trkBump .9s ease}@keyframes trkBump{0%{transform:scale(1)}30%{transform:scale(1.35);color:#fff}100%{transform:scale(1)}}
+.trk b{display:inline-block}
+.trk-pop{background:#E0F391;color:#00674B;font-weight:800;font-size:11px;border-radius:999px;padding:2px 0;max-width:0;overflow:hidden;opacity:0;transition:all .35s}
+.trk-pop.on{opacity:1;max-width:120px;padding:2px 8px}
+.trk-s{display:none}
+.trk-panel{position:fixed;left:0;right:0;top:var(--util,38px);z-index:400;max-height:calc(100vh - 38px);overflow:auto;box-shadow:0 30px 60px -20px #0008;background:#00674B;color:#FBF6E9;padding:22px 0 26px;border-bottom:4px solid #E0F391;animation:trkDrop .35s ease}
+@keyframes trkDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.trk-head{display:flex;justify-content:space-between;align-items:center}
+.trk-eye{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#E0F391}
+.trk-x{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffff1a;font-size:15px}
+.trk-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.trk-card{background:#ffffff12;border:1px solid #ffffff22;border-radius:22px;padding:20px;position:relative;display:flex;flex-direction:column;gap:10px}
+.trk-ring{position:absolute;right:18px;top:18px;width:78px;height:78px;transform:rotate(-90deg)}
+.trk-ring circle{fill:none;stroke:#ffffff22;stroke-width:12}.trk-ring .trk-arc{stroke:#E0F391;stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.4s ease}
+.trk-big b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,6vw,72px);line-height:1;color:#E0F391;font-variant-numeric:tabular-nums}
+.trk-big span{font-weight:700;font-size:15px}
+.trk-sub{font-size:14.5px;opacity:.85;line-height:1.45;max-width:420px}.trk-sub b{color:#E0F391}
+.trk-card .btn{align-self:flex-start;margin-top:4px}.trk-card .btn-line{color:#FBF6E9;border-color:#FBF6E9}
+.trk-fine{font-size:12px;opacity:.65;margin-top:12px}
+@media(max-width:860px){.trk{font-size:12px;gap:7px}.trk-grid{grid-template-columns:1fr}.trk-ring{width:64px;height:64px}}
+@media(max-width:420px){.trk .trk-sep,.trk .trk-raised,.trk-l{display:none}.trk-s{display:inline}}
+@media (prefers-reduced-motion:reduce){.trk-live::before,.trk b.bump,.trk-panel{animation:none}}
 
 </style>
 </head>
@@ -1044,8 +1073,17 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 </div>
 
 <div class="util"><div class="wrap">
-  <div class="ticker"><span>Expo preview · Care Is the Standard · Live Everyday Whole · Eat greens, like Mama would · Every product goes through the Mama Standard before it reaches the shelf · Mama is an AI helper, warm and honest, never a doctor ·</span></div>
+  <button class="trk" id="trk" aria-expanded="false" aria-controls="trkPanel"><i class="trk-live">LIVE</i><span><b data-trk="checks">–</b> <span class="trk-l">Wellness Checks</span><span class="trk-s">checks</span></span><span class="trk-pop" id="trkPop"></span><span class="trk-sep">·</span><span class="trk-raised"><b data-trk="raised">Crowdfunding</b> <em data-trk="raisedLbl">opens soon</em></span></button>
   <a href="#/assessment">Take the Wellness Check →</a>
+</div></div>
+
+<div class="trk-panel" id="trkPanel" hidden><div class="wrap">
+  <div class="trk-head"><p class="trk-eye">Health of the Nation · live tracker</p><button class="trk-x" id="trkX" aria-label="Close tracker">✕</button></div>
+  <div class="trk-grid">
+    <div class="trk-card"><svg viewBox="0 0 120 120" class="trk-ring"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50" class="trk-arc" id="trkArc"/></svg><div class="trk-big"><b data-trk="checks">–</b><span>Wellness Checks taken</span></div><p class="trk-sub"><b data-trk="today">0</b> today. Every check helps us see how our community is really doing.</p><a class="btn btn-lime" href="#/assessment">Add my check-in →</a></div>
+    <div class="trk-card"><div class="trk-big"><b data-trk="raised2">$0</b><span>raised for the Mama Green Wellness marketplace</span></div><p class="trk-sub"><b data-trk="backers">0</b> backers. Crowdfunding opens soon, so no money is collected yet.</p><a class="btn btn-line" href="#/grow">Get early access →</a></div>
+  </div>
+  <p class="trk-fine">Live counts from our database, updated about every 30 seconds. <span data-trk="asof"></span></p>
 </div></div>
 
 <header class="hdr" id="hdr"><div class="wrap">
@@ -2089,7 +2127,15 @@ function drawGrow(arg){const W=$('#growWrap');
 $('#pTypes').innerHTML=[['pantry','Brands, makers & manufacturers','Wellness product brands, private-label suppliers, packaging and manufacturing partners.'],['partner','Distribution & services','Distribution partners and wellness service providers who share the Mama Standard.'],['grow','Community & education','Schools, community organizations and emerging entrepreneurs.']].map(([i,h,t])=>`<div class="panel">${icon(i)}<h3>${h}</h3><p>${t}</p></div>`).join('');$$('#pTypes svg').forEach(s=>{s.style.width='60px';s.style.height='60px'});
 $('#pPick').innerHTML=PARTNER_TYPES.map(t=>`<label><input type="checkbox" name="type" value="${t}">${t}</label>`).join('');
 const SITE_API=!window.claude&&/^https?:$/.test(location.protocol)&&!/claudeusercontent|claude\.ai/.test(location.host);
-async function sendForm(kind,data){const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,data,page:location.hash||'#/'})});if(!r.ok)throw new Error('send failed '+r.status);return r.json()}
+/* first-touch attribution for segmentation: ?src= ?event= ?ref= utm_* */
+const SEG=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('mgw.seg')||'{}')}catch(e){}
+ const q=new URLSearchParams(location.search),pick=k=>(q.get(k)||'').slice(0,80);
+ const now={source:pick('src')||pick('source')||pick('utm_source'),event:pick('event'),referred_by:pick('ref'),utm_source:pick('utm_source'),utm_medium:pick('utm_medium'),utm_campaign:pick('utm_campaign')};
+ if(!s.first_visit){s={...now,landing:location.pathname+location.hash,referrer:(document.referrer||'').slice(0,200),first_visit:new Date().toISOString()};if(!s.source)s.source=s.referrer?new URL(s.referrer).hostname.replace(/^www\./,''):'direct'}
+ else{for(const k in now)if(now[k]&&!s[k])s[k]=now[k];if(now.event)s.last_event=now.event;if(now.utm_campaign)s.last_campaign=now.utm_campaign}
+ s.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';try{localStorage.setItem('mgw.seg',JSON.stringify(s))}catch(e){}
+ return ()=>({...s,zip:(typeof AS!=='undefined'&&AS.prof&&AS.prof.zip)||s.zip||'',city:(typeof AS!=='undefined'&&AS.prof&&AS.prof.city)||''})})();
+async function sendForm(kind,data){data=Object.assign({},data);if(!data.segment)data.segment=SEG();const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,data,page:location.hash||'#/'})});if(!r.ok)throw new Error('send failed '+r.status);return r.json()}
 async function previewForm(f,out,kind,okMsg,extra){if(SITE_API){const btn=f.querySelector('button:not([type=button])');if(btn)btn.disabled=true;out.innerHTML='<p class="msg">Sending…</p>';
   try{await sendForm(kind,Object.assign(Object.fromEntries(new FormData(f)),extra||{}));track('form_submit',{kind});out.innerHTML=`<div class="note-box">${okMsg||'<b>Thank you, we got it.</b> A real person from the Mama Green team will follow up soon.'}</div>`;f.reset()}
   catch(e){out.innerHTML=`<div class="note-box"><b>That didn't go through.</b> Please try again in a moment, or use our <a href="${LIVE.partner}" target="_blank" rel="noopener">backup form ↗</a>.</div>`}
@@ -2120,11 +2166,13 @@ const PROF=[
  ['household','People in your household',['Just me','2','3 to 4','5+']],
  ['meals','Home-cooked meals in a typical week',['0 to 2','3 to 5','6 to 10','11+']],
  ['focus','What you most want more of right now',['Energy','Less stress','Better sleep','Eating better','Movement','Family time','Time for me','Hydration']],
- ['interest','What sounds helpful (pick any)',['Juice reset','Weekly meal prep','Healthy home goods','Wellness tips by email','Just the check for now'],true]
+ ['interest','What sounds helpful (pick any)',['Juice reset','Weekly meal prep','Healthy home goods','Wellness tips by email','Just the check for now'],true],
+ ['diet','How you eat (pick any)',['Plant-based / vegan','Vegetarian','Pescatarian','Flexitarian','Gluten-free','Dairy-free','Halal','Kosher','No restrictions'],true],
+ ['goal2027','Your #1 wellness goal for 2027',['More energy','Lose or manage weight','Less stress','Better sleep','Grow my money','Cook at home more','Stronger relationships','Detox my home']]
 ];
 AS.prof=AS.prof||{};
 function profHTML(){return `<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">You, your business and your home</div><h2>A little about <em>your world.</em></h2><p class="lede" style="margin-top:10px">A few quick taps so your snapshot fits your life and your business.</p>
- <form id="profForm" class="prof"><label class="full">Business name<input id="pBiz" required autocomplete="organization" value="${esc(AS.prof.biz||'')}"></label>
+ <form id="profForm" class="prof"><label class="full">Business name<input id="pBiz" required autocomplete="organization" value="${esc(AS.prof.biz||'')}"></label><label>ZIP code<input id="pZip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" value="${esc(AS.prof.zip||'')}" placeholder="30303"></label><label>City<input id="pCity" autocomplete="address-level2" value="${esc(AS.prof.city||'')}" placeholder="Atlanta"></label>
  ${PROF.map(([k,l,opts,multi])=>`<div class="full pq"><b>${l}</b><div class="chips" data-k="${k}" data-multi="${multi?1:''}">${opts.map(o=>`<button type="button" class="${[].concat(AS.prof[k]||[]).includes(o)?'on':''}">${o}</button>`).join('')}</div></div>`).join('')}
  <div class="full as-nav"><button type="button" class="btn btn-line" id="asBack" style="color:var(--cream)">← Back</button><button class="btn btn-lime">Next →</button></div></form></div>`}
 function drawAS(){
@@ -2140,7 +2188,7 @@ function drawAS(){
  else if(s===10){h=`<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">Almost there</div><h2>Where should we send <em>your wheel?</em></h2><p class="lede" style="margin-top:12px">Your results show right away. ${SITE_API?'We keep your answers private and use them only to follow up with you.':'This preview form is not connected, so nothing you type is sent.'} To save your results with our team today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>.</p>
   <form id="asForm"><label>First name<input id="fFn" autocomplete="given-name" required></label><label>Email<input id="fEm" type="email" autocomplete="email" required></label><label>Phone<input id="fPh" type="tel" autocomplete="tel" required></label><label>Instagram (optional)<input id="fIg" placeholder="@yourhandle" autocomplete="off"></label>
   <label class="full">Which best describes you?<select id="fRole"><option>Founder or professional (shopper)</option><option>Product brand or maker</option><option>Wellness or service provider</option><option>Supporter and neighbor</option></select></label>
-  <label class="full chk"><input type="checkbox" id="fOk" checked><span>Send me VIP launch access and Mama Green Wellness news too.</span></label><p class="full fine" style="opacity:.85">By continuing, you agree that Mama Green Wellness may contact you by phone, text and email about your results, a free Wellness Check call and our services. Reply STOP to opt out of texts anytime.</p>
+  <label class="full chk"><input type="checkbox" id="fOk" checked><span>Email me my results, VIP launch access and Mama Green Wellness news.</span></label><label class="full chk"><input type="checkbox" id="fCall"><span>Yes, Mama Green Wellness may call and text me at this number, including automated or AI-assisted calls and texts, about my results, a free Wellness Check call and offers. Consent is not required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label><p class="full fine" style="opacity:.85">We only call or text if you check the box above. Unsubscribe from email anytime.</p>
   <div class="full as-nav"><button class="btn btn-lime">Show my wheel →</button></div></form></div>`}
  else{h=resultHTML()}
  el.innerHTML='<div class="wrap">'+asProg()+h+'</div>';
@@ -2149,8 +2197,8 @@ function drawAS(){
    if(AS.ans[s1+'-0']&&AS.ans[s1+'-1']&&sc.dataset.q.endsWith('-1'))setTimeout(()=>{if(AS.step===s1+1){AS.step++;drawAS();scrollTo(0,0)}},450)}));
  if($('#asBack'))$('#asBack').onclick=()=>{AS.step--;drawAS()};
  if($('#asNext'))$('#asNext').onclick=()=>{AS.step++;drawAS();scrollTo(0,0)};
- if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.step=11;AS.sent=SITE_API?'sending':null;drawAS();scrollTo(0,0);if(SITE_API)sendAS()};if($('#asSkip'))$('#asSkip').onclick=()=>{AS.step=11;drawAS();scrollTo(0,0)}}
- if(s===9){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k;if(c.dataset.multi){let v=[].concat(AS.prof[k]||[]);v=v.includes(b.textContent)?v.filter(x=>x!==b.textContent):v.concat(b.textContent);AS.prof[k]=v;b.classList.toggle('on')}else{AS.prof[k]=b.textContent;$$('button',c).forEach(x=>x.classList.toggle('on',x===b))}}));$('#profForm').onsubmit=e=>{e.preventDefault();AS.prof.biz=$('#pBiz').value.trim();AS.step=10;drawAS();scrollTo(0,0)}}
+ if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked,call:$('#fCall').checked,at:new Date().toISOString()};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.step=11;AS.sent=SITE_API?'sending':null;drawAS();scrollTo(0,0);if(SITE_API)sendAS()};if($('#asSkip'))$('#asSkip').onclick=()=>{AS.step=11;drawAS();scrollTo(0,0)}}
+ if(s===9){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k;if(c.dataset.multi){let v=[].concat(AS.prof[k]||[]);v=v.includes(b.textContent)?v.filter(x=>x!==b.textContent):v.concat(b.textContent);AS.prof[k]=v;b.classList.toggle('on')}else{AS.prof[k]=b.textContent;$$('button',c).forEach(x=>x.classList.toggle('on',x===b))}}));$('#profForm').onsubmit=e=>{e.preventDefault();AS.prof.biz=$('#pBiz').value.trim();AS.prof.zip=$('#pZip').value.trim();AS.prof.city=$('#pCity').value.trim();AS.step=10;drawAS();scrollTo(0,0)}}
  if(s===11){requestAnimationFrame(()=>requestAnimationFrame(()=>$('.res',el).classList.add('go')));bindAsk(el);$('#asAgain').onclick=()=>{AS.step=0;AS.ans={};drawAS()};$('#asBox').onclick=()=>{S.report.picks.forEach(id=>setQty(id,Math.max(1,qtyOf(id))));location.hash='#/box'}}
 }
 function resultHTML(){
@@ -2181,8 +2229,8 @@ function resultHTML(){
 }
 
 async function sendAS(){const sc=DIMS.map((d,i)=>((AS.ans[i+'-0']||3)+(AS.ans[i+'-1']||3))/2);
- const data={first_name:AS.lead.fn,email:AS.lead.em,phone:AS.lead.ph,instagram:AS.lead.ig,role:AS.lead.role,consent:AS.lead.ok,business:AS.prof.biz||'',profile:AS.prof,scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),answers:AS.ans,average:+(sc.reduce((a,b)=>a+b,0)/8).toFixed(2)};
- try{await sendForm('Wellness Check',data);AS.sent='ok'}catch(e){AS.sent='fail'}
+ const data={first_name:AS.lead.fn,email:AS.lead.em,phone:AS.lead.ph,instagram:AS.lead.ig,role:AS.lead.role,consent:AS.lead.ok,business:AS.prof.biz||'',profile:AS.prof,scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),answers:AS.ans,segment:SEG(),consents:{email:{granted:!!AS.lead.ok,at:AS.lead.ok?AS.lead.at:null},calls_texts:{granted:!!AS.lead.call,at:AS.lead.call?AS.lead.at:null,wording:'call and text incl. automated/AI; not required to buy; STOP to opt out (v2026-12-19)'}},average:+(sc.reduce((a,b)=>a+b,0)/8).toFixed(2)};
+ try{await sendForm('Wellness Check',data);AS.sent='ok';window.__trkBumpLocal&&window.__trkBumpLocal()}catch(e){AS.sent='fail'}
  const n=$('#asSent');if(n){n.innerHTML=AS.sent==='ok'?'Saved. We\'ll follow up by email.':'We couldn\'t save your details. <button class="link" id="asRetry" style="color:var(--lime)">Try again</button>';const rb=$('#asRetry');if(rb)rb.onclick=()=>{n.textContent='Saving your results…';sendAS()}}}
 
 
@@ -2430,6 +2478,24 @@ function drawEat(id){const e=EATS.find(x=>x.id===id)||EATS[0];const w=$('#eatsWr
 $('#decoA').innerHTML=icon('kitchen').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoA').setAttribute('fill','none');$('#decoA').setAttribute('stroke','#14261F');$('#decoA').setAttribute('stroke-width','2');
 $('#decoB').innerHTML=icon('drinks').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoB').setAttribute('fill','none');$('#decoB').setAttribute('stroke','#14261F');$('#decoB').setAttribute('stroke-width','2');
 updateCount();setHdr();route();par();railTop();
+
+/* live campaign tracker */
+(function(){const btn=document.getElementById('trk'),panel=document.getElementById('trkPanel');if(!btn)return;
+const all=k=>[...document.querySelectorAll('[data-trk="'+k+'"]')];let shown={checks:null},S=null;
+const fmt$=c=>'$'+Math.round(c/100).toLocaleString('en-US');
+const count=(el,to)=>{const from=+(el.dataset.v||0);el.dataset.v=to;if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){el.textContent=to.toLocaleString('en-US');return}const t0=performance.now(),d=1200;const step=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const draw=s=>{S=s;const prev=shown.checks;all('checks').forEach(el=>count(el,s.wellness_checks));all('today').forEach(el=>count(el,s.checks_today));all('backers').forEach(el=>count(el,s.backers));
+ all('raised2').forEach(el=>el.textContent=fmt$(s.raised_cents));
+ all('raised').forEach(el=>el.textContent=s.raised_cents>0?fmt$(s.raised_cents):'Crowdfunding');all('raisedLbl').forEach(el=>el.textContent=s.raised_cents>0?'raised':'opens soon');
+ const arc=document.getElementById('trkArc');if(arc){const lap=Math.max(100,Math.pow(10,Math.ceil(Math.log10(Math.max(1,s.wellness_checks+1)))));arc.style.strokeDashoffset=314-314*Math.min(1,s.wellness_checks/lap)}
+ all('asof').forEach(el=>el.textContent=s.as_of?'Last update '+new Date(s.as_of).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.':'');
+ if(prev!==null&&s.wellness_checks>prev){const n=s.wellness_checks-prev;btn.querySelectorAll('[data-trk="checks"]').forEach(el=>{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')});const pop=document.getElementById('trkPop');if(pop){pop.innerHTML='+'+n+'<span class="trk-l"> just now</span>';pop.classList.add('on');setTimeout(()=>pop.classList.remove('on'),4000)}}
+ shown.checks=s.wellness_checks};
+const load=()=>{if(typeof SITE_API!=='undefined'&&!SITE_API)return;fetch('/api/stats',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(s=>{if(s&&!s.error)draw(s)}).catch(()=>{})};
+load();setInterval(()=>{if(!document.hidden)load()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+window.__trkDraw=draw;window.__trkBumpLocal=()=>{if(S)draw({...S,wellness_checks:S.wellness_checks+1,checks_today:S.checks_today+1})};
+const toggle=open=>{if(open){const u=btn.closest('.util');panel.style.top=Math.max(0,u?u.getBoundingClientRect().bottom:0)+'px'}panel.hidden=!open;btn.setAttribute('aria-expanded',open);if(open&&S)draw(S);if(open)track&&track('tracker_open')};
+btn.addEventListener('click',()=>toggle(panel.hidden));document.getElementById('trkX').addEventListener('click',()=>toggle(false))})();
 
 </script>
 </body>

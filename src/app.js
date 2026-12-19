@@ -359,7 +359,15 @@ function drawGrow(arg){const W=$('#growWrap');
 $('#pTypes').innerHTML=[['pantry','Brands, makers & manufacturers','Wellness product brands, private-label suppliers, packaging and manufacturing partners.'],['partner','Distribution & services','Distribution partners and wellness service providers who share the Mama Standard.'],['grow','Community & education','Schools, community organizations and emerging entrepreneurs.']].map(([i,h,t])=>`<div class="panel">${icon(i)}<h3>${h}</h3><p>${t}</p></div>`).join('');$$('#pTypes svg').forEach(s=>{s.style.width='60px';s.style.height='60px'});
 $('#pPick').innerHTML=PARTNER_TYPES.map(t=>`<label><input type="checkbox" name="type" value="${t}">${t}</label>`).join('');
 const SITE_API=!window.claude&&/^https?:$/.test(location.protocol)&&!/claudeusercontent|claude\.ai/.test(location.host);
-async function sendForm(kind,data){const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,data,page:location.hash||'#/'})});if(!r.ok)throw new Error('send failed '+r.status);return r.json()}
+/* first-touch attribution for segmentation: ?src= ?event= ?ref= utm_* */
+const SEG=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('mgw.seg')||'{}')}catch(e){}
+ const q=new URLSearchParams(location.search),pick=k=>(q.get(k)||'').slice(0,80);
+ const now={source:pick('src')||pick('source')||pick('utm_source'),event:pick('event'),referred_by:pick('ref'),utm_source:pick('utm_source'),utm_medium:pick('utm_medium'),utm_campaign:pick('utm_campaign')};
+ if(!s.first_visit){s={...now,landing:location.pathname+location.hash,referrer:(document.referrer||'').slice(0,200),first_visit:new Date().toISOString()};if(!s.source)s.source=s.referrer?new URL(s.referrer).hostname.replace(/^www\./,''):'direct'}
+ else{for(const k in now)if(now[k]&&!s[k])s[k]=now[k];if(now.event)s.last_event=now.event;if(now.utm_campaign)s.last_campaign=now.utm_campaign}
+ s.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';try{localStorage.setItem('mgw.seg',JSON.stringify(s))}catch(e){}
+ return ()=>({...s,zip:(typeof AS!=='undefined'&&AS.prof&&AS.prof.zip)||s.zip||'',city:(typeof AS!=='undefined'&&AS.prof&&AS.prof.city)||''})})();
+async function sendForm(kind,data){data=Object.assign({},data);if(!data.segment)data.segment=SEG();const r=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,data,page:location.hash||'#/'})});if(!r.ok)throw new Error('send failed '+r.status);return r.json()}
 async function previewForm(f,out,kind,okMsg,extra){if(SITE_API){const btn=f.querySelector('button:not([type=button])');if(btn)btn.disabled=true;out.innerHTML='<p class="msg">Sending…</p>';
   try{await sendForm(kind,Object.assign(Object.fromEntries(new FormData(f)),extra||{}));track('form_submit',{kind});out.innerHTML=`<div class="note-box">${okMsg||'<b>Thank you, we got it.</b> A real person from the Mama Green team will follow up soon.'}</div>`;f.reset()}
   catch(e){out.innerHTML=`<div class="note-box"><b>That didn't go through.</b> Please try again in a moment, or use our <a href="${LIVE.partner}" target="_blank" rel="noopener">backup form ↗</a>.</div>`}
@@ -434,3 +442,21 @@ $$('.roomrow').forEach(r=>{let d=false,sx,sl;r.addEventListener('pointerdown',e=
 $('#decoA').innerHTML=icon('kitchen').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoA').setAttribute('fill','none');$('#decoA').setAttribute('stroke','#14261F');$('#decoA').setAttribute('stroke-width','2');
 $('#decoB').innerHTML=icon('drinks').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoB').setAttribute('fill','none');$('#decoB').setAttribute('stroke','#14261F');$('#decoB').setAttribute('stroke-width','2');
 updateCount();setHdr();route();par();railTop();
+
+/* live campaign tracker */
+(function(){const btn=document.getElementById('trk'),panel=document.getElementById('trkPanel');if(!btn)return;
+const all=k=>[...document.querySelectorAll('[data-trk="'+k+'"]')];let shown={checks:null},S=null;
+const fmt$=c=>'$'+Math.round(c/100).toLocaleString('en-US');
+const count=(el,to)=>{const from=+(el.dataset.v||0);el.dataset.v=to;if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){el.textContent=to.toLocaleString('en-US');return}const t0=performance.now(),d=1200;const step=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const draw=s=>{S=s;const prev=shown.checks;all('checks').forEach(el=>count(el,s.wellness_checks));all('today').forEach(el=>count(el,s.checks_today));all('backers').forEach(el=>count(el,s.backers));
+ all('raised2').forEach(el=>el.textContent=fmt$(s.raised_cents));
+ all('raised').forEach(el=>el.textContent=s.raised_cents>0?fmt$(s.raised_cents):'Crowdfunding');all('raisedLbl').forEach(el=>el.textContent=s.raised_cents>0?'raised':'opens soon');
+ const arc=document.getElementById('trkArc');if(arc){const lap=Math.max(100,Math.pow(10,Math.ceil(Math.log10(Math.max(1,s.wellness_checks+1)))));arc.style.strokeDashoffset=314-314*Math.min(1,s.wellness_checks/lap)}
+ all('asof').forEach(el=>el.textContent=s.as_of?'Last update '+new Date(s.as_of).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'.':'');
+ if(prev!==null&&s.wellness_checks>prev){const n=s.wellness_checks-prev;btn.querySelectorAll('[data-trk="checks"]').forEach(el=>{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')});const pop=document.getElementById('trkPop');if(pop){pop.innerHTML='+'+n+'<span class="trk-l"> just now</span>';pop.classList.add('on');setTimeout(()=>pop.classList.remove('on'),4000)}}
+ shown.checks=s.wellness_checks};
+const load=()=>{if(typeof SITE_API!=='undefined'&&!SITE_API)return;fetch('/api/stats',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(s=>{if(s&&!s.error)draw(s)}).catch(()=>{})};
+load();setInterval(()=>{if(!document.hidden)load()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+window.__trkDraw=draw;window.__trkBumpLocal=()=>{if(S)draw({...S,wellness_checks:S.wellness_checks+1,checks_today:S.checks_today+1})};
+const toggle=open=>{if(open){const u=btn.closest('.util');panel.style.top=Math.max(0,u?u.getBoundingClientRect().bottom:0)+'px'}panel.hidden=!open;btn.setAttribute('aria-expanded',open);if(open&&S)draw(S);if(open)track&&track('tracker_open')};
+btn.addEventListener('click',()=>toggle(panel.hidden));document.getElementById('trkX').addEventListener('click',()=>toggle(false))})();

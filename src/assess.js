@@ -7,11 +7,13 @@ const PROF=[
  ['household','People in your household',['Just me','2','3 to 4','5+']],
  ['meals','Home-cooked meals in a typical week',['0 to 2','3 to 5','6 to 10','11+']],
  ['focus','What you most want more of right now',['Energy','Less stress','Better sleep','Eating better','Movement','Family time','Time for me','Hydration']],
- ['interest','What sounds helpful (pick any)',['Juice reset','Weekly meal prep','Healthy home goods','Wellness tips by email','Just the check for now'],true]
+ ['interest','What sounds helpful (pick any)',['Juice reset','Weekly meal prep','Healthy home goods','Wellness tips by email','Just the check for now'],true],
+ ['diet','How you eat (pick any)',['Plant-based / vegan','Vegetarian','Pescatarian','Flexitarian','Gluten-free','Dairy-free','Halal','Kosher','No restrictions'],true],
+ ['goal2027','Your #1 wellness goal for 2027',['More energy','Lose or manage weight','Less stress','Better sleep','Grow my money','Cook at home more','Stronger relationships','Detox my home']]
 ];
 AS.prof=AS.prof||{};
 function profHTML(){return `<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">You, your business and your home</div><h2>A little about <em>your world.</em></h2><p class="lede" style="margin-top:10px">A few quick taps so your snapshot fits your life and your business.</p>
- <form id="profForm" class="prof"><label class="full">Business name<input id="pBiz" required autocomplete="organization" value="${esc(AS.prof.biz||'')}"></label>
+ <form id="profForm" class="prof"><label class="full">Business name<input id="pBiz" required autocomplete="organization" value="${esc(AS.prof.biz||'')}"></label><label>ZIP code<input id="pZip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" value="${esc(AS.prof.zip||'')}" placeholder="30303"></label><label>City<input id="pCity" autocomplete="address-level2" value="${esc(AS.prof.city||'')}" placeholder="Atlanta"></label>
  ${PROF.map(([k,l,opts,multi])=>`<div class="full pq"><b>${l}</b><div class="chips" data-k="${k}" data-multi="${multi?1:''}">${opts.map(o=>`<button type="button" class="${[].concat(AS.prof[k]||[]).includes(o)?'on':''}">${o}</button>`).join('')}</div></div>`).join('')}
  <div class="full as-nav"><button type="button" class="btn btn-line" id="asBack" style="color:var(--cream)">← Back</button><button class="btn btn-lime">Next →</button></div></form></div>`}
 function drawAS(){
@@ -27,7 +29,7 @@ function drawAS(){
  else if(s===10){h=`<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">Almost there</div><h2>Where should we send <em>your wheel?</em></h2><p class="lede" style="margin-top:12px">Your results show right away. ${SITE_API?'We keep your answers private and use them only to follow up with you.':'This preview form is not connected, so nothing you type is sent.'} To save your results with our team today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>.</p>
   <form id="asForm"><label>First name<input id="fFn" autocomplete="given-name" required></label><label>Email<input id="fEm" type="email" autocomplete="email" required></label><label>Phone<input id="fPh" type="tel" autocomplete="tel" required></label><label>Instagram (optional)<input id="fIg" placeholder="@yourhandle" autocomplete="off"></label>
   <label class="full">Which best describes you?<select id="fRole"><option>Founder or professional (shopper)</option><option>Product brand or maker</option><option>Wellness or service provider</option><option>Supporter and neighbor</option></select></label>
-  <label class="full chk"><input type="checkbox" id="fOk" checked><span>Send me VIP launch access and Mama Green Wellness news too.</span></label><p class="full fine" style="opacity:.85">By continuing, you agree that Mama Green Wellness may contact you by phone, text and email about your results, a free Wellness Check call and our services. Reply STOP to opt out of texts anytime.</p>
+  <label class="full chk"><input type="checkbox" id="fOk" checked><span>Email me my results, VIP launch access and Mama Green Wellness news.</span></label><label class="full chk"><input type="checkbox" id="fCall"><span>Yes, Mama Green Wellness may call and text me at this number, including automated or AI-assisted calls and texts, about my results, a free Wellness Check call and offers. Consent is not required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label><p class="full fine" style="opacity:.85">We only call or text if you check the box above. Unsubscribe from email anytime.</p>
   <div class="full as-nav"><button class="btn btn-lime">Show my wheel →</button></div></form></div>`}
  else{h=resultHTML()}
  el.innerHTML='<div class="wrap">'+asProg()+h+'</div>';
@@ -36,8 +38,8 @@ function drawAS(){
    if(AS.ans[s1+'-0']&&AS.ans[s1+'-1']&&sc.dataset.q.endsWith('-1'))setTimeout(()=>{if(AS.step===s1+1){AS.step++;drawAS();scrollTo(0,0)}},450)}));
  if($('#asBack'))$('#asBack').onclick=()=>{AS.step--;drawAS()};
  if($('#asNext'))$('#asNext').onclick=()=>{AS.step++;drawAS();scrollTo(0,0)};
- if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.step=11;AS.sent=SITE_API?'sending':null;drawAS();scrollTo(0,0);if(SITE_API)sendAS()};if($('#asSkip'))$('#asSkip').onclick=()=>{AS.step=11;drawAS();scrollTo(0,0)}}
- if(s===9){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k;if(c.dataset.multi){let v=[].concat(AS.prof[k]||[]);v=v.includes(b.textContent)?v.filter(x=>x!==b.textContent):v.concat(b.textContent);AS.prof[k]=v;b.classList.toggle('on')}else{AS.prof[k]=b.textContent;$$('button',c).forEach(x=>x.classList.toggle('on',x===b))}}));$('#profForm').onsubmit=e=>{e.preventDefault();AS.prof.biz=$('#pBiz').value.trim();AS.step=10;drawAS();scrollTo(0,0)}}
+ if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked,call:$('#fCall').checked,at:new Date().toISOString()};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.step=11;AS.sent=SITE_API?'sending':null;drawAS();scrollTo(0,0);if(SITE_API)sendAS()};if($('#asSkip'))$('#asSkip').onclick=()=>{AS.step=11;drawAS();scrollTo(0,0)}}
+ if(s===9){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k;if(c.dataset.multi){let v=[].concat(AS.prof[k]||[]);v=v.includes(b.textContent)?v.filter(x=>x!==b.textContent):v.concat(b.textContent);AS.prof[k]=v;b.classList.toggle('on')}else{AS.prof[k]=b.textContent;$$('button',c).forEach(x=>x.classList.toggle('on',x===b))}}));$('#profForm').onsubmit=e=>{e.preventDefault();AS.prof.biz=$('#pBiz').value.trim();AS.prof.zip=$('#pZip').value.trim();AS.prof.city=$('#pCity').value.trim();AS.step=10;drawAS();scrollTo(0,0)}}
  if(s===11){requestAnimationFrame(()=>requestAnimationFrame(()=>$('.res',el).classList.add('go')));bindAsk(el);$('#asAgain').onclick=()=>{AS.step=0;AS.ans={};drawAS()};$('#asBox').onclick=()=>{S.report.picks.forEach(id=>setQty(id,Math.max(1,qtyOf(id))));location.hash='#/box'}}
 }
 function resultHTML(){
@@ -68,6 +70,6 @@ function resultHTML(){
 }
 
 async function sendAS(){const sc=DIMS.map((d,i)=>((AS.ans[i+'-0']||3)+(AS.ans[i+'-1']||3))/2);
- const data={first_name:AS.lead.fn,email:AS.lead.em,phone:AS.lead.ph,instagram:AS.lead.ig,role:AS.lead.role,consent:AS.lead.ok,business:AS.prof.biz||'',profile:AS.prof,scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),answers:AS.ans,average:+(sc.reduce((a,b)=>a+b,0)/8).toFixed(2)};
- try{await sendForm('Wellness Check',data);AS.sent='ok'}catch(e){AS.sent='fail'}
+ const data={first_name:AS.lead.fn,email:AS.lead.em,phone:AS.lead.ph,instagram:AS.lead.ig,role:AS.lead.role,consent:AS.lead.ok,business:AS.prof.biz||'',profile:AS.prof,scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),answers:AS.ans,segment:SEG(),consents:{email:{granted:!!AS.lead.ok,at:AS.lead.ok?AS.lead.at:null},calls_texts:{granted:!!AS.lead.call,at:AS.lead.call?AS.lead.at:null,wording:'call and text incl. automated/AI; not required to buy; STOP to opt out (v2026-12-19)'}},average:+(sc.reduce((a,b)=>a+b,0)/8).toFixed(2)};
+ try{await sendForm('Wellness Check',data);AS.sent='ok';window.__trkBumpLocal&&window.__trkBumpLocal()}catch(e){AS.sent='fail'}
  const n=$('#asSent');if(n){n.innerHTML=AS.sent==='ok'?'Saved. We\'ll follow up by email.':'We couldn\'t save your details. <button class="link" id="asRetry" style="color:var(--lime)">Try again</button>';const rb=$('#asRetry');if(rb)rb.onclick=()=>{n.textContent='Saving your results…';sendAS()}}}
