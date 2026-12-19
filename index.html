@@ -1127,7 +1127,7 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 .mg-av.big{width:96px;height:96px;font-size:40px;border:4px solid #FBF6E9}
 .mg-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:999px;font-weight:800;font-size:16px;padding:15px;text-align:center}
 .mg-google{background:#fff;border:1px solid #0002;color:#14261F}.mg-primary{background:#00674B;color:#FBF6E9;margin-top:10px}
-.mg-link{all:unset;cursor:pointer;display:block;text-align:center;margin-top:14px;font-weight:800;color:#00674B;text-decoration:underline}
+.mg-link{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:block;text-align:center;margin-top:14px;font-weight:800;color:#00674B;text-decoration:underline}
 .mg-fine{font-size:12px;opacity:.65;text-align:center;margin-top:12px}.mg-fine a{color:inherit}
 .mg-wel{position:fixed;inset:0;z-index:500;background:#0b1f1866;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .3s}
 .mg-wel.on{opacity:1}
@@ -2728,7 +2728,7 @@ function drawSetup(W){const sel=new Set(ME.grow||[]);
 const STORIES=[['Check in','#/assessment',null,'plus'],['Mama','#/story','img/orchard-mark.svg'],['Kitchen','#/services','img/hf-seasonings.jpg'],['Recipes','#/said','img/citrus-salad.jpg'],['Factor','#/grow/factor-herbals','img/fh-mark.png'],['Eats','#/eats','img/plates.jpg'],['Go Green','#/gogreen','img/sunday-greens.jpg']];
 function feedPosts(){const P=[];
  SAID.forEach((s,i)=>P.push({id:'said-'+i,who:'Mama Green Kitchen',sub:'Mama Said · '+s.cat,img:'img/'+s.img,title:s.t,body:s.b,ask:s.ask,link:'#/said'}));
- const feat=['taco-bout-flava','godis-garden','jerkalicious','reset-1','tote-1'].filter(id=>byId[id]);
+ const feat=['taco-bout-flava','reset-1','tote-1','tote-2'].filter(id=>byId[id]);
  feat.forEach((id,i)=>{const p=byId[id];P.splice(1+i*2,0,{id:'p-'+id,who:'Mama Green Wellness',sub:'Coming to the shop',img:p.img?('img/'+p.img):null,title:p.name,body:p.tagline||p.short||p.blurb||'',shop:id})});
  return P}
 function weakest(){const R=S.report;if(!R||!R.sc)return null;let i=0;R.sc.forEach((v,j)=>{if(v<R.sc[i])i=j});return DIMS[i]}
