@@ -462,13 +462,15 @@ const load=()=>{if(typeof SITE_API!=='undefined'&&!SITE_API)return;fetch('/api/s
 load();setInterval(()=>{if(!document.hidden)load()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 window.__trkDraw=draw;window.__trkBumpLocal=()=>{if(S)draw({...S,wellness_checks:S.wellness_checks+1,checks_today:S.checks_today+1})};
 const toggle=open=>{if(open){const u=btn.closest('.util');panel.style.top=Math.max(0,u?u.getBoundingClientRect().bottom:0)+'px'}panel.hidden=!open;btn.setAttribute('aria-expanded',open);if(open&&S)draw(S);if(open)track&&track('tracker_open')};
-btn.addEventListener('click',()=>toggle(panel.hidden));document.getElementById('trkX').addEventListener('click',()=>toggle(false))})();
+btn.addEventListener('click',()=>toggle(panel.hidden));document.getElementById('trkX').addEventListener('click',()=>toggle(false));
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){let t=null;const stay=()=>{clearTimeout(t)},leave=()=>{clearTimeout(t);t=setTimeout(()=>toggle(false),280)};
+ btn.addEventListener('mouseenter',()=>{stay();t=setTimeout(()=>{if(panel.hidden)toggle(true)},120)});btn.addEventListener('mouseleave',leave);panel.addEventListener('mouseenter',stay);panel.addEventListener('mouseleave',leave)}})();
 /* hero slides */
 (function(){const s=[...document.querySelectorAll('.hero-slides .hs')];if(s.length<2)return;const cap=document.querySelector('.hs-cap span'),dots=[...document.querySelectorAll('.hs-dots em')];let i=0;
 const go=n=>{s[i].classList.remove('on');dots[i]&&dots[i].classList.remove('on');i=n%s.length;s[i].classList.add('on');dots[i]&&dots[i].classList.add('on');if(cap)cap.textContent=s[i].dataset.cap;const q=document.querySelector('.hs-q');if(q){q.classList.add('out');setTimeout(()=>{q.innerHTML=`<b>${s[i].dataset.cap}.</b> <span>${s[i].dataset.q}</span>`;q.classList.remove('out')},450)}};
 window.__heroGo=go;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(()=>{if(!document.hidden)go(i+1)},5000)})();
 
-(function(){const G={checks:[[1000,'1,000','Village launch goal'],[10000000,'10 million','Americans checked in']],money:[[150000,'$150K','This season'],[100000000,'$100M','The big goal']]};
+(function(){const G={checks:[[1000,'1,000','Village launch goal'],[10000000,'10 million','Americans checked in']],money:[[150000,'$150K','This season'],[100000000,'$100M','A Healthier Nation']]};
 const fmt=n=>n.toLocaleString('en-US');
 function goals(s){if(!s)return;const v={checks:s.wellness_checks||0,money:Math.round((s.raised_cents||0)/100)};
  document.querySelectorAll('[data-goal]').forEach(el=>{const k=el.dataset.goal,ms=G[k],val=v[k];const nx=ms.find(m=>val<m[0])||ms[ms.length-1];
