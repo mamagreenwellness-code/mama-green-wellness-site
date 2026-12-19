@@ -685,3 +685,6 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 @media(min-width:861px){.trk-card{display:grid;grid-template-columns:220px 1fr;grid-template-areas:"big sub" "btn goal";column-gap:26px;align-items:start}
 .trk-big{grid-area:big}.trk-sub{grid-area:sub;max-width:none}.trk-goal{grid-area:goal}.trk-card .btn{grid-area:btn;align-self:end;justify-self:start}}
 @media(prefers-reduced-motion:reduce){.trk-panel,.trk-panel[hidden]{transition:none;transform:none}}
+.mg-google{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;font-weight:700}
+.mg-gwrap{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:14px 0 6px;max-width:420px}.mg-gwrap span{text-align:center;font-size:13px;opacity:.7}
+.mg-me-empty .mg-google{margin:0 auto 12px;max-width:340px}
