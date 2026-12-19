@@ -15,33 +15,88 @@ AS.prof=AS.prof||{};
 function profHTML(){return `<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">You, your business and your home</div><h2>A little about <em>your world.</em></h2><p class="lede" style="margin-top:10px">A few quick taps so your snapshot fits your life and your business.</p>
  <form id="profForm" class="prof"><label class="full">Business name<input id="pBiz" required autocomplete="organization" value="${esc(AS.prof.biz||'')}"></label><label>ZIP code<input id="pZip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" value="${esc(AS.prof.zip||'')}" placeholder="30303"></label><label>City<input id="pCity" autocomplete="address-level2" value="${esc(AS.prof.city||'')}" placeholder="Atlanta"></label>
  ${PROF.map(([k,l,opts,multi])=>`<div class="full pq"><b>${l}</b><div class="chips" data-k="${k}" data-multi="${multi?1:''}">${opts.map(o=>`<button type="button" class="${[].concat(AS.prof[k]||[]).includes(o)?'on':''}">${o}</button>`).join('')}</div></div>`).join('')}
- <div class="full as-nav"><button type="button" class="btn btn-line" id="asBack" style="color:var(--cream)">← Back</button><button class="btn btn-lime">Next →</button></div></form></div>`}
+ <div class="full as-nav"><button type="button" class="btn btn-line asBackBtn" style="color:var(--cream)">← Back</button><button class="btn btn-lime">Next →</button></div></form></div>`}
+/* ===== Wellness Check v2: one tap per screen, saved progress, ladder, world compare ===== */
+const SEQ=['intro',...[0,1,2,3,4,5,6,7].map(q=>'q'+q),'half',...[8,9,10,11,12,13,14,15].map(q=>'q'+q),'ladder','prof','contact','res'];
+const FACES=[['😣','Not at all'],['😕','Rarely'],['😐','Sometimes'],['🙂','Mostly'],['🤩','Absolutely']];
+const DCOL=k=>ICO[k][0];
+const WORLD={us:48.9,world:33,src:'Gallup Life Evaluation Index: thriving = today 7+ and in 5 years 8+. U.S. Q1 2025; world = 2024 median of 142 countries.'};
+const FACT={'4-0':['🌍','Gallup: <b>18%</b> of U.S. adults felt lonely "a lot" yesterday. You\'re not alone in this.'],'6-0':['🌍','Federal Reserve: <b>63%</b> of U.S. adults could cover a $400 surprise with cash. Wherever you are, this is a judgment-free zone.'],'0-0':['🌙','Most adults need 7 or more hours of sleep. Rest is part of the work.']};
+const WCKEY='mgw.wc';
+AS.i=AS.i||0;AS.ladder=AS.ladder||{};
+function wcSave(){try{localStorage.setItem(WCKEY,JSON.stringify({i:AS.i,ans:AS.ans,ladder:AS.ladder,prof:AS.prof,at:Date.now()}))}catch(e){}}
+function wcLoad(){try{return JSON.parse(localStorage.getItem(WCKEY)||'null')}catch(e){return null}}
+function wcClear(){try{localStorage.removeItem(WCKEY)}catch(e){}}
+const doneDims=()=>DIMS.filter((d,i)=>AS.ans[i+'-0']&&AS.ans[i+'-1']).length;
+function asProg(){const cur=SEQ[AS.i];if(cur==='intro'||cur==='res')return `<div class="as-top"><a href="#/" class="as-x">✕ Exit</a></div>`;
+ const bars=DIMS.map((d,i)=>{const n=(AS.ans[i+'-0']?1:0)+(AS.ans[i+'-1']?1:0);return `<i style="--c:${DCOL(d.k)}" class="${n===2?'d':''}"><b style="width:${n*50}%"></b></i>`}).join('');
+ return `<div class="as-top"><button class="as-x" id="asBack" aria-label="Back">‹</button><div class="as-prog2">${bars}</div><span class="as-saved" title="Progress saved on this device">✓ Saved</span></div>`}
+function qHTML(q){const di=q>>1,qi=q&1,d=DIMS[di],key=di+'-'+qi,v=AS.ans[key];
+ const toast=qi===0&&di>0&&AS.ans[(di-1)+'-1']?`<div class="as-toast"><span>🌱</span><div><b>${DIMS[di-1].s} unlocked</b><small>${doneDims()} of 8 slices filled on your wheel</small></div></div>`:'';
+ const f=FACT[key]?`<div class="as-fact"><span>${FACT[key][0]}</span><p>${FACT[key][1]}</p></div>`:'';
+ const head=`<div class="as-kick"><span>${d.s} · ${qi+1} of 2</span><span>${di+1} / 8</span></div>`;
+ if(key==='1-1'){ // this-or-that picture cards
+  return `<div class="as-step on as-q">${toast}${head}<h2 class="as-qh">Which looks more like your <em>Tuesday</em> dinner?</h2>
+  <div class="tot"><button data-v="5" class="${v===5?'on':''}"><span class="ph" style="background-image:url(img/hf-meal-prep.jpg)"></span><b>Home-cooked, plant-forward</b></button><button data-v="1" class="${v===1?'on':''}"><span class="ph em">🍟</span><b>Whatever's fastest</b></button></div>
+  <button class="as-mid ${v===3?'on':''}" data-v="3">Honestly, somewhere in between</button>${f}</div>`}
+ return `<div class="as-step on as-q">${toast}${head}<div class="as-card" style="--c:${DCOL(d.k)}"><div class="ic">${icon(d.k)}</div><h2 class="as-qh">${d.q[qi]}</h2><p>How true is this for you lately?</p></div>
+ <div class="as-opts">${FACES.map((o,j)=>`<button data-v="${j+1}" class="${v===j+1?'on':''}"><span>${o[0]}</span>${o[1]}${v===j+1?'<i>✓</i>':''}</button>`).join('')}</div>${f}
+ <p class="as-hint">Tap an answer to keep going · <button class="link" id="asLater">Finish later</button></p></div>`}
+function ladderHTML(){const L=AS.ladder,stage=L.now==null?'now':'future';
+ let rungs='';for(let n=10;n>=0;n--)rungs+=`<button data-n="${n}" class="${L.now===n?'now':''} ${L.future===n?'fut':''} ${L.now!=null&&n<L.now?'below':''}"><span>${n}</span><i></i></button>`;
+ return `<div class="as-step on as-lad"><div class="eyebrow" style="color:var(--lime)">Last one · the big picture</div>
+ <h2>Picture a ladder. The top step is your <em>best possible life.</em> ${stage==='now'?'Where are you standing today?':'Where will you be in five years?'}</h2>
+ <p class="lede" style="margin-top:10px">This is the same question asked of people in 140+ countries, so you can see how you compare.</p>
+ <div class="lad"><div class="rungs">${rungs}</div><div class="lad-read">${L.now!=null?`<b>${L.now}</b><span>Today, step ${L.now}</span>`:'<span>Tap a step</span>'}${L.now!=null?`<div class="fut-box">In 5 years? ${L.future!=null?`<b>${L.future}</b>`:'<em>tap a step</em>'}</div>`:''}</div></div>
+ <div class="as-nav"><button class="btn btn-lime" id="asLadNext" ${L.now!=null&&L.future!=null?'':'disabled'}>Almost done →</button>${L.now!=null?'<button class="btn btn-line" style="color:var(--cream)" id="asLadReset">Start ladder over</button>':''}</div></div>`}
+function halfHTML(){const sc=DIMS.map((d,i)=>AS.ans[i+'-1']?((AS.ans[i+'-0']||3)+(AS.ans[i+'-1']||3))/2:0);const best=sc.indexOf(Math.max(...sc));
+ return `<div class="as-step on as-half"><div class="eyebrow" style="color:var(--lime)">Halfway there 🎉</div><h2>Your wheel is <em>taking shape.</em></h2>
+ <div class="half-grid"><div class="wheelbox">${wheelSVG(sc,{})}</div><div><div class="band"><p class="hand">So far…</p><p>Your <b>${DIMS[best].s}</b> slice is your strongest. Four more and Mama will build your plan.</p></div>
+ <div class="as-nav" style="flex-direction:column;align-items:stretch"><button class="btn btn-lime" id="asNext">Keep going · 4 left (about 90 seconds)</button><button class="btn btn-line" style="color:var(--cream)" id="asLater">Save &amp; finish later</button></div>
+ <p class="fine">Your answers are saved on this device, so you can close this page and pick up where you left off.</p></div></div></div>`}
+function go(i){AS.i=Math.max(0,Math.min(SEQ.length-1,i));wcSave();drawAS();scrollTo(0,0)}
 function drawAS(){
- const s=AS.step,el=$('#as');let h='';
- if(s===0){h=`<div class="as-step on"><div class="as-intro"><div><div class="eyebrow" style="color:var(--lime)">The Mama Green Wellness Check</div><h1>How is the <em>whole you</em> doing?</h1><p class="lede" style="margin-top:18px">Eight areas of life work together: body, food, feelings, mind, people, purpose, work and home. Rate how each has felt over the past few weeks. You'll get your own wellness wheel and one small, realistic step for the area that needs you most.</p>
+ const cur=SEQ[AS.i],el=$('#as');let h='';
+ if(cur==='intro'){const sv=wcLoad(),res=sv&&sv.i>0&&SEQ[sv.i]!=='res'?sv:null;const n=res?DIMS.filter((d,i)=>res.ans[i+'-0']&&res.ans[i+'-1']).length:0;
+  h=`<div class="as-step on"><div class="as-intro"><div><div class="eyebrow" style="color:var(--lime)">The Mama Green Wellness Check</div><h1>How <em>whole</em> do you feel?</h1><p class="lede" style="margin-top:18px">Eight parts of you: body, food, feelings, mind, people, purpose, money and home. About 3 minutes, mostly one tap per question. You'll get your own wellness wheel, see how you compare with the world, and leave with a 7-day plan.</p>
+  ${res?`<div class="as-resume"><div><b>Welcome back${res.prof&&res.prof.fn?', '+esc(res.prof.fn):''}</b><span>You stopped at ${SEQ[res.i].startsWith('q')?DIMS[+SEQ[res.i].slice(1)>>1].s:'the last few steps'} · ${n} of 8 done</span></div><div class="as-prog2 mini">${DIMS.map((d,i)=>`<i style="--c:${DCOL(d.k)}" class="${res.ans[i+'-0']&&res.ans[i+'-1']?'d':''}"><b style="width:${(res.ans[i+'-0']?50:0)+(res.ans[i+'-1']?50:0)}%"></b></i>`).join('')}</div><div class="as-nav" style="margin-top:14px"><button class="btn btn-lime" id="asResume">Pick up where I left off →</button><button class="btn btn-line" style="color:var(--cream)" id="asFresh">Start over</button></div></div>`:''}
   <div class="as-grid8">${DIMS.map(d=>`<div>${icon(d.k)}${d.s}</div>`).join('')}</div>
-  <div class="as-nav"><button class="btn btn-lime" id="asGo">Start · about 3 minutes →</button></div><p class="fine">A self-check for reflection, not a medical or mental health diagnosis.</p></div>
+  ${res?'':'<div class="as-nav"><button class="btn btn-lime" id="asGo">Start · about 3 minutes →</button></div>'}<p class="fine">Your progress saves on this device after every tap. A self-check for reflection, not a medical or mental health diagnosis.</p></div>
   <div class="wheel-demo">${wheelSVG([5,4,3,4,5,3,4,5],{light:true})}</div></div></div>`}
- else if(s>=1&&s<=8){const d=DIMS[s-1];h=`<div class="as-step on"><div class="as-dim"><div class="badge">${icon(d.k)}<b>${s}</b></div><div><div class="eyebrow" style="color:var(--lime)">Area ${s} of 8</div><h2>${d.n.replace('&','<em>&amp;</em>')}</h2><p class="what">${d.what}</p>
-  ${d.q.map((q,qi)=>`<div class="q"><p>${q}</p><div class="scale" data-q="${s-1}-${qi}">${[1,2,3,4,5].map(v=>`<button class="${AS.ans[(s-1)+'-'+qi]===v?'on':''}" data-v="${v}" aria-label="${v}, ${LABELS[v-1]}">${v}<small>${LABELS[v-1]}</small></button>`).join('')}</div></div>`).join('')}
-  <div class="as-nav"><button class="btn btn-line" id="asBack" style="color:var(--cream)">← Back</button><button class="btn btn-lime" id="asNext" ${AS.ans[(s-1)+'-0']&&AS.ans[(s-1)+'-1']?'':'disabled'}>${s===8?'See my wheel →':'Next →'}</button></div></div></div></div>`}
- else if(s===9){h=profHTML()}
- else if(s===10){h=`<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">Almost there</div><h2>Where should we send <em>your wheel?</em></h2><p class="lede" style="margin-top:12px">Your results show right away. ${SITE_API?'We keep your answers private and use them only to follow up with you.':'This preview form is not connected, so nothing you type is sent.'} To save your results with our team today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>.</p>
+ else if(cur[0]==='q')h=qHTML(+cur.slice(1));
+ else if(cur==='half')h=halfHTML();
+ else if(cur==='ladder')h=ladderHTML();
+ else if(cur==='prof')h=profHTML();
+ else if(cur==='contact'){h=`<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">Almost there</div><h2>Where should we send <em>your wheel?</em></h2><p class="lede" style="margin-top:12px">Your results show right away. ${SITE_API?'We keep your answers private and use them only to follow up with you.':'This preview form is not connected, so nothing you type is sent.'}${SITE_API?'':` To save your results with our team today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>.`}</p>
   <form id="asForm"><label>First name<input id="fFn" autocomplete="given-name" required></label><label>Email<input id="fEm" type="email" autocomplete="email" required></label><label>Phone<input id="fPh" type="tel" autocomplete="tel" required></label><label>Instagram (optional)<input id="fIg" placeholder="@yourhandle" autocomplete="off"></label>
   <label class="full">Which best describes you?<select id="fRole"><option>Founder or professional (shopper)</option><option>Product brand or maker</option><option>Wellness or service provider</option><option>Supporter and neighbor</option></select></label>
   <label class="full chk"><input type="checkbox" id="fOk" checked><span>Email me my results, VIP launch access and Mama Green Wellness news.</span></label><label class="full chk"><input type="checkbox" id="fCall"><span>Yes, Mama Green Wellness may call and text me at this number, including automated or AI-assisted calls and texts, about my results, a free Wellness Check call and offers. Consent is not required to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label><p class="full fine" style="opacity:.85">We only call or text if you check the box above. Unsubscribe from email anytime.</p>
   <div class="full as-nav"><button class="btn btn-lime">Show my wheel →</button></div></form></div>`}
- else{h=resultHTML()}
+ else h=resultHTML();
  el.innerHTML='<div class="wrap">'+asProg()+h+'</div>';
- if(s===0)$('#asGo').onclick=()=>{AS.step=1;drawAS();scrollTo(0,0)};
- $$('.scale',el).forEach(sc=>$$('button',sc).forEach(b=>b.onclick=()=>{AS.ans[sc.dataset.q]=+b.dataset.v;$$('button',sc).forEach(x=>x.classList.toggle('on',x===b));const s1=AS.step-1;$('#asNext').disabled=!(AS.ans[s1+'-0']&&AS.ans[s1+'-1']);
-   if(AS.ans[s1+'-0']&&AS.ans[s1+'-1']&&sc.dataset.q.endsWith('-1'))setTimeout(()=>{if(AS.step===s1+1){AS.step++;drawAS();scrollTo(0,0)}},450)}));
- if($('#asBack'))$('#asBack').onclick=()=>{AS.step--;drawAS()};
- if($('#asNext'))$('#asNext').onclick=()=>{AS.step++;drawAS();scrollTo(0,0)};
- if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked,call:$('#fCall').checked,at:new Date().toISOString()};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.step=11;AS.sent=SITE_API?'sending':null;drawAS();scrollTo(0,0);if(SITE_API)sendAS()};if($('#asSkip'))$('#asSkip').onclick=()=>{AS.step=11;drawAS();scrollTo(0,0)}}
- if(s===9){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k;if(c.dataset.multi){let v=[].concat(AS.prof[k]||[]);v=v.includes(b.textContent)?v.filter(x=>x!==b.textContent):v.concat(b.textContent);AS.prof[k]=v;b.classList.toggle('on')}else{AS.prof[k]=b.textContent;$$('button',c).forEach(x=>x.classList.toggle('on',x===b))}}));$('#profForm').onsubmit=e=>{e.preventDefault();AS.prof.biz=$('#pBiz').value.trim();AS.prof.zip=$('#pZip').value.trim();AS.prof.city=$('#pCity').value.trim();AS.step=10;drawAS();scrollTo(0,0)}}
- if(s===11){requestAnimationFrame(()=>requestAnimationFrame(()=>$('.res',el).classList.add('go')));bindAsk(el);$('#asAgain').onclick=()=>{AS.step=0;AS.ans={};drawAS()};$('#asBox').onclick=()=>{S.report.picks.forEach(id=>setQty(id,Math.max(1,qtyOf(id))));location.hash='#/box'}}
+ if($('#asGo'))$('#asGo').onclick=()=>go(1);
+ if($('#asResume'))$('#asResume').onclick=()=>{const sv=wcLoad();AS.ans=sv.ans||{};AS.ladder=sv.ladder||{};AS.prof=Object.assign(AS.prof||{},sv.prof||{});go(sv.i)};
+ if($('#asFresh'))$('#asFresh').onclick=()=>{wcClear();AS.ans={};AS.ladder={};drawAS()};
+ $$('#asBack,.asBackBtn',el).forEach(b=>b.onclick=()=>go(AS.i-1));
+ if($('#asNext'))$('#asNext').onclick=()=>go(AS.i+1);
+ $$('#asLater',el).forEach(b=>b.onclick=()=>{wcSave();location.hash='#/'});
+ if(cur[0]==='q'){const q=+cur.slice(1),key=(q>>1)+'-'+(q&1);$$('[data-v]',el).forEach(b=>b.onclick=()=>{AS.ans[key]=+b.dataset.v;$$('[data-v]',el).forEach(x=>x.classList.toggle('on',x===b));wcSave();const at=AS.i;setTimeout(()=>{if(AS.i===at)go(at+1)},380)})}
+ if(cur==='ladder'){$$('.rungs button',el).forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(AS.ladder.now==null)AS.ladder.now=n;else AS.ladder.future=n;wcSave();drawAS()});
+  if($('#asLadNext'))$('#asLadNext').onclick=()=>go(AS.i+1);if($('#asLadReset'))$('#asLadReset').onclick=()=>{AS.ladder={};wcSave();drawAS()}}
+ if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked,call:$('#fCall').checked,at:new Date().toISOString()};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.sent=SITE_API?'sending':null;go(SEQ.indexOf('res'));if(SITE_API)sendAS()}}
+ if(cur==='prof'){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k;if(c.dataset.multi){let v=[].concat(AS.prof[k]||[]);v=v.includes(b.textContent)?v.filter(x=>x!==b.textContent):v.concat(b.textContent);AS.prof[k]=v;b.classList.toggle('on')}else{AS.prof[k]=b.textContent;$$('button',c).forEach(x=>x.classList.toggle('on',x===b))}wcSave()}));$('#profForm').onsubmit=e=>{e.preventDefault();AS.prof.biz=$('#pBiz').value.trim();AS.prof.zip=$('#pZip').value.trim();AS.prof.city=$('#pCity').value.trim();go(AS.i+1)}}
+ if(cur==='res'){wcClear();requestAnimationFrame(()=>requestAnimationFrame(()=>$('.res',el).classList.add('go')));bindAsk(el);$('#asAgain').onclick=()=>{AS.ans={};AS.ladder={};go(0)};$('#asBox').onclick=()=>{S.report.picks.forEach(id=>setQty(id,Math.max(1,qtyOf(id))));location.hash='#/box'};
+  const sh=$('#asShare');if(sh)sh.onclick=async()=>{const t='I just took the Mama Green Wellness Check. How whole do you feel? Take it in 3 minutes:';const u=location.origin+'/#/assessment';try{if(navigator.share)await navigator.share({title:'Mama Green Wellness Check',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);sh.textContent='Link copied ✓'}}catch(e){}}}
 }
+function lifeStatus(){const L=AS.ladder;if(L.now==null||L.future==null)return null;return L.now>=7&&L.future>=8?'Thriving':L.now<=4&&L.future<=4?'Suffering':'Struggling'}
+function compareHTML(sc){const st=lifeStatus(),L=AS.ladder;
+ const bar=(l,v,c)=>`<div class="cmp-row"><div><span>${l}</span><span>${v}%</span></div><i><b style="width:${v}%;background:${c}"></b></i></div>`;
+ const you=st?`<div class="cmp-you"><span>🌿</span><div>You: <b>${st==='Thriving'?'Thriving':st==='Struggling'?'Growing':'Carrying a lot'}</b> · today ${L.now}, in 5 years ${L.future}</div></div>`:'';
+ const w=AS.ans['6-0'],so=AS.ans['4-0'];
+ return `<div class="band cmp"><h4>You vs. the world</h4>${you}${bar('United States',WORLD.us,'#A9D6F5')}${bar('Worldwide',WORLD.world,'#F8B796')}<p class="fine" style="margin-top:6px">Share of people thriving. ${WORLD.src}</p>
+ <div class="cmp-facts"><div style="--c:${DCOL('financial')}"><b>63%</b><p>of U.S. adults could cover a $400 surprise with cash.${w?` <strong>You: ${w>=4?'yes, you\'re covered':w===3?'sometimes':'not yet, and that\'s okay'}.</strong>`:''}</p><small>Federal Reserve, 2025</small></div><div style="--c:${DCOL('social')}"><b>18%</b><p>of U.S. adults felt lonely "a lot" yesterday.${so?` <strong>You: ${so>=4?'well-connected':so===3?'somewhat connected':'needing more support'}.</strong>`:''}</p><small>Gallup, 2023 to 2024</small></div></div></div>`}
+function recheckURL(){const d=new Date(Date.now()+30*864e5),f=x=>x.toISOString().slice(0,10).replace(/-/g,'');const e=new Date(d.getTime()+864e5);
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Mama Green Wellness Check-in')+'&dates='+f(d)+'/'+f(e)+'&details='+encodeURIComponent('Retake your 3-minute Wellness Check and watch your wheel grow: https://mamagreenwellness.com/#/assessment')}
 function resultHTML(){
  const sc=DIMS.map((d,i)=>((AS.ans[i+'-0']||3)+(AS.ans[i+'-1']||3))/2);
  const avg=sc.reduce((a,b)=>a+b,0)/8;
@@ -55,14 +110,14 @@ function resultHTML(){
  const name=AS.lead&&AS.lead.fn?AS.lead.fn+', h':'H';
  return `<div class="as-step on"><div class="res"><div class="wheel">${wheelSVG(sc,{icons:true})}</div><div>
   <div class="eyebrow" style="color:var(--lime)">${name}ere's your Mama Green Snapshot</div><h2>${type[0].replace(' & ',' <em>&amp;</em> ')}</h2>
-  <div class="score-big"><b>${avg.toFixed(1)}</b><span>out of 5 across all eight areas</span></div><p style="opacity:.85">${type[1]}</p>
+  <div class="score-big"><b>${avg.toFixed(1)}</b><span>out of 5 across all eight areas</span></div><p style="opacity:.85">${type[1]}</p>${compareHTML(sc)}
   <div class="bands">
    <div class="band"><h4>Your focus this week</h4><ul>${top.map(i=>`<li><b>${DIMS[i].n}</b> (${sc[i].toFixed(1)}): ${DIMS[i].tip}</li>`).join('')}</ul></div>
    <div class="band"><h4>Strengths to lean on (4 to 5)</h4><ul>${li(strong)}</ul></div>
    <div class="band"><h4>Steady, room for small upgrades (3)</h4><ul>${li(steady)}</ul></div>
   </div>
   <div class="band" style="margin-top:12px"><h4>From Mama's shelf · coming soon</h4><div class="picks">${picks.map(id=>`<a href="#/product/${id}"><div style="aspect-ratio:1;background:var(--paper);display:grid;place-items:center">${thumb(byId[id])}</div><span>${byId[id].name}</span></a>`).join('')}</div></div>
-  <div class="as-nav" style="flex-wrap:wrap"><button class="btn btn-lime" data-ask="My Wellness Check: ${DIMS.map((d,i)=>d.s+' '+sc[i].toFixed(1)).join(', ')}. My focus areas are ${top.map(i=>DIMS[i].s).join(' and ')}. Help me make a simple plan for this week.">Make a plan with Mama</button><a class="btn btn-line" style="color:var(--cream)" href="#/myhome">Open my Home Report</a><button class="btn btn-line" style="color:var(--cream)" id="asBox">Build a box from this</button><button class="btn btn-line" style="color:var(--cream)" id="asAgain">Retake</button></div>
+  <div class="as-nav" style="flex-wrap:wrap"><button class="btn btn-lime" data-ask="My Wellness Check: ${DIMS.map((d,i)=>d.s+' '+sc[i].toFixed(1)).join(', ')}. My focus areas are ${top.map(i=>DIMS[i].s).join(' and ')}. Help me make a simple plan for this week.">Make a plan with Mama</button><a class="btn btn-line" style="color:var(--cream)" href="#/myhome">Open my Home Report</a><button class="btn btn-line" style="color:var(--cream)" id="asBox">Build a box from this</button><button class="btn btn-line" style="color:var(--cream)" id="asShare">Share the Wellness Check ↗</button><a class="btn btn-line" style="color:var(--cream)" href="${recheckURL()}" target="_blank" rel="noopener">Remind me in 30 days</a><button class="btn btn-line" style="color:var(--cream)" id="asAgain">Retake</button></div>
   ${AS.lead&&SITE_API?`<p class="fine" id="asSent">${AS.sent==='ok'?'Saved. We\'ll follow up by email.':AS.sent==='fail'?'We couldn\'t save your details. <button class="link" id="asRetry" style="color:var(--lime)">Try again</button>':'Saving your results…'}</p>`:''}${AS.lead&&!SITE_API?`<p class="fine">Preview only: your details were not sent anywhere. To get your results by email today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>, which saves to our CRM.</p>`:''}
   <div class="bands" style="margin-top:12px"><div class="band"><h4>Next: your free Wellness Check call</h4><p style="opacity:.9">A short call with our team to talk through your wheel, your week and how Mama Green Kitchen's juice resets and meal prep could help.</p><p style="margin-top:10px"><a class="btn btn-sm btn-lime" href="${BOOK_URL()}" ${CALENDLY?'target="_blank" rel="noopener"':''}>Book my Wellness Check call</a></p></div><div class="band"><h4>The marketplace is coming soon</h4><p style="opacity:.9">Pantry, kitchen, body and household goods that pass the Mama Standard.</p><p style="margin-top:10px"><a class="btn btn-sm btn-line" style="color:var(--cream)" href="#/shop">Take a first look</a></p></div></div>
   ${care}<p class="fine">This self-check is for reflection and goal-setting, not a clinical diagnosis. Scores of 1 to 2 mark a priority area, 3 is steady, 4 to 5 is a strength. For health concerns, talk with your doctor.</p>
@@ -70,6 +125,6 @@ function resultHTML(){
 }
 
 async function sendAS(){const sc=DIMS.map((d,i)=>((AS.ans[i+'-0']||3)+(AS.ans[i+'-1']||3))/2);
- const data={first_name:AS.lead.fn,email:AS.lead.em,phone:AS.lead.ph,instagram:AS.lead.ig,role:AS.lead.role,consent:AS.lead.ok,business:AS.prof.biz||'',profile:AS.prof,scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),answers:AS.ans,segment:SEG(),consents:{email:{granted:!!AS.lead.ok,at:AS.lead.ok?AS.lead.at:null},calls_texts:{granted:!!AS.lead.call,at:AS.lead.call?AS.lead.at:null,wording:'call and text incl. automated/AI; not required to buy; STOP to opt out (v2026-12-19)'}},average:+(sc.reduce((a,b)=>a+b,0)/8).toFixed(2)};
+ const data={first_name:AS.lead.fn,email:AS.lead.em,phone:AS.lead.ph,instagram:AS.lead.ig,role:AS.lead.role,consent:AS.lead.ok,business:AS.prof.biz||'',profile:AS.prof,scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),answers:AS.ans,segment:SEG(),consents:{email:{granted:!!AS.lead.ok,at:AS.lead.ok?AS.lead.at:null},calls_texts:{granted:!!AS.lead.call,at:AS.lead.call?AS.lead.at:null,wording:'call and text incl. automated/AI; not required to buy; STOP to opt out (v2026-12-19)'}},average:+(sc.reduce((a,b)=>a+b,0)/8).toFixed(2),ladder_now:AS.ladder.now??null,ladder_future:AS.ladder.future??null,life_status:lifeStatus(),version:'wc-v2'};
  try{await sendForm('Wellness Check',data);AS.sent='ok';window.__trkBumpLocal&&window.__trkBumpLocal()}catch(e){AS.sent='fail'}
  const n=$('#asSent');if(n){n.innerHTML=AS.sent==='ok'?'Saved. We\'ll follow up by email.':'We couldn\'t save your details. <button class="link" id="asRetry" style="color:var(--lime)">Try again</button>';const rb=$('#asRetry');if(rb)rb.onclick=()=>{n.textContent='Saving your results…';sendAS()}}}
