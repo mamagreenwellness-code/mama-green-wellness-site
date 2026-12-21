@@ -1244,6 +1244,25 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 .mg-google{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;font-weight:700}
 .mg-gwrap{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:14px 0 6px;max-width:420px}.mg-gwrap span{text-align:center;font-size:13px;opacity:.7}
 .mg-me-empty .mg-google{margin:0 auto 12px;max-width:340px}
+/* Share & Earn / Top Referrers */
+.rf{padding:34px 0 80px}.rf h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.4vw,66px);line-height:1.02;color:var(--canopy,#00674B);margin:6px 0 12px}.rf h1 em{color:#E12B36}
+.rf-lede{max-width:640px;font-size:17px;line-height:1.55;opacity:.85}
+.rf-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:28px}
+.rf-card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 18px 40px -28px #0004}.rf-card h2,.rf-how h2{font-family:var(--serif);font-weight:500;font-size:28px;margin-bottom:6px}
+.rf-dark{background:#00674B;color:#FBF6E9}.rf-dark h2{color:#E0F391}.rf-sub{font-size:13.5px;opacity:.8;margin-bottom:14px}
+.rf-board{list-style:none;padding:0;margin:0;display:grid;gap:8px}.rf-board li{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;background:#ffffff14;border-radius:16px;padding:12px 14px}
+.rf-board i{grid-row:span 2;font-style:normal;font-family:var(--serif);font-size:24px;color:#E0F391;text-align:center}.rf-board li:nth-child(1) i{color:#FFD24A}.rf-board b{font-size:16px}.rf-board span{font-size:13px;opacity:.8}
+.rf-empty{background:#ffffff14;border-radius:16px;padding:18px;display:grid;gap:4px}.rf-empty b{color:#E0F391}
+.rf-link code{display:block;background:#F4EEDD;border-radius:14px;padding:14px;font-size:14px;word-break:break-all;color:#00674B;font-weight:700}
+.rf-btns{display:flex;gap:10px;margin:12px 0 16px;flex-wrap:wrap}
+.rf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rf-stats div{background:#F4EEDD;border-radius:16px;padding:12px;text-align:center}.rf-stats b{display:block;font-family:var(--serif);font-size:30px;color:#00674B}.rf-stats span{font-size:12px;opacity:.75}
+.rf-fine{font-size:12.5px;opacity:.7;margin-top:12px}
+.rf .mg-form .chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.4}.rf .mg-form .chk input{width:auto;margin-top:3px}
+.rf-how{margin-top:34px}.rf-how ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}.rf-how li{background:#fff;border-radius:20px;padding:18px;display:grid;gap:6px;counter-increment:s}.rf-how li:before{content:counter(s,decimal-leading-zero);color:#E12B36;font-weight:800;font-size:12px}
+.rf-terms{margin-top:22px;background:#fff;border-radius:20px;padding:16px 20px}.rf-terms summary{cursor:pointer;font-weight:800}.rf-terms ul{margin:10px 0 0 18px;display:grid;gap:6px;font-size:14px;line-height:1.45}
+.mg-aff{display:grid;gap:3px;background:#00674B;color:#FBF6E9;border-radius:20px;padding:16px 18px;margin:16px 0;text-decoration:none}.mg-aff b{color:#E0F391;font-family:var(--serif);font-size:20px;font-weight:500}.mg-aff span{font-size:13.5px;opacity:.9;word-break:break-all}.mg-aff em{font-style:normal;font-weight:800;font-size:13.5px}
+@media(max-width:860px){.rf-grid,.rf-how ol{grid-template-columns:1fr}}
+.rf.wrap{padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
 
 </style>
 </head>
@@ -1497,6 +1516,7 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 <!-- ================= MAMA GREEN EATS ================= -->
 <section class="view mg-view" data-view="feed"><div class="mg-root"></div></section>
 <section class="view mg-view" data-view="me"><div class="mg-root"></div></section>
+<section class="view mg-view" data-view="refer"><div class="mg-root"></div></section>
 <section class="view" data-view="eats"><div id="eatsWrap"></div></section>
 
 <!-- ================= KITCHEN SERVICES ================= -->
@@ -2033,7 +2053,7 @@ const priceTxt=p=>p.price?`${money(p.price.amt)} <small>· ${esc(p.price.per)} b
  $('#introSkip').onclick=done;el.addEventListener('click',done);setTimeout(done,2600)})();
 
 /* ---------- Navigation: rail, strip, bottom nav, menu ---------- */
-const NAV=[['Home','#/','story'],['Community','#/feed','partner'],['Wellness Check','#/assessment','check'],['Pantry','#/shop/pantry','pantry'],['Reset','#/shop/reset','drinks'],['Lifestyle','#/shop/lifestyle','box'],['Kitchen','#/shop/kitchen','kitchen'],['Body','#/shop/body','body'],['Household','#/shop/household','home'],['Meal Prep','#/services','partner'],['Eats','#/eats','kitchen'],['Mama Said','#/said','guides'],['Grow','#/grow','grow'],['Ask Mama','#ask','ask']];
+const NAV=[['Home','#/','story'],['Community','#/feed','partner'],['Share & Earn','#/refer','financial'],['Wellness Check','#/assessment','check'],['Pantry','#/shop/pantry','pantry'],['Reset','#/shop/reset','drinks'],['Lifestyle','#/shop/lifestyle','box'],['Kitchen','#/shop/kitchen','kitchen'],['Body','#/shop/body','body'],['Household','#/shop/household','home'],['Meal Prep','#/services','partner'],['Eats','#/eats','kitchen'],['Mama Said','#/said','guides'],['Grow','#/grow','grow'],['Ask Mama','#ask','ask']];
 const railHTML=()=>NAV.map(([l,h,i])=>`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span></a>`).join('');
 $('#rail').innerHTML=railHTML();$('#strip').innerHTML=railHTML();
 $('#bnav').innerHTML=[['Home','#/feed','story'],['Shop','#/shop','shop'],['Check in','#/assessment','plus'],['My Box','#/box','box'],['Me','#/me','me']].map(([l,h,i])=>i==='plus'?`<a href="${h}" data-route="${h}" class="bn-plus" aria-label="Take the Wellness Check"><span class="bn-plus-b">+</span><span>${l}</span></a>`:i==='me'?`<a href="${h}" data-route="${h}"><span class="bn-me" id="bnMe"></span><span>${l}</span></a>`:`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span>${h==='#/box'?'<span class="count" id="boxCount2">0</span>':''}</a>`).join('');
@@ -2445,7 +2465,7 @@ function drawAS(){
  if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked,call:$('#fCall').checked,at:new Date().toISOString()};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.lead.ref=$('#fRef').value.trim();AS.sent=SITE_API?'sending':null;go(SEQ.indexOf('res'));if(SITE_API)sendAS()}}
  if(cur==='prof'){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k;if(c.dataset.multi){let v=[].concat(AS.prof[k]||[]);v=v.includes(b.textContent)?v.filter(x=>x!==b.textContent):v.concat(b.textContent);AS.prof[k]=v;b.classList.toggle('on')}else{AS.prof[k]=b.textContent;$$('button',c).forEach(x=>x.classList.toggle('on',x===b))}wcSave()}));$('#profForm').onsubmit=e=>{e.preventDefault();AS.prof.biz=$('#pBiz').value.trim();AS.prof.zip=$('#pZip').value.trim();AS.prof.city=$('#pCity').value.trim();go(AS.i+1)}}
  if(cur==='res'){wcClear();requestAnimationFrame(()=>requestAnimationFrame(()=>$('.res',el).classList.add('go')));bindAsk(el);$('#asAgain').onclick=()=>{AS.ans={};AS.ladder={};go(0)};$('#asBox').onclick=()=>{S.report.picks.forEach(id=>setQty(id,Math.max(1,qtyOf(id))));location.hash='#/box'};
-  const sh=$('#asShare');if(sh)sh.onclick=async()=>{const t='I just took the Village Wellness Check from Mama Green Wellness. I\'m checking on my people: how whole do you feel? Take it in 3 minutes:';const u=location.origin+'/#/assessment';try{if(navigator.share)await navigator.share({title:'Village Wellness Check',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);sh.textContent='Link copied ✓'}}catch(e){}}}
+  const sh=$('#asShare');if(sh)sh.onclick=async()=>{const t='I just took the Village Wellness Check from Mama Green Wellness. I\'m checking on my people: how whole do you feel? Take it in 3 minutes:';const u=(typeof refURL==='function'?refURL('#/assessment'):location.origin+'/#/assessment');try{if(navigator.share)await navigator.share({title:'Village Wellness Check',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);sh.textContent='Link copied ✓'}}catch(e){}}}
 }
 function lifeStatus(){const L=AS.ladder;if(L.now==null||L.future==null)return null;return L.now>=7&&L.future>=8?'Thriving':L.now<=4&&L.future<=4?'Suffering':'Struggling'}
 function compareHTML(sc){const st=lifeStatus(),L=AS.ladder;
@@ -2490,7 +2510,7 @@ async function sendAS(){const sc=DIMS.map((d,i)=>((AS.ans[i+'-0']||3)+(AS.ans[i+
 
 
 /* ---------- Router ---------- */
-const TITLES={feed:'Community',me:'My Profile',eats:'Mama Green Eats: Restaurant Deals in Atlanta',services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
+const TITLES={refer:'Top Referrers · Share and Earn',feed:'Community',me:'My Profile',eats:'Mama Green Eats: Restaurant Deals in Atlanta',services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
 function route(){
  let h=location.hash||'#/';if(h==='#ask')return;if(h==='#main'){return}
  const [,v,arg]=h.split('/');let view=v||'home';if(view==='approved')view='standard';
@@ -2508,7 +2528,7 @@ function route(){
  if(cur==='grow')drawGrow(arg);
  if(cur==='provider')drawProvider(arg);
  if(cur==='eats')drawEats(arg);
- if(cur==='feed'||cur==='me')drawSocial(cur,arg);
+ if(cur==='feed'||cur==='me'||cur==='refer')drawSocial(cur,arg);
  {const b=document.getElementById('bnMe');if(b)b.innerHTML=typeof avatar==='function'&&isMember()?avatar():icon('myhome')}
  if(cur==='home')drawHomeRow();
  if(cur==='product')track('product_view',{id:arg});if(cur==='grow'&&arg==='factor-herbals')track('campaign_visit',{campaign:'factor-herbals'});
@@ -2825,7 +2845,7 @@ function drawFeed(W){const liked=new Set(ME.liked||[]),saved=new Set(ME.saved||[
  $$('.mg-post',W).forEach(a=>{const id=a.dataset.id;
   $('.mg-like',a).onclick=e=>{const b=e.currentTarget;liked.has(id)?liked.delete(id):liked.add(id);b.classList.toggle('on');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');ME.liked=[...liked];meSave();track('post_love')};
   $('.mg-save',a).onclick=e=>{saved.has(id)?saved.delete(id):saved.add(id);e.currentTarget.classList.toggle('on');ME.saved=[...saved];meSave()};
-  $('.mg-share',a).onclick=()=>{const url=location.origin+'/'+(ME.name?'?ref='+encodeURIComponent(ME.name.toLowerCase()):'')+'#/feed';if(navigator.share)navigator.share({title:'Mama Green Wellness',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);a.querySelector('.mg-share').textContent='✓'}track('post_share')}})}
+  $('.mg-share',a).onclick=()=>{const url=refURL('#/feed');if(navigator.share)navigator.share({title:'Mama Green Wellness',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);a.querySelector('.mg-share').textContent='✓'}track('post_share')}})}
 
 /* ---------- Me ---------- */
 let meTab='saved';
@@ -2837,16 +2857,64 @@ function drawMe(W){if(!isMember()){W.innerHTML=`<div class="wrap mg-me-empty"><i
  <h1>${esc(ME.name)}</h1><p class="mg-me-sub">${esc([ME.city,g.length?'Growing: '+g.join(', '):''].filter(Boolean).join(' · '))}</p>
  <div class="mg-badges"><span>🌱 Seedling member${since?' since '+since:''}</span><span>🔥 ${ME.streak||1}-day streak</span>${R?'<span>✅ Wellness Check done</span>':''}</div>
  <a class="mg-wheel-card" href="${R?'#/myhome':'#/assessment'}"><div class="w">${wheelSVG(R?R.sc:[3,3,3,3,3,3,3,3],R?{icons:false}:{})}</div><div><p class="mg-eye">My wellness wheel</p>${R?`<p>Focus this week: <b>${R.top.map(i=>esc(DIMS[i].s)).join('</b> and <b>')}</b>.</p><span>See my plan →</span>`:`<p>Take the free Wellness Check to fill your wheel.</p><span>Start now →</span>`}</div></a>
+${ME.code?`<a class="mg-aff" href="#/refer"><b>Your Mama Green link</b><span>${esc(location.host)}/?ref=${esc(ME.code)}</span><em>See your referrals →</em></a>`:`<a class="mg-aff" href="#/refer"><b>Share and earn</b><span>Get your own Mama Green link and climb the Top Referrers board.</span><em>Get my link →</em></a>`}
  <div class="mg-tabs">${[['saved','Saved'],['box','My Box'],['places','Places']].map(([k,l])=>`<button data-t="${k}" class="${meTab===k?'on':''}">${l}</button>`).join('')}</div>
  <div class="mg-tab-body">${meTab==='saved'?(saved.length?`<div class="mg-grid">${saved.map(p=>`<a href="${p.shop?'#/product/'+p.shop:'#/feed'}">${p.img?`<img src="${p.img}" alt="">`:''}<span>${esc(p.title)}</span></a>`).join('')}</div>`:`<p class="mg-none">Tap 🔖 on any post in your <a href="#/feed">feed</a> to save it here.</p>`)
   :meTab==='box'?`<p class="mg-none">${Object.keys((S.box&&S.box.items)||{}).length?'Your box is waiting.':'Your box is empty.'} <a href="#/box">Open Build a Box →</a></p>`
   :`<p class="mg-none">Save Mama Green Approved restaurants and deals from <a href="#/eats">Mama Green Eats</a>.</p>`}</div>
  </div>`;
  $$('.mg-tabs button',W).forEach(b=>b.onclick=()=>{meTab=b.dataset.t;drawMe(W)});
- $('#mgShareMe').onclick=()=>{const url=location.origin+'/?ref='+encodeURIComponent(ME.name.toLowerCase())+'#/assessment';if(navigator.share)navigator.share({title:'Check in with the whole you',text:'Take the free Mama Green Wellness Check with me.',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);$('#mgShareMe').textContent='Link copied'}}}
+ $('#mgShareMe').onclick=()=>{const url=refURL('#/assessment');if(navigator.share)navigator.share({title:'Check in with the whole you',text:'Take the free Mama Green Wellness Check with me.',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);$('#mgShareMe').textContent='Link copied'}}}
 
 function drawSocial(view,arg){const W=$(`.view[data-view="${view}"] .mg-root`);if(!W)return;
- if(view==='feed')drawFeed(W);if(view==='me')(arg==='setup'?drawSetup:drawMe)(W)}
+ if(view==='refer')return drawRefer(W);if(view==='feed')drawFeed(W);if(view==='me')(arg==='setup'?drawSetup:drawMe)(W)}
+
+/* ---------- Affiliates: personal links + Top Referrers board (12-21) ----------
+   A member's link is ?ref=<code>. First-touch attribution (SEG) saves the code with every form,
+   so referrals are counted by code. Money: commission rate and payouts switch on with Stripe. */
+function refURL(hash){return location.origin+'/'+(ME.code?'?ref='+encodeURIComponent(ME.code):'')+(hash||'')}
+const newCode=n=>{const base=(n||'friend').toLowerCase().normalize('NFKD').replace(/[^a-z]/g,'').slice(0,12)||'friend';const a='abcdefghjkmnpqrstuvwxyz23456789';let r='';const b=new Uint32Array(4);crypto.getRandomValues(b);for(const x of b)r+=a[x%a.length];return base+'-'+r};
+let refData=null;
+function loadRefs(cb){if(!SITE_API){refData={leaders:[],mine:ME.code?{checks:0,people:0}:null};return cb()}
+ fetch('/api/leaders'+(ME.code?'?code='+encodeURIComponent(ME.code):''),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{refData=j||{leaders:[],mine:null};cb()}).catch(()=>{refData={leaders:[],mine:null,err:1};cb()})}
+function drawRefer(W){
+ const L=(refData&&refData.leaders)||[],mine=refData&&refData.mine;
+ const board=refData==null?'<p class="mg-none">Loading the board…</p>':L.length?`<ol class="rf-board">${L.map(r=>`<li><i>${r.rank}</i><b>${esc(r.name)}</b><span>${r.people} ${r.people===1?'person':'people'} · ${r.checks} check-in${r.checks===1?'':'s'}</span></li>`).join('')}</ol>`:`<div class="rf-empty"><b>The board opens with you.</b><span>Be the first name on it: get your link and invite your people to check in.</span></div>`;
+ const link=ME.code?refURL('#/assessment'):'';
+ W.innerHTML=`<div class="wrap rf">
+ <p class="mg-eye">Your health is your wealth</p><h1>Share the village. <em>Get that check.</em></h1>
+ <p class="rf-lede">Invite your people to take the free Wellness Check and shop Mama Green Approved goods. Every person who comes through your link counts toward your spot on the Top Referrers board.</p>
+ <div class="rf-grid">
+ <section class="rf-card rf-dark"><h2>Top Referrers</h2><p class="rf-sub">Members who chose to show their name. Counts are people who checked in or signed up through their link.</p>${board}</section>
+ <section class="rf-card">${ME.code?`<h2>Your link</h2><div class="rf-link"><code>${esc(link.replace(/^https?:\/\//,''))}</code></div><div class="rf-btns"><button class="btn btn-lime" id="rfShare">Share my link</button><button class="btn btn-line" id="rfCopy">Copy</button></div>
+   <div class="rf-stats"><div><b>${mine?mine.people:0}</b><span>people referred</span></div><div><b>${mine?mine.checks:0}</b><span>Wellness Checks</span></div><div><b>$0</b><span>earned so far</span></div></div>
+   <p class="rf-fine">Earnings on referred sales start when Mama Green checkout opens. Rates are announced before then.</p>`
+  :`<h2>Get your Mama Green link</h2><form id="rfForm" class="mg-form">
+   <label>First name<input name="name" required value="${esc(ME.name||'')}" autocomplete="given-name"></label>
+   <label>Email<input name="email" type="email" required value="${esc(ME.email||'')}" autocomplete="email"></label>
+   <label>Name on the board<input name="display" maxlength="30" placeholder="Keisha B." value="${esc(ME.name?ME.name+' ':'')}"></label>
+   <label class="chk"><input type="checkbox" name="board"><span>Show my name on the Top Referrers board.</span></label>
+   <label class="chk"><input type="checkbox" name="terms" required><span>I'll be honest when I share: I'll say it's my Mama Green link and that I may earn from it (for example #MamaGreenPartner), and I won't make health claims. I agree to the affiliate rules below.</span></label>
+   <button class="btn btn-lime btn-big">Get my link →</button></form>`}</section>
+ </div>
+ <section class="rf-how"><h2>How it works</h2><ol><li><b>Share your link</b><span>Text it, post it, or bring the Wellness Check to your church, salon, gym or office.</span></li><li><b>Your people check in and shop</b><span>Anyone who comes through your link is credited to you.</span></li><li><b>You earn</b><span>Commission on referred sales starts when checkout opens. Rates and payout timing are posted here first.</span></li></ol></section>
+ <details class="rf-terms"><summary>Affiliate rules (draft)</summary><ul>
+  <li>Always tell people you may earn from your link, in the post itself (for example #MamaGreenPartner or "my Mama Green link"). This is required by the FTC.</li>
+  <li>Never make health or medical claims about products or the Wellness Check, and never promise results or income.</li>
+  <li>No spam, fake accounts or buying your own orders through your link. Referrals that look fake are not counted.</li>
+  <li>Credit goes to the first link a person used. Earnings apply only to real, paid, non-refunded orders.</li>
+  <li>Commission rates, payout schedule and minimums are announced before checkout opens, and payouts may need tax information.</li>
+  <li>Mama Green Wellness can update these rules or pause an affiliate who breaks them.</li></ul></details>
+ </div>`;
+ const f=$('#rfForm',W);if(f)f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const b=f.querySelector('button');b.disabled=true;
+  ME.name=ME.name||d.name.trim();ME.email=d.email.trim();ME.code=newCode(d.name);ME.joined=ME.joined||new Date().toISOString();meSave();
+  const at=new Date().toISOString();const disp=(d.display||'').trim()||d.name.trim();
+  const done=()=>{refData=null;track('affiliate_signup');drawRefer(W);loadRefs(()=>drawRefer(W))};
+  if(SITE_API)sendForm('Affiliate signup',{first_name:d.name.trim(),email:ME.email,code:ME.code,display_name:disp,leaderboard:!!d.board,consents:{affiliate_terms:{granted:true,at,version:'draft 2026-12-21'},leaderboard:{granted:!!d.board,at:d.board?at:null}}}).then(done).catch(()=>{ME.code='';meSave();b.disabled=false;toast('We could not save your link. Please try again.')});else done()};
+ const sh=$('#rfShare',W);if(sh)sh.onclick=()=>{const url=refURL('#/assessment');if(navigator.share)navigator.share({title:'Check in with the whole you',text:'Take the free Mama Green Wellness Check with me. (My Mama Green link, #MamaGreenPartner)',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);sh.textContent='Link copied'}};
+ const cp=$('#rfCopy',W);if(cp)cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(refURL('#/assessment'));cp.textContent='Copied'};
+ if(refData==null)loadRefs(()=>{if(location.hash.startsWith('#/refer'))drawRefer(W)});
+}
 
 
 /* ---------- Init ---------- */

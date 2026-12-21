@@ -93,7 +93,7 @@ function drawFeed(W){const liked=new Set(ME.liked||[]),saved=new Set(ME.saved||[
  $$('.mg-post',W).forEach(a=>{const id=a.dataset.id;
   $('.mg-like',a).onclick=e=>{const b=e.currentTarget;liked.has(id)?liked.delete(id):liked.add(id);b.classList.toggle('on');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');ME.liked=[...liked];meSave();track('post_love')};
   $('.mg-save',a).onclick=e=>{saved.has(id)?saved.delete(id):saved.add(id);e.currentTarget.classList.toggle('on');ME.saved=[...saved];meSave()};
-  $('.mg-share',a).onclick=()=>{const url=location.origin+'/'+(ME.name?'?ref='+encodeURIComponent(ME.name.toLowerCase()):'')+'#/feed';if(navigator.share)navigator.share({title:'Mama Green Wellness',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);a.querySelector('.mg-share').textContent='✓'}track('post_share')}})}
+  $('.mg-share',a).onclick=()=>{const url=refURL('#/feed');if(navigator.share)navigator.share({title:'Mama Green Wellness',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);a.querySelector('.mg-share').textContent='✓'}track('post_share')}})}
 
 /* ---------- Me ---------- */
 let meTab='saved';
@@ -105,13 +105,61 @@ function drawMe(W){if(!isMember()){W.innerHTML=`<div class="wrap mg-me-empty"><i
  <h1>${esc(ME.name)}</h1><p class="mg-me-sub">${esc([ME.city,g.length?'Growing: '+g.join(', '):''].filter(Boolean).join(' · '))}</p>
  <div class="mg-badges"><span>🌱 Seedling member${since?' since '+since:''}</span><span>🔥 ${ME.streak||1}-day streak</span>${R?'<span>✅ Wellness Check done</span>':''}</div>
  <a class="mg-wheel-card" href="${R?'#/myhome':'#/assessment'}"><div class="w">${wheelSVG(R?R.sc:[3,3,3,3,3,3,3,3],R?{icons:false}:{})}</div><div><p class="mg-eye">My wellness wheel</p>${R?`<p>Focus this week: <b>${R.top.map(i=>esc(DIMS[i].s)).join('</b> and <b>')}</b>.</p><span>See my plan →</span>`:`<p>Take the free Wellness Check to fill your wheel.</p><span>Start now →</span>`}</div></a>
+${ME.code?`<a class="mg-aff" href="#/refer"><b>Your Mama Green link</b><span>${esc(location.host)}/?ref=${esc(ME.code)}</span><em>See your referrals →</em></a>`:`<a class="mg-aff" href="#/refer"><b>Share and earn</b><span>Get your own Mama Green link and climb the Top Referrers board.</span><em>Get my link →</em></a>`}
  <div class="mg-tabs">${[['saved','Saved'],['box','My Box'],['places','Places']].map(([k,l])=>`<button data-t="${k}" class="${meTab===k?'on':''}">${l}</button>`).join('')}</div>
  <div class="mg-tab-body">${meTab==='saved'?(saved.length?`<div class="mg-grid">${saved.map(p=>`<a href="${p.shop?'#/product/'+p.shop:'#/feed'}">${p.img?`<img src="${p.img}" alt="">`:''}<span>${esc(p.title)}</span></a>`).join('')}</div>`:`<p class="mg-none">Tap 🔖 on any post in your <a href="#/feed">feed</a> to save it here.</p>`)
   :meTab==='box'?`<p class="mg-none">${Object.keys((S.box&&S.box.items)||{}).length?'Your box is waiting.':'Your box is empty.'} <a href="#/box">Open Build a Box →</a></p>`
   :`<p class="mg-none">Save Mama Green Approved restaurants and deals from <a href="#/eats">Mama Green Eats</a>.</p>`}</div>
  </div>`;
  $$('.mg-tabs button',W).forEach(b=>b.onclick=()=>{meTab=b.dataset.t;drawMe(W)});
- $('#mgShareMe').onclick=()=>{const url=location.origin+'/?ref='+encodeURIComponent(ME.name.toLowerCase())+'#/assessment';if(navigator.share)navigator.share({title:'Check in with the whole you',text:'Take the free Mama Green Wellness Check with me.',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);$('#mgShareMe').textContent='Link copied'}}}
+ $('#mgShareMe').onclick=()=>{const url=refURL('#/assessment');if(navigator.share)navigator.share({title:'Check in with the whole you',text:'Take the free Mama Green Wellness Check with me.',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);$('#mgShareMe').textContent='Link copied'}}}
 
 function drawSocial(view,arg){const W=$(`.view[data-view="${view}"] .mg-root`);if(!W)return;
- if(view==='feed')drawFeed(W);if(view==='me')(arg==='setup'?drawSetup:drawMe)(W)}
+ if(view==='refer')return drawRefer(W);if(view==='feed')drawFeed(W);if(view==='me')(arg==='setup'?drawSetup:drawMe)(W)}
+
+/* ---------- Affiliates: personal links + Top Referrers board (12-21) ----------
+   A member's link is ?ref=<code>. First-touch attribution (SEG) saves the code with every form,
+   so referrals are counted by code. Money: commission rate and payouts switch on with Stripe. */
+function refURL(hash){return location.origin+'/'+(ME.code?'?ref='+encodeURIComponent(ME.code):'')+(hash||'')}
+const newCode=n=>{const base=(n||'friend').toLowerCase().normalize('NFKD').replace(/[^a-z]/g,'').slice(0,12)||'friend';const a='abcdefghjkmnpqrstuvwxyz23456789';let r='';const b=new Uint32Array(4);crypto.getRandomValues(b);for(const x of b)r+=a[x%a.length];return base+'-'+r};
+let refData=null;
+function loadRefs(cb){if(!SITE_API){refData={leaders:[],mine:ME.code?{checks:0,people:0}:null};return cb()}
+ fetch('/api/leaders'+(ME.code?'?code='+encodeURIComponent(ME.code):''),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{refData=j||{leaders:[],mine:null};cb()}).catch(()=>{refData={leaders:[],mine:null,err:1};cb()})}
+function drawRefer(W){
+ const L=(refData&&refData.leaders)||[],mine=refData&&refData.mine;
+ const board=refData==null?'<p class="mg-none">Loading the board…</p>':L.length?`<ol class="rf-board">${L.map(r=>`<li><i>${r.rank}</i><b>${esc(r.name)}</b><span>${r.people} ${r.people===1?'person':'people'} · ${r.checks} check-in${r.checks===1?'':'s'}</span></li>`).join('')}</ol>`:`<div class="rf-empty"><b>The board opens with you.</b><span>Be the first name on it: get your link and invite your people to check in.</span></div>`;
+ const link=ME.code?refURL('#/assessment'):'';
+ W.innerHTML=`<div class="wrap rf">
+ <p class="mg-eye">Your health is your wealth</p><h1>Share the village. <em>Get that check.</em></h1>
+ <p class="rf-lede">Invite your people to take the free Wellness Check and shop Mama Green Approved goods. Every person who comes through your link counts toward your spot on the Top Referrers board.</p>
+ <div class="rf-grid">
+ <section class="rf-card rf-dark"><h2>Top Referrers</h2><p class="rf-sub">Members who chose to show their name. Counts are people who checked in or signed up through their link.</p>${board}</section>
+ <section class="rf-card">${ME.code?`<h2>Your link</h2><div class="rf-link"><code>${esc(link.replace(/^https?:\/\//,''))}</code></div><div class="rf-btns"><button class="btn btn-lime" id="rfShare">Share my link</button><button class="btn btn-line" id="rfCopy">Copy</button></div>
+   <div class="rf-stats"><div><b>${mine?mine.people:0}</b><span>people referred</span></div><div><b>${mine?mine.checks:0}</b><span>Wellness Checks</span></div><div><b>$0</b><span>earned so far</span></div></div>
+   <p class="rf-fine">Earnings on referred sales start when Mama Green checkout opens. Rates are announced before then.</p>`
+  :`<h2>Get your Mama Green link</h2><form id="rfForm" class="mg-form">
+   <label>First name<input name="name" required value="${esc(ME.name||'')}" autocomplete="given-name"></label>
+   <label>Email<input name="email" type="email" required value="${esc(ME.email||'')}" autocomplete="email"></label>
+   <label>Name on the board<input name="display" maxlength="30" placeholder="Keisha B." value="${esc(ME.name?ME.name+' ':'')}"></label>
+   <label class="chk"><input type="checkbox" name="board"><span>Show my name on the Top Referrers board.</span></label>
+   <label class="chk"><input type="checkbox" name="terms" required><span>I'll be honest when I share: I'll say it's my Mama Green link and that I may earn from it (for example #MamaGreenPartner), and I won't make health claims. I agree to the affiliate rules below.</span></label>
+   <button class="btn btn-lime btn-big">Get my link →</button></form>`}</section>
+ </div>
+ <section class="rf-how"><h2>How it works</h2><ol><li><b>Share your link</b><span>Text it, post it, or bring the Wellness Check to your church, salon, gym or office.</span></li><li><b>Your people check in and shop</b><span>Anyone who comes through your link is credited to you.</span></li><li><b>You earn</b><span>Commission on referred sales starts when checkout opens. Rates and payout timing are posted here first.</span></li></ol></section>
+ <details class="rf-terms"><summary>Affiliate rules (draft)</summary><ul>
+  <li>Always tell people you may earn from your link, in the post itself (for example #MamaGreenPartner or "my Mama Green link"). This is required by the FTC.</li>
+  <li>Never make health or medical claims about products or the Wellness Check, and never promise results or income.</li>
+  <li>No spam, fake accounts or buying your own orders through your link. Referrals that look fake are not counted.</li>
+  <li>Credit goes to the first link a person used. Earnings apply only to real, paid, non-refunded orders.</li>
+  <li>Commission rates, payout schedule and minimums are announced before checkout opens, and payouts may need tax information.</li>
+  <li>Mama Green Wellness can update these rules or pause an affiliate who breaks them.</li></ul></details>
+ </div>`;
+ const f=$('#rfForm',W);if(f)f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const b=f.querySelector('button');b.disabled=true;
+  ME.name=ME.name||d.name.trim();ME.email=d.email.trim();ME.code=newCode(d.name);ME.joined=ME.joined||new Date().toISOString();meSave();
+  const at=new Date().toISOString();const disp=(d.display||'').trim()||d.name.trim();
+  const done=()=>{refData=null;track('affiliate_signup');drawRefer(W);loadRefs(()=>drawRefer(W))};
+  if(SITE_API)sendForm('Affiliate signup',{first_name:d.name.trim(),email:ME.email,code:ME.code,display_name:disp,leaderboard:!!d.board,consents:{affiliate_terms:{granted:true,at,version:'draft 2026-12-21'},leaderboard:{granted:!!d.board,at:d.board?at:null}}}).then(done).catch(()=>{ME.code='';meSave();b.disabled=false;toast('We could not save your link. Please try again.')});else done()};
+ const sh=$('#rfShare',W);if(sh)sh.onclick=()=>{const url=refURL('#/assessment');if(navigator.share)navigator.share({title:'Check in with the whole you',text:'Take the free Mama Green Wellness Check with me. (My Mama Green link, #MamaGreenPartner)',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);sh.textContent='Link copied'}};
+ const cp=$('#rfCopy',W);if(cp)cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(refURL('#/assessment'));cp.textContent='Copied'};
+ if(refData==null)loadRefs(()=>{if(location.hash.startsWith('#/refer'))drawRefer(W)});
+}

@@ -66,7 +66,7 @@ const priceTxt=p=>p.price?`${money(p.price.amt)} <small>· ${esc(p.price.per)} b
  $('#introSkip').onclick=done;el.addEventListener('click',done);setTimeout(done,2600)})();
 
 /* ---------- Navigation: rail, strip, bottom nav, menu ---------- */
-const NAV=[['Home','#/','story'],['Community','#/feed','partner'],['Wellness Check','#/assessment','check'],['Pantry','#/shop/pantry','pantry'],['Reset','#/shop/reset','drinks'],['Lifestyle','#/shop/lifestyle','box'],['Kitchen','#/shop/kitchen','kitchen'],['Body','#/shop/body','body'],['Household','#/shop/household','home'],['Meal Prep','#/services','partner'],['Eats','#/eats','kitchen'],['Mama Said','#/said','guides'],['Grow','#/grow','grow'],['Ask Mama','#ask','ask']];
+const NAV=[['Home','#/','story'],['Community','#/feed','partner'],['Share & Earn','#/refer','financial'],['Wellness Check','#/assessment','check'],['Pantry','#/shop/pantry','pantry'],['Reset','#/shop/reset','drinks'],['Lifestyle','#/shop/lifestyle','box'],['Kitchen','#/shop/kitchen','kitchen'],['Body','#/shop/body','body'],['Household','#/shop/household','home'],['Meal Prep','#/services','partner'],['Eats','#/eats','kitchen'],['Mama Said','#/said','guides'],['Grow','#/grow','grow'],['Ask Mama','#ask','ask']];
 const railHTML=()=>NAV.map(([l,h,i])=>`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span></a>`).join('');
 $('#rail').innerHTML=railHTML();$('#strip').innerHTML=railHTML();
 $('#bnav').innerHTML=[['Home','#/feed','story'],['Shop','#/shop','shop'],['Check in','#/assessment','plus'],['My Box','#/box','box'],['Me','#/me','me']].map(([l,h,i])=>i==='plus'?`<a href="${h}" data-route="${h}" class="bn-plus" aria-label="Take the Wellness Check"><span class="bn-plus-b">+</span><span>${l}</span></a>`:i==='me'?`<a href="${h}" data-route="${h}"><span class="bn-me" id="bnMe"></span><span>${l}</span></a>`:`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span>${h==='#/box'?'<span class="count" id="boxCount2">0</span>':''}</a>`).join('');
@@ -392,7 +392,7 @@ function drawProvider(id){const p=PROVIDERS.find(x=>x.id===id)||PROVIDERS[0];
 /*ASSESS*/
 
 /* ---------- Router ---------- */
-const TITLES={feed:'Community',me:'My Profile',eats:'Mama Green Eats: Restaurant Deals in Atlanta',services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
+const TITLES={refer:'Top Referrers · Share and Earn',feed:'Community',me:'My Profile',eats:'Mama Green Eats: Restaurant Deals in Atlanta',services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
 function route(){
  let h=location.hash||'#/';if(h==='#ask')return;if(h==='#main'){return}
  const [,v,arg]=h.split('/');let view=v||'home';if(view==='approved')view='standard';
@@ -410,7 +410,7 @@ function route(){
  if(cur==='grow')drawGrow(arg);
  if(cur==='provider')drawProvider(arg);
  if(cur==='eats')drawEats(arg);
- if(cur==='feed'||cur==='me')drawSocial(cur,arg);
+ if(cur==='feed'||cur==='me'||cur==='refer')drawSocial(cur,arg);
  {const b=document.getElementById('bnMe');if(b)b.innerHTML=typeof avatar==='function'&&isMember()?avatar():icon('myhome')}
  if(cur==='home')drawHomeRow();
  if(cur==='product')track('product_view',{id:arg});if(cur==='grow'&&arg==='factor-herbals')track('campaign_visit',{campaign:'factor-herbals'});
