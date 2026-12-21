@@ -136,29 +136,30 @@ function drawRefer(W){
  <section class="rf-card rf-dark"><h2>Top Referrers</h2><p class="rf-sub">Members who chose to show their name. Counts are people who checked in or signed up through their link.</p>${board}</section>
  <section class="rf-card">${ME.code?`<h2>Your link</h2><div class="rf-link"><code>${esc(link.replace(/^https?:\/\//,''))}</code></div><div class="rf-btns"><button class="btn btn-lime" id="rfShare">Share my link</button><button class="btn btn-line" id="rfCopy">Copy</button></div>
    <div class="rf-stats"><div><b>${mine?mine.people:0}</b><span>people referred</span></div><div><b>${mine?mine.checks:0}</b><span>Wellness Checks</span></div><div><b>$0</b><span>earned so far</span></div></div>
-   <p class="rf-fine">Earnings on referred sales start when Mama Green checkout opens. Rates are announced before then.</p>`
+   <p class="rf-fine">You earn ${ME.host?'15% as a host (once confirmed)':'10%'} of referred sales for 30 days after each click, paid monthly at $25. Earnings start when Mama Green checkout opens.</p>`
   :`<h2>Get your Mama Green link</h2><form id="rfForm" class="mg-form">
    <label>First name<input name="name" required value="${esc(ME.name||'')}" autocomplete="given-name"></label>
    <label>Email<input name="email" type="email" required value="${esc(ME.email||'')}" autocomplete="email"></label>
    <label>Name on the board<input name="display" maxlength="30" placeholder="Keisha B." value="${esc(ME.name?ME.name+' ':'')}"></label>
+   <label class="chk"><input type="checkbox" name="host"><span>I want to host check-ins at my church, salon, gym, office or community group (hosts earn 15% once confirmed).</span></label>
    <label class="chk"><input type="checkbox" name="board"><span>Show my name on the Top Referrers board.</span></label>
    <label class="chk"><input type="checkbox" name="terms" required><span>I'll be honest when I share: I'll say it's my Mama Green link and that I may earn from it (for example #MamaGreenPartner), and I won't make health claims. I agree to the affiliate rules below.</span></label>
    <button class="btn btn-lime btn-big">Get my link →</button></form>`}</section>
  </div>
- <section class="rf-how"><h2>How it works</h2><ol><li><b>Share your link</b><span>Text it, post it, or bring the Wellness Check to your church, salon, gym or office.</span></li><li><b>Your people check in and shop</b><span>Anyone who comes through your link is credited to you.</span></li><li><b>You earn</b><span>Commission on referred sales starts when checkout opens. Rates and payout timing are posted here first.</span></li></ol></section>
+ <section class="rf-how"><h2>How it works</h2><ol><li><b>Share your link</b><span>Text it, post it, or bring the Wellness Check to your church, salon, gym or office.</span></li><li><b>Your people check in and shop</b><span>Anyone who comes through your link is credited to you.</span></li><li><b>You earn</b><span>Sharers earn 10% and confirmed hosts earn 15% of referred sales for 30 days after the click, paid monthly once you reach $25. Earnings start when checkout opens.</span></li></ol></section>
  <details class="rf-terms"><summary>Affiliate rules (draft)</summary><ul>
   <li>Always tell people you may earn from your link, in the post itself (for example #MamaGreenPartner or "my Mama Green link"). This is required by the FTC.</li>
   <li>Never make health or medical claims about products or the Wellness Check, and never promise results or income.</li>
   <li>No spam, fake accounts or buying your own orders through your link. Referrals that look fake are not counted.</li>
   <li>Credit goes to the first link a person used. Earnings apply only to real, paid, non-refunded orders.</li>
-  <li>Commission rates, payout schedule and minimums are announced before checkout opens, and payouts may need tax information.</li>
+  <li>Rates: 10% of referred sales for sharers, 15% for hosts that Mama Green confirms (church, salon, gym, office or community check-ins), for 30 days after the click. Paid monthly once you reach $25. Payouts need tax information.</li>
   <li>Mama Green Wellness can update these rules or pause an affiliate who breaks them.</li></ul></details>
  </div>`;
  const f=$('#rfForm',W);if(f)f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const b=f.querySelector('button');b.disabled=true;
-  ME.name=ME.name||d.name.trim();ME.email=d.email.trim();ME.code=newCode(d.name);ME.joined=ME.joined||new Date().toISOString();meSave();
+  ME.name=ME.name||d.name.trim();ME.email=d.email.trim();ME.code=newCode(d.name);ME.host=!!d.host;ME.joined=ME.joined||new Date().toISOString();meSave();
   const at=new Date().toISOString();const disp=(d.display||'').trim()||d.name.trim();
   const done=()=>{refData=null;track('affiliate_signup');drawRefer(W);loadRefs(()=>drawRefer(W))};
-  if(SITE_API)sendForm('Affiliate signup',{first_name:d.name.trim(),email:ME.email,code:ME.code,display_name:disp,leaderboard:!!d.board,consents:{affiliate_terms:{granted:true,at,version:'draft 2026-12-21'},leaderboard:{granted:!!d.board,at:d.board?at:null}}}).then(done).catch(()=>{ME.code='';meSave();b.disabled=false;toast('We could not save your link. Please try again.')});else done()};
+  if(SITE_API)sendForm('Affiliate signup',{first_name:d.name.trim(),email:ME.email,code:ME.code,display_name:disp,leaderboard:!!d.board,host_request:!!d.host,rate_offered:d.host?'15% host (pending confirmation)':'10% sharer',consents:{affiliate_terms:{granted:true,at,version:'draft 2026-12-21'},leaderboard:{granted:!!d.board,at:d.board?at:null}}}).then(done).catch(()=>{ME.code='';meSave();b.disabled=false;toast('We could not save your link. Please try again.')});else done()};
  const sh=$('#rfShare',W);if(sh)sh.onclick=()=>{const url=refURL('#/assessment');if(navigator.share)navigator.share({title:'Check in with the whole you',text:'Take the free Mama Green Wellness Check with me. (My Mama Green link, #MamaGreenPartner)',url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(url);sh.textContent='Link copied'}};
  const cp=$('#rfCopy',W);if(cp)cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(refURL('#/assessment'));cp.textContent='Copied'};
  if(refData==null)loadRefs(()=>{if(location.hash.startsWith('#/refer'))drawRefer(W)});
