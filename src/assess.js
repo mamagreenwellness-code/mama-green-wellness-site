@@ -16,15 +16,32 @@ function profHTML(){return `<div class="as-step on as-gate"><div class="eyebrow"
  <form id="profForm" class="prof"><label class="full">Business name<input id="pBiz" required autocomplete="organization" value="${esc(AS.prof.biz||'')}"></label><label>ZIP code<input id="pZip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" value="${esc(AS.prof.zip||'')}" placeholder="30303"></label><label>City<input id="pCity" autocomplete="address-level2" value="${esc(AS.prof.city||'')}" placeholder="Atlanta"></label>
  ${PROF.map(([k,l,opts,multi])=>`<div class="full pq"><b>${l}</b><div class="chips" data-k="${k}" data-multi="${multi?1:''}">${opts.map(o=>`<button type="button" class="${[].concat(AS.prof[k]||[]).includes(o)?'on':''}">${o}</button>`).join('')}</div></div>`).join('')}
  <div class="full as-nav"><button type="button" class="btn btn-line asBackBtn" style="color:var(--cream)">← Back</button><button class="btn btn-lime">Next →</button></div></form></div>`}
+
+/* Optional demographics for community wellness research (12-21). Every question has "Prefer not to say"; the whole step can be skipped. */
+const DEMOG=[
+ ['age','Age',['18–24','25–34','35–44','45–54','55–64','65+','Prefer not to say']],
+ ['gender','Gender',['Woman','Man','Non-binary','Another identity','Prefer not to say']],
+ ['race','Race and ethnicity (pick all that apply)',['Black or African American','African','Caribbean','Hispanic or Latino','White','Asian','Middle Eastern or North African','American Indian or Alaska Native','Native Hawaiian or Pacific Islander','Another background','Prefer not to say'],true],
+ ['household','People in your home',['Just me','2','3–4','5 or more','Prefer not to say']],
+ ['kids','Children under 18 at home',['Yes','No','Prefer not to say']],
+ ['income','Household income (yearly)',['Under $25k','$25k–$50k','$50k–$75k','$75k–$100k','$100k–$150k','$150k+','Prefer not to say']],
+ ['education','Highest education',['High school or less','Some college or trade school','Associate degree','Bachelor\'s degree','Graduate degree','Prefer not to say']],
+ ['work','Work life',['Full-time','Part-time','Business owner or self-employed','Student','Retired','Not working right now','Caregiver at home','Prefer not to say']]
+];
+AS.demo=AS.demo||{};
+function demoHTML(){return `<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">About you · optional</div><h2>Help us see <em>the whole village.</em></h2><p class="lede" style="margin-top:10px">These answers help us understand wellness across our communities and bring the right resources to the right neighborhoods. Every question is optional.</p>
+ <form id="demoForm" class="prof">${DEMOG.map(([k,l,opts,multi])=>`<div class="full pq"><b>${l}</b><div class="chips" data-k="${k}" data-multi="${multi?1:''}">${opts.map(o=>`<button type="button" class="${[].concat(AS.demo[k]||[]).includes(o)?'on':''}">${o}</button>`).join('')}</div></div>`).join('')}
+ <p class="full fine" style="opacity:.85">How we use this: we study it only in combined, de-identified form (no names, emails or phone numbers) to understand community wellness. We never sell it, and it's never used to decide prices or what you can buy.</p>
+ <div class="full as-nav"><button type="button" class="btn btn-line asBackBtn" style="color:var(--cream)">← Back</button><button type="button" class="btn btn-line" id="demoSkip" style="color:var(--cream)">Skip</button><button class="btn btn-lime">Next →</button></div></form></div>`}
 /* ===== Wellness Check v2: one tap per screen, saved progress, ladder, world compare ===== */
-const SEQ=['intro',...[0,1,2,3,4,5,6,7].map(q=>'q'+q),'half',...[8,9,10,11,12,13,14,15].map(q=>'q'+q),'ladder','prof','contact','res'];
+const SEQ=['intro',...[0,1,2,3,4,5,6,7].map(q=>'q'+q),'half',...[8,9,10,11,12,13,14,15].map(q=>'q'+q),'ladder','prof','demo','contact','res'];
 const FACES=[['😣','Not at all'],['😕','Rarely'],['😐','Sometimes'],['🙂','Mostly'],['🤩','Absolutely']];
 const DCOL=k=>ICO[k][0];
 const WORLD={us:48.9,world:33,src:'Gallup Life Evaluation Index: thriving = today 7+ and in 5 years 8+. U.S. Q1 2025; world = 2024 median of 142 countries.'};
 const FACT={'4-0':['🌍','Gallup: <b>18%</b> of U.S. adults felt lonely "a lot" yesterday. You\'re not alone in this.'],'6-0':['🌍','Federal Reserve: <b>63%</b> of U.S. adults could cover a $400 surprise with cash. Wherever you are, this is a judgment-free zone.'],'0-0':['🌙','Most adults need 7 or more hours of sleep. Rest is part of the work.']};
 const WCKEY='mgw.wc';
 AS.i=AS.i||0;AS.ladder=AS.ladder||{};
-function wcSave(){try{localStorage.setItem(WCKEY,JSON.stringify({i:AS.i,ans:AS.ans,ladder:AS.ladder,prof:AS.prof,at:Date.now()}))}catch(e){}}
+function wcSave(){try{localStorage.setItem(WCKEY,JSON.stringify({i:AS.i,ans:AS.ans,ladder:AS.ladder,prof:AS.prof,demo:AS.demo,at:Date.now()}))}catch(e){}}
 function wcLoad(){try{return JSON.parse(localStorage.getItem(WCKEY)||'null')}catch(e){return null}}
 function wcClear(){try{localStorage.removeItem(WCKEY)}catch(e){}}
 const doneDims=()=>DIMS.filter((d,i)=>AS.ans[i+'-0']&&AS.ans[i+'-1']).length;
@@ -67,6 +84,7 @@ function drawAS(){
  else if(cur==='half')h=halfHTML();
  else if(cur==='ladder')h=ladderHTML();
  else if(cur==='prof')h=profHTML();
+ else if(cur==='demo')h=demoHTML();
  else if(cur==='contact'){h=`<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">Almost there</div><h2>Where should we send <em>your wheel?</em></h2><p class="lede" style="margin-top:12px">Your results show right away. ${SITE_API?'We keep your answers private and use them only to follow up with you.':'This preview form is not connected, so nothing you type is sent.'}${SITE_API?'':` To save your results with our team today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>.`}</p>
   <form id="asForm"><label>First name<input id="fFn" autocomplete="given-name" required></label><label>Email<input id="fEm" type="email" autocomplete="email" required></label><label>Phone<input id="fPh" type="tel" autocomplete="tel" required></label><label>Instagram (optional)<input id="fIg" placeholder="@yourhandle" autocomplete="off"></label>
   <label class="full">Who referred you? (optional)<input id="fRef" maxlength="80" autocomplete="off" placeholder="A friend's name, your church, salon, gym or an event" value="${esc(((SEG().referred_by||'')).replace(/[-_+]/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase()))}"></label>
@@ -76,7 +94,7 @@ function drawAS(){
  else h=resultHTML();
  el.innerHTML='<div class="wrap">'+asProg()+h+'</div>';
  if($('#asGo'))$('#asGo').onclick=()=>go(1);
- if($('#asResume'))$('#asResume').onclick=()=>{const sv=wcLoad();AS.ans=sv.ans||{};AS.ladder=sv.ladder||{};AS.prof=Object.assign(AS.prof||{},sv.prof||{});go(sv.i)};
+ if($('#asResume'))$('#asResume').onclick=()=>{const sv=wcLoad();AS.ans=sv.ans||{};AS.ladder=sv.ladder||{};AS.prof=Object.assign(AS.prof||{},sv.prof||{});AS.demo=Object.assign(AS.demo||{},sv.demo||{});go(sv.i)};
  if($('#asFresh'))$('#asFresh').onclick=()=>{wcClear();AS.ans={};AS.ladder={};drawAS()};
  $$('#asBack,.asBackBtn',el).forEach(b=>b.onclick=()=>go(AS.i-1));
  if($('#asNext'))$('#asNext').onclick=()=>go(AS.i+1);
@@ -86,6 +104,7 @@ function drawAS(){
   if($('#asLadNext'))$('#asLadNext').onclick=()=>go(AS.i+1);if($('#asLadReset'))$('#asLadReset').onclick=()=>{AS.ladder={};wcSave();drawAS()}}
  if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked,call:$('#fCall').checked,at:new Date().toISOString()};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.lead.ref=$('#fRef').value.trim();AS.sent=SITE_API?'sending':null;go(SEQ.indexOf('res'));if(SITE_API)sendAS()}}
  if(cur==='prof'){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k;if(c.dataset.multi){let v=[].concat(AS.prof[k]||[]);v=v.includes(b.textContent)?v.filter(x=>x!==b.textContent):v.concat(b.textContent);AS.prof[k]=v;b.classList.toggle('on')}else{AS.prof[k]=b.textContent;$$('button',c).forEach(x=>x.classList.toggle('on',x===b))}wcSave()}));$('#profForm').onsubmit=e=>{e.preventDefault();AS.prof.biz=$('#pBiz').value.trim();AS.prof.zip=$('#pZip').value.trim();AS.prof.city=$('#pCity').value.trim();go(AS.i+1)}}
+ if(cur==='demo'){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k,t=b.textContent,pn='Prefer not to say';if(c.dataset.multi){let v=[].concat(AS.demo[k]||[]);if(t===pn)v=v.includes(pn)?[]:[pn];else{v=v.filter(x=>x!==pn);v=v.includes(t)?v.filter(x=>x!==t):v.concat(t)}AS.demo[k]=v;$$('button',c).forEach(x=>x.classList.toggle('on',v.includes(x.textContent)))}else{AS.demo[k]=AS.demo[k]===t?undefined:t;$$('button',c).forEach(x=>x.classList.toggle('on',x.textContent===AS.demo[k]))}wcSave()}));$('#demoForm').onsubmit=e=>{e.preventDefault();AS.demoAt=new Date().toISOString();go(AS.i+1)};$('#demoSkip').onclick=()=>{AS.demoSkipped=true;go(AS.i+1)}}
  if(cur==='res'){wcClear();requestAnimationFrame(()=>requestAnimationFrame(()=>$('.res',el).classList.add('go')));bindAsk(el);$('#asAgain').onclick=()=>{AS.ans={};AS.ladder={};go(0)};$('#asBox').onclick=()=>{S.report.picks.forEach(id=>setQty(id,Math.max(1,qtyOf(id))));location.hash='#/box'};
   const sh=$('#asShare');if(sh)sh.onclick=async()=>{const t='I just took the Village Wellness Check from Mama Green Wellness. I\'m checking on my people: how whole do you feel? Take it in 3 minutes:';const u=(typeof refURL==='function'?refURL('#/assessment'):location.origin+'/#/assessment');try{if(navigator.share)await navigator.share({title:'Village Wellness Check',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);sh.textContent='Link copied ✓'}}catch(e){}}}
 }
@@ -126,6 +145,6 @@ function resultHTML(){
 }
 
 async function sendAS(){const sc=DIMS.map((d,i)=>((AS.ans[i+'-0']||3)+(AS.ans[i+'-1']||3))/2);
- const data={first_name:AS.lead.fn,email:AS.lead.em,phone:AS.lead.ph,instagram:AS.lead.ig,referred_by:AS.lead.ref||'',referral_link:(SEG().referred_by||''),role:AS.lead.role,consent:AS.lead.ok,business:AS.prof.biz||'',profile:AS.prof,scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),answers:AS.ans,segment:SEG(),consents:{email:{granted:!!AS.lead.ok,at:AS.lead.ok?AS.lead.at:null},calls_texts:{granted:!!AS.lead.call,at:AS.lead.call?AS.lead.at:null,wording:'call and text incl. automated/AI; not required to buy; STOP to opt out (v2026-12-19)'}},average:+(sc.reduce((a,b)=>a+b,0)/8).toFixed(2),ladder_now:AS.ladder.now??null,ladder_future:AS.ladder.future??null,life_status:lifeStatus(),version:'wc-v2'};
+ const data={first_name:AS.lead.fn,email:AS.lead.em,phone:AS.lead.ph,instagram:AS.lead.ig,referred_by:AS.lead.ref||'',referral_link:(SEG().referred_by||''),role:AS.lead.role,consent:AS.lead.ok,business:AS.prof.biz||'',profile:AS.prof,scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),answers:AS.ans,segment:SEG(),consents:{email:{granted:!!AS.lead.ok,at:AS.lead.ok?AS.lead.at:null},calls_texts:{granted:!!AS.lead.call,at:AS.lead.call?AS.lead.at:null,wording:'call and text incl. automated/AI; not required to buy; STOP to opt out (v2026-12-19)'}},average:+(sc.reduce((a,b)=>a+b,0)/8).toFixed(2),ladder_now:AS.ladder.now??null,ladder_future:AS.ladder.future??null,life_status:lifeStatus(),demographics:Object.fromEntries(Object.entries(AS.demo||{}).filter(([k,v])=>v!=null&&!(Array.isArray(v)&&!v.length))),demographics_meta:{skipped:!!AS.demoSkipped,answered_at:AS.demoAt||null,notice:'optional; studied combined and de-identified; never sold (v2026-12-21)'},version:'wc-v2'};
  try{await sendForm('Wellness Check',data);AS.sent='ok';window.__trkBumpLocal&&window.__trkBumpLocal()}catch(e){AS.sent='fail'}
  const n=$('#asSent');if(n){n.innerHTML=AS.sent==='ok'?'Saved. We\'ll follow up by email.':'We couldn\'t save your details. <button class="link" id="asRetry" style="color:var(--lime)">Try again</button>';const rb=$('#asRetry');if(rb)rb.onclick=()=>{n.textContent='Saving your results…';sendAS()}}}
