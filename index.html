@@ -2379,15 +2379,15 @@ function drawProvider(id){const p=PROVIDERS.find(x=>x.id===id)||PROVIDERS[0];
 const AS={step:0,ans:{},lead:null};
 function asProg(){return `<div class="as-top"><a href="#/" style="color:var(--lime);font-weight:800;text-decoration:none;font-size:14px">✕ Exit</a><div class="as-prog">${DIMS.map((d,i)=>`<i class="${AS.step-1>i||AS.step>8?'d':''}"></i>`).join('')}</div><span style="font-size:13px;font-weight:700;opacity:.8">${AS.step>=1&&AS.step<=8?AS.step+' of 8':''}</span></div>`}
 const PROF=[
- ['industry','Your industry',['Food & beverage','Health & wellness','Beauty & personal care','Retail & e-commerce','Professional services','Creative & media','Tech','Real estate','Trades & construction','Nonprofit & community','Other']],
+ ['industry','Your industry or field (pick all that apply)',['Food & beverage','Health & wellness','Beauty & personal care','Retail & e-commerce','Professional services','Creative & media','Tech','Real estate','Trades & construction','Nonprofit & community','Education','Healthcare','Government','Transportation & logistics','Finance & insurance','Other'],true],
  ['stage','Where your business is',['Idea stage','Under 1 year','1 to 3 years','3 to 10 years','10+ years']],
  ['hours','Hours you work in a typical week',['Under 30','30 to 45','45 to 60','60+']],
  ['household','People in your household',['Just me','2','3 to 4','5+']],
  ['meals','Home-cooked meals in a typical week',['0 to 2','3 to 5','6 to 10','11+']],
- ['focus','What you most want more of right now',['Energy','Less stress','Better sleep','Eating better','Movement','Family time','Time for me','Hydration']],
- ['interest','What sounds helpful (pick any)',['Juice reset','Weekly meal prep','Healthy home goods','Wellness tips by email','Just the check for now'],true],
+ ['focus','What you want more of right now (pick any)',['Energy','Less stress','Better sleep','Eating better','Movement','Family time','Time for me','Hydration','More money','Community','Peace of mind','Purpose'],true],
+ ['interest','What sounds helpful (pick any)',['Juice reset','Weekly meal prep','Wellness Care Package','Healthy home goods','Healthy restaurant deals','Wellness tips by email','Wellness events','Backing wellness brands','Selling my products on Mama Green','Hosting a Wellness Check','Just the check for now'],true],
  ['diet','How you eat (pick any)',['Plant-based / vegan','Vegetarian','Pescatarian','Flexitarian','Gluten-free','Dairy-free','Halal','Kosher','No restrictions'],true],
- ['goal2027','Your #1 wellness goal for 2027',['More energy','Lose or manage weight','Less stress','Better sleep','Grow my money','Cook at home more','Stronger relationships','Detox my home']]
+ ['goal2027','Your wellness goals for 2027 (pick any)',['More energy','Lose or manage weight','Less stress','Better sleep','Grow my money','Cook at home more','Stronger relationships','Detox my home','Start or grow a business','Mental health'],true]
 ];
 AS.prof=AS.prof||{};
 function profHTML(){return `<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">You, your business and your home</div><h2>A little about <em>your world.</em></h2><p class="lede" style="margin-top:10px">A few quick taps so your snapshot fits your life and your business.</p>
@@ -2398,13 +2398,13 @@ function profHTML(){return `<div class="as-step on as-gate"><div class="eyebrow"
 /* Optional demographics for community wellness research (12-21). Every question has "Prefer not to say"; the whole step can be skipped. */
 const DEMOG=[
  ['age','Age',['18–24','25–34','35–44','45–54','55–64','65+','Prefer not to say']],
- ['gender','Gender',['Woman','Man','Non-binary','Another identity','Prefer not to say']],
+ ['gender','Gender (pick all that apply)',['Woman','Man','Non-binary','Transgender','Another identity','Prefer not to say'],true],
  ['race','Race and ethnicity (pick all that apply)',['Black or African American','African','Caribbean','Hispanic or Latino','White','Asian','Middle Eastern or North African','American Indian or Alaska Native','Native Hawaiian or Pacific Islander','Another background','Prefer not to say'],true],
  ['household','People in your home',['Just me','2','3–4','5 or more','Prefer not to say']],
  ['kids','Children under 18 at home',['Yes','No','Prefer not to say']],
  ['income','Household income (yearly)',['Under $25k','$25k–$50k','$50k–$75k','$75k–$100k','$100k–$150k','$150k+','Prefer not to say']],
  ['education','Highest education',['High school or less','Some college or trade school','Associate degree','Bachelor\'s degree','Graduate degree','Prefer not to say']],
- ['work','Work life',['Full-time','Part-time','Business owner or self-employed','Student','Retired','Not working right now','Caregiver at home','Prefer not to say']]
+ ['work','Work life (pick all that apply)',['Full-time','Part-time','Business owner or self-employed','Student','Retired','Not working right now','Caregiver at home','Veteran or military','Prefer not to say'],true]
 ];
 AS.demo=AS.demo||{};
 function demoHTML(){return `<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">About you · optional</div><h2>Help us see <em>the whole village.</em></h2><p class="lede" style="margin-top:10px">These answers help us understand wellness across our communities and bring the right resources to the right neighborhoods. Every question is optional.</p>
