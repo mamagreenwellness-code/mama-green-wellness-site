@@ -2976,5 +2976,12 @@ function goals(s){if(!s)return;const v={checks:s.wellness_checks||0,money:Math.r
 window.__trkGoals=goals;goals({wellness_checks:0,raised_cents:0})})();
 
 </script>
+<script>
+if(Date.now()<Date.parse('2026-12-27T18:00:00-05:00') && ['','#/','#/home'].includes(location.hash)){
+ const supper=document.createElement('script');
+ supper.src='/sunday-supper-20261227.js';
+ document.body.append(supper);
+}
+</script>
 </body>
 </html>
