@@ -55,3 +55,16 @@ grant execute on function public.campaign_stats() to anon;
 -- 2026-12-19: segmentation views (back office only; revoked from anon). crm_contacts = one row per submission,
 -- crm_customers = one row per email (latest Wellness Check wins) with first/last seen and touchpoints.
 -- See migration crm_segment_views in Supabase for the full definitions.
+-- 2026-12-26: Care Package orders, written only by api/stripe-webhook.mjs with the service role key.
+-- No policies on purpose: the publishable key is public, so it must never be able to add or read orders.
+create table if not exists public.orders (
+  id bigint generated always as identity primary key, created_at timestamptz not null default now(),
+  stripe_session_id text not null unique, stripe_payment_intent text unique, livemode boolean not null,
+  payment_status text not null check (payment_status in ('processing','paid','failed')),
+  fulfillment_status text not null default 'new' check (fulfillment_status in ('new','packed','shipped','delivered','canceled')),
+  package text not null, quantity integer not null default 1,
+  subtotal_cents integer not null, tax_cents integer not null default 0, total_cents integer not null, refunded_cents integer not null default 0, currency text not null default 'usd',
+  name text, email text, phone text, shipping_address jsonb, gift_note text,
+  ref text); -- Share & Earn code of the member who referred the sale
+alter table public.orders enable row level security;
+revoke all on public.orders from anon, authenticated;
