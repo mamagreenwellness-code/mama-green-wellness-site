@@ -376,6 +376,18 @@ async function previewForm(f,out,kind,okMsg,extra){if(SITE_API){const btn=f.quer
 function previewFormOld(f,out,kind){const fd=new FormData(f);const lines=[...fd.entries()].filter(([k,v])=>v&&k!=='ok').map(([k,v])=>`${k}: ${v}`);const txt=kind+'\n'+lines.join('\n');
  out.innerHTML=`<div class="note-box"><b>Not sent.</b> This Expo preview isn't connected to our inbox yet, so your ${kind.toLowerCase()} was not submitted. To reach the team today, copy your answers and use our <a href="${LIVE.partner}" target="_blank" rel="noopener">live partner form ↗</a>, or hand them to Pharao at the booth.<div class="next" style="margin-top:12px"><button class="btn btn-sm btn-dark" id="cpy">Copy my answers</button><a class="btn btn-sm btn-line" href="${LIVE.partner}" target="_blank" rel="noopener">Open live form ↗</a></div></div>`;
  $('#cpy',out).onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Copy not available here'))}}
+/* ---------- We Shop For You: request a quote, no payment ---------- */
+const SFY_MIN=150,SFY_FEE=.15;
+function sfyRow(){const d=document.createElement('div');d.className='sfy-row';d.innerHTML=`<label>Item<input data-k="item" placeholder="e.g. Dr. Bronner's castile soap, 32 oz"></label><label>Where you buy it<input data-k="where" placeholder="Store or link"></label><label>Qty<input data-k="qty" type="number" min="1" max="99" value="1" inputmode="numeric"></label><label>Price each, about<input data-k="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label><button type="button" class="rm" aria-label="Remove this item">Remove</button>`;
+ $('.rm',d).onclick=()=>{if($$('.sfy-row').length>1){d.remove();sfySum()}};$$('input',d).forEach(i=>i.oninput=sfySum);return d}
+function sfyItems(){return $$('#sfyItems .sfy-row').map(r=>{const v=k=>$(`[data-k="${k}"]`,r).value.trim();return {item:v('item'),where:v('where'),qty:Math.max(1,parseInt(v('qty'))||1),price:Math.max(0,parseFloat(v('price'))||0)}}).filter(x=>x.item)}
+function sfySum(){const it=sfyItems(),sub=it.reduce((a,x)=>a+x.qty*x.price,0),fee=Math.round(sub*SFY_FEE*100)/100,short=SFY_MIN-sub;
+ $('#sfySum').innerHTML=`<div class="sum-row"><span>Items, your estimate</span><b>${money(sub)}</b></div><div class="sum-row"><span>Shopping fee, 15%</span><b>${money(fee)}</b></div><div class="sum-row"><span>Shipping</span><b>In your quote</b></div><p class="fine" style="margin:8px 0 0">${short>0?`Add about ${money(short)} more to reach the $150 minimum.`:'Your list meets the $150 minimum.'}</p>`;return {it,sub,fee}}
+function drawSfy(){const box=$('#sfyItems');if(!box.children.length){box.append(sfyRow(),sfyRow(),sfyRow())}sfySum()}
+$('#sfyAdd').onclick=()=>{if($$('.sfy-row').length<40){$('#sfyItems').append(sfyRow());sfySum()}};
+$('#sfyForm').onsubmit=e=>{e.preventDefault();const f=e.target,{it,sub,fee}=sfySum();
+ if(sub<SFY_MIN){$('#sfyOut').innerHTML=`<div class="note-box"><b>Almost there.</b> Your list comes to about ${money(sub)}. Requests start at $150 of items.</div>`;return}
+ previewForm(f,$('#sfyOut'),'Shop for you request','<b>We got your list.</b> We will email your quote with item prices, the 15% shopping fee and shipping. No payment was taken, and nothing is bought until you pay the quote.',{items:it,est_subtotal:sub.toFixed(2),est_fee:fee.toFixed(2)}).then(()=>{if($('#sfyOut').textContent.includes('We got your list')){$('#sfyItems').innerHTML='';drawSfy()}})};
 $('#partnerForm').onsubmit=e=>{e.preventDefault();previewForm(e.target,$('#partnerOut'),'Partner inquiry')};
 
 /* ---------- PROVIDERS ---------- */
@@ -392,7 +404,7 @@ function drawProvider(id){const p=PROVIDERS.find(x=>x.id===id)||PROVIDERS[0];
 /*ASSESS*/
 
 /* ---------- Router ---------- */
-const TITLES={refer:'Top Referrers · Share and Earn',feed:'Community',me:'My Profile',eats:'Mama Green Eats: Restaurant Deals in Atlanta',services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
+const TITLES={refer:'Top Referrers · Share and Earn',feed:'Community',me:'My Profile',eats:'Mama Green Eats: Restaurant Deals in Atlanta',services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',shopforyou:'We Shop For You',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
 function route(){
  let h=location.hash||'#/';if(h==='#ask')return;if(h==='#main'){return}
  const [,v,arg]=h.split('/');let view=v||'home';if(view==='approved')view='standard';
@@ -407,6 +419,7 @@ function route(){
  if(cur==='assessment')drawAS();
  if(cur==='box'){if(DEPTS[arg]&&arg!=='guides')S.box.room=arg;drawBox()}
  if(cur==='myhome')drawMyHome();
+ if(cur==='shopforyou')drawSfy();
  if(cur==='grow')drawGrow(arg);
  if(cur==='provider')drawProvider(arg);
  if(cur==='eats')drawEats(arg);

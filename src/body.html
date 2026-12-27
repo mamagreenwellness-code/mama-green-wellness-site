@@ -187,8 +187,33 @@
       <div class="sumcard" id="sumCard"></div>
       <div class="next"><button class="btn btn-dark" id="saveBox">Save my box</button><button class="btn btn-line" data-ask="Help me finish my box. What would you add for my home?">Ask Mama to help</button></div>
       <p class="fine" id="saveMsg" style="opacity:.85"></p>
+      <p class="note-box" style="margin-top:14px"><b>Rather we do the shopping?</b> Send us your list from any store, $150 or more, and we ship it to you. <a class="link" href="#/shopforyou">We shop for you →</a></p>
     </div>
   </div>
+</div></section>
+
+<!-- ================= WE SHOP FOR YOU ================= -->
+<section class="view" data-view="shopforyou"><div class="wrap" style="max-width:920px;padding-bottom:60px">
+  <div class="pagehead"><div class="eyebrow">Shipped anywhere in the U.S.</div><h1>We shop <em>for you.</em></h1><p class="lede" style="margin-top:12px">Tell us what your household needs, from any store or brand. We buy it, pack it with care and ship it to your door.</p></div>
+  <ol class="sfy-steps"><li><b>Send your list.</b> $150 of items or more.</li><li><b>Get your quote.</b> Item prices, a 15% shopping fee and shipping.</li><li><b>Pay the quote.</b> Nothing is bought before you pay.</li><li><b>We shop, pack and ship.</b> You get tracking.</li></ol>
+  <form class="form panel" id="sfyForm">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Household size<select name="household"><option>Just me</option><option>2 people</option><option>3 to 4 people</option><option>5 or more</option></select></label>
+    <label class="full">Street address<input name="street" required autocomplete="street-address"></label>
+    <label>City<input name="city" required autocomplete="address-level2"></label>
+    <div class="sfy-two"><label>State<input name="state" required maxlength="2" autocomplete="address-level1" placeholder="GA"></label><label>ZIP<input name="zip" required inputmode="numeric" maxlength="10" autocomplete="postal-code"></label></div>
+    <div class="full"><h3 class="sfy-h">Your list</h3><p class="fine" style="margin:0 0 10px">Add each item, where you usually buy it, how many, and about what it costs. We confirm real prices in your quote.</p><div id="sfyItems"></div><button type="button" class="btn btn-sm btn-line" id="sfyAdd">Add another item</button></div>
+    <div class="full sumcard" id="sfySum" role="status"></div>
+    <label>If an item is out of stock<select name="subs"><option>Pick a close match</option><option>Ask me first</option><option>Leave it out</option></select></label>
+    <label>Need it by (optional)<input name="needed_by" type="date"></label>
+    <label class="full">Anything else we should know?<textarea name="notes" rows="3" placeholder="Brands you love, allergies, gift notes"></textarea></label>
+    <p class="full fine" style="margin:0">We can't ship some items, such as aerosols, alcohol, medicine, and anything frozen or flammable.</p>
+    <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <label class="full chk"><input type="checkbox" name="consent" value="yes" required><span>I understand no payment is taken now. Mama Green Wellness will email me a quote, and nothing is bought until I pay it.</span></label>
+    <div class="full next"><button class="btn btn-dark">Send my list for a quote</button></div>
+  </form><div class="formout" id="sfyOut"></div>
 </div></section>
 
 <!-- ================= MY HOME ================= -->
