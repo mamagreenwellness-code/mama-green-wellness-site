@@ -2655,7 +2655,7 @@ function noteCtx(sc){const pr=AS.prof||{},dm=AS.demo||{},D=AS.deep||{},[a,b]=low
  return {first_name:(AS.lead&&AS.lead.fn)||'',scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),lowest:[DIMS[a].s,DIMS[b].s],strongest:DIMS[hi].s,
   blockers:Object.fromEntries([a,b].map(i=>[DIMS[i].s,[].concat(D['root_'+DIMS[i].k]||[])])),life:[].concat(D.life||[]),health:[].concat(D.conds||[]).filter(x=>x!=='Prefer not to say'),
   swaps:[].concat(D.swaps||[]),style:D.style||'',words:D.words||'',wants:[].concat(pr.focus||[]),goals:[].concat(pr.goal2027||[]),diet:[].concat(pr.diet||[]),
-  ladder_now:AS.ladder.now??null,ladder_future:AS.ladder.future??null,archetype_hint:archetype(sc)}}
+  gender:[].concat(dm.gender||[]).filter(x=>x!=='Prefer not to say'),ladder_now:AS.ladder.now??null,ladder_future:AS.ladder.future??null,archetype_hint:archetype(sc)}}
 async function loadNote(sc){const box=$('#asNote');if(!box)return;
  const fb=()=>{box.querySelector('.nt').textContent='';box.classList.add('fb')};
  if(!SITE_API)return fb();

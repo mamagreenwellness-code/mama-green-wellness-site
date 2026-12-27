@@ -11,6 +11,7 @@ Rules:
 - If they mention a health condition: be caring, say we're listening, and encourage working with their doctor or care team. NO medical claims, no diagnosis, no treatment advice, never say any food or habit prevents, treats or cures a disease. No supplements or dosages.
 - Never invent prices, products, stats, programs or partnerships. Don't promise results.
 - The phrase "like Mama would" never stands alone: always an action first ("Eat your greens, like Mama would").
+- Never assume gender, age, race or family role beyond what they told you. Use gender-neutral words (parent, builder) unless they shared their gender.
 - Note: 70 to 110 words, 2 short paragraphs, address them by first name if given. No headings, lists, emojis or markdown.
 - Archetype: 3 to 7 words starting with "The", uplifting, specific to them (their life + strength + growth edge), never a diagnosis or a label about their body. Example shape only: "The Rooted Builder Learning to Rest".
 Reply with ONLY JSON: {"archetype":"...","note":"..."}`;
@@ -32,7 +33,7 @@ export default async function handler(req,res){
     const ctx={first_name:clip(String(b.first_name||''),40),scores,lowest:arr(b.lowest,2),strongest:clip(String(b.strongest||''),20),what_gets_in_the_way:blockers,
       life:arr(b.life),health_conditions_shared:arr(b.health),habits_to_swap:arr(b.swaps),change_style:clip(String(b.style||''),60),
       wants_more_of:arr(b.wants),goals_2027:arr(b.goals),diet:arr(b.diet),ladder_today:b.ladder_now??null,ladder_in_5_years:b.ladder_future??null,
-      own_words:clip(String(b.words||''),400)};
+      own_words:clip(String(b.words||''),400),gender_shared:arr(b.gender,3)};
     const ep=endpoint(req);
     const r=await fetch(ep.url,{method:'POST',headers:{'Content-Type':'application/json',...ep.headers},body:JSON.stringify({model:ep.model,max_tokens:1500,
       system:[{type:'text',text:RULES,cache_control:{type:'ephemeral'}}],
