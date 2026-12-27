@@ -1263,6 +1263,17 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 .mg-aff{display:grid;gap:3px;background:#00674B;color:#FBF6E9;border-radius:20px;padding:16px 18px;margin:16px 0;text-decoration:none}.mg-aff b{color:#E0F391;font-family:var(--serif);font-size:20px;font-weight:500}.mg-aff span{font-size:13.5px;opacity:.9;word-break:break-all}.mg-aff em{font-style:normal;font-weight:800;font-size:13.5px}
 @media(max-width:860px){.rf-grid,.rf-how ol{grid-template-columns:1fr}}
 .rf.wrap{padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
+/* Personalized results (12-27) */
+.as-note{margin-top:14px;border:1.5px solid var(--lime);background:rgba(224,243,145,.08)}
+.as-note h3{font-family:var(--serif,inherit);font-size:clamp(22px,3.4vw,30px);line-height:1.15;margin:6px 0 10px;color:var(--cream)}
+.as-note .nt p{margin:0 0 10px;opacity:.95;line-height:1.55}
+.as-note .ai{opacity:.7;margin-top:4px}
+.as-note.fb .nt{display:none}
+.plan7{margin-top:12px}
+.plan7 ol{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.plan7 li{padding:10px 12px;border-radius:12px;background:rgba(251,246,233,.07);line-height:1.45}
+.plan7 li span{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);margin-bottom:2px}
+.as-gate textarea{width:100%;margin-top:6px;border-radius:12px;padding:10px 12px;font:inherit;border:1.5px solid rgba(251,246,233,.35);background:rgba(251,246,233,.06);color:inherit}
 
 </style>
 </head>
@@ -1983,7 +1994,7 @@ const DIMS=[
  {k:'emotional',n:'Emotional & Nervous System',s:'Emotional',what:'Handling stress, expressing feelings, and bouncing back after heavy days.',q:['I can calm myself down after a stressful day.','I have healthy ways to let my feelings out.'],tip:'Choose a 5-minute wind-down: a warm cup of caffeine-free tea, slow breaths, phone in another room.',picks:['hibiscus','peppermint']},
  {k:'mental',n:'Mental & Intellectual',s:'Mental',what:'Focus, curiosity, learning, and a clear head without burnout.',q:['My mind feels clear enough to focus on what matters.','I make time to learn or create something I enjoy.'],tip:'End each workday with a three-line list for tomorrow, then close the laptop.',picks:['label-kit']},
  {k:'social',n:'Social & Relationships',s:'Social',what:'Supportive people, healthy boundaries, and a sense of belonging.',q:['I have people I can lean on when life gets heavy.','I can say no without feeling guilty.'],tip:'Invite one person to share a meal this week. Practice one kind, clear “no.”',picks:['taco-kit']},
- {k:'spiritual',n:'Spiritual & Purpose',s:'Spiritual',what:'Living by your values, meaning, quiet reflection or prayer.',q:['My days line up with what matters most to me.','I take quiet moments to reflect, pray or just breathe.'],tip:'Give the first five minutes of your morning to quiet before any screen.',picks:['hibiscus']},
+ {k:'spiritual',n:'Spirit & Self-Belief',s:'Spiritual',what:'Faith in yourself: believing you can reach your goals, love for yourself, and knowing you have people in your corner.',q:['I believe I can reach my money, family and life goals.','I have love for myself, and people in my corner who believe in me.'],tip:'Write one goal and the smallest next step toward it. Do that step this week, and notice that you kept your word.',picks:['hibiscus']},
  {k:'financial',n:'Wealth & Work',s:'Wealth',what:'Money peace, a work pace you can keep, and building something that lasts.',q:['I could cover a surprise $400 expense without stress.','My work pace feels like something I can keep up.'],tip:'Open a rainy-day jar or account this week and put in $5. Then pick one evening with a hard stop time and protect it like a client meeting.',picks:['glass-storage']},
  {k:'environment',n:'Environment & Home',s:'Home',what:'How calm, safe and supportive your home and daily spaces feel.',q:['My home feels calm and supportive.','My kitchen and bathroom hold products I actually trust.'],tip:'Reset one surface a day: the kitchen sink tonight, the bathroom counter tomorrow.',picks:['concentrate','unpaper','dishcloth']}
 ];
@@ -2412,14 +2423,14 @@ function demoHTML(){return `<div class="as-step on as-gate"><div class="eyebrow"
  <p class="full fine" style="opacity:.85">How we use this: we study it only in combined, de-identified form (no names, emails or phone numbers) to understand community wellness. We never sell it, and it's never used to decide prices or what you can buy.</p>
  <div class="full as-nav"><button type="button" class="btn btn-line asBackBtn" style="color:var(--cream)">← Back</button><button type="button" class="btn btn-line" id="demoSkip" style="color:var(--cream)">Skip</button><button class="btn btn-lime">Next →</button></div></form></div>`}
 /* ===== Wellness Check v2: one tap per screen, saved progress, ladder, world compare ===== */
-const SEQ=['intro',...[0,1,2,3,4,5,6,7].map(q=>'q'+q),'half',...[8,9,10,11,12,13,14,15].map(q=>'q'+q),'ladder','prof','demo','contact','res'];
+const SEQ=['intro',...[0,1,2,3,4,5,6,7].map(q=>'q'+q),'half',...[8,9,10,11,12,13,14,15].map(q=>'q'+q),'ladder','deep','prof','demo','contact','res'];
 const FACES=[['😣','Not at all'],['😕','Rarely'],['😐','Sometimes'],['🙂','Mostly'],['🤩','Absolutely']];
 const DCOL=k=>ICO[k][0];
 const WORLD={us:48.9,world:33,src:'Gallup Life Evaluation Index: thriving = today 7+ and in 5 years 8+. U.S. Q1 2025; world = 2024 median of 142 countries.'};
 const FACT={'4-0':['🌍','Gallup: <b>18%</b> of U.S. adults felt lonely "a lot" yesterday. You\'re not alone in this.'],'6-0':['🌍','Federal Reserve: <b>63%</b> of U.S. adults could cover a $400 surprise with cash. Wherever you are, this is a judgment-free zone.'],'0-0':['🌙','Most adults need 7 or more hours of sleep. Rest is part of the work.']};
 const WCKEY='mgw.wc';
 AS.i=AS.i||0;AS.ladder=AS.ladder||{};
-function wcSave(){try{localStorage.setItem(WCKEY,JSON.stringify({i:AS.i,ans:AS.ans,ladder:AS.ladder,prof:AS.prof,demo:AS.demo,at:Date.now()}))}catch(e){}}
+function wcSave(){try{localStorage.setItem(WCKEY,JSON.stringify({i:AS.i,ans:AS.ans,ladder:AS.ladder,prof:AS.prof,demo:AS.demo,deep:AS.deep,at:Date.now()}))}catch(e){}}
 function wcLoad(){try{return JSON.parse(localStorage.getItem(WCKEY)||'null')}catch(e){return null}}
 function wcClear(){try{localStorage.removeItem(WCKEY)}catch(e){}}
 const doneDims=()=>DIMS.filter((d,i)=>AS.ans[i+'-0']&&AS.ans[i+'-1']).length;
@@ -2453,14 +2464,15 @@ function go(i){AS.i=Math.max(0,Math.min(SEQ.length-1,i));wcSave();drawAS();scrol
 function drawAS(){
  const cur=SEQ[AS.i],el=$('#as');let h='';
  if(cur==='intro'){const sv=wcLoad(),res=sv&&sv.i>0&&SEQ[sv.i]!=='res'?sv:null;const n=res?DIMS.filter((d,i)=>res.ans[i+'-0']&&res.ans[i+'-1']).length:0;
-  h=`<div class="as-step on"><div class="as-intro"><div><div class="eyebrow" style="color:var(--lime)">The Mama Green Wellness Check</div><h1>How <em>whole</em> do you feel?</h1><p class="lede" style="margin-top:18px">Eight parts of you: body, food, feelings, mind, people, purpose, money and home. About 3 minutes, mostly one tap per question. You'll get your own wellness wheel, see how you compare with the world, and leave with a 7-day plan.</p>
+  h=`<div class="as-step on"><div class="as-intro"><div><div class="eyebrow" style="color:var(--lime)">The Mama Green Wellness Check</div><h1>How <em>whole</em> do you feel?</h1><p class="lede" style="margin-top:18px">Eight parts of you: body, food, feelings, mind, people, self-belief, money and home. About 8 minutes, mostly one tap per question. You'll get your own wellness wheel, a personal note and archetype, and a free 7-day plan built around your life.</p>
   ${res?`<div class="as-resume"><div><b>Welcome back${res.prof&&res.prof.fn?', '+esc(res.prof.fn):''}</b><span>You stopped at ${SEQ[res.i].startsWith('q')?DIMS[+SEQ[res.i].slice(1)>>1].s:'the last few steps'} · ${n} of 8 done</span></div><div class="as-prog2 mini">${DIMS.map((d,i)=>`<i style="--c:${DCOL(d.k)}" class="${res.ans[i+'-0']&&res.ans[i+'-1']?'d':''}"><b style="width:${(res.ans[i+'-0']?50:0)+(res.ans[i+'-1']?50:0)}%"></b></i>`).join('')}</div><div class="as-nav" style="margin-top:14px"><button class="btn btn-lime" id="asResume">Pick up where I left off →</button><button class="btn btn-line" style="color:var(--cream)" id="asFresh">Start over</button></div></div>`:''}
   <div class="as-grid8">${DIMS.map(d=>`<div>${icon(d.k)}${d.s}</div>`).join('')}</div>
-  ${res?'':'<div class="as-nav"><button class="btn btn-lime" id="asGo">Start · about 3 minutes →</button></div>'}<p class="fine">Your progress saves on this device after every tap. A self-check for reflection, not a medical or mental health diagnosis.</p></div>
+  ${res?'':'<div class="as-nav"><button class="btn btn-lime" id="asGo">Start · about 8 minutes →</button></div>'}<p class="fine">Your progress saves on this device after every tap. A self-check for reflection, not a medical or mental health diagnosis.</p></div>
   <div class="wheel-demo">${wheelSVG([5,4,3,4,5,3,4,5],{light:true})}</div></div></div>`}
  else if(cur[0]==='q')h=qHTML(+cur.slice(1));
  else if(cur==='half')h=halfHTML();
  else if(cur==='ladder')h=ladderHTML();
+ else if(cur==='deep')h=deepHTML();
  else if(cur==='prof')h=profHTML();
  else if(cur==='demo')h=demoHTML();
  else if(cur==='contact'){h=`<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">Almost there</div><h2>Where should we send <em>your wheel?</em></h2><p class="lede" style="margin-top:12px">Your results show right away. ${SITE_API?'We keep your answers private and use them only to follow up with you.':'This preview form is not connected, so nothing you type is sent.'}${SITE_API?'':` To save your results with our team today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>.`}</p>
@@ -2472,7 +2484,7 @@ function drawAS(){
  else h=resultHTML();
  el.innerHTML='<div class="wrap">'+asProg()+h+'</div>';
  if($('#asGo'))$('#asGo').onclick=()=>go(1);
- if($('#asResume'))$('#asResume').onclick=()=>{const sv=wcLoad();AS.ans=sv.ans||{};AS.ladder=sv.ladder||{};AS.prof=Object.assign(AS.prof||{},sv.prof||{});AS.demo=Object.assign(AS.demo||{},sv.demo||{});go(sv.i)};
+ if($('#asResume'))$('#asResume').onclick=()=>{const sv=wcLoad();AS.ans=sv.ans||{};AS.ladder=sv.ladder||{};AS.prof=Object.assign(AS.prof||{},sv.prof||{});AS.demo=Object.assign(AS.demo||{},sv.demo||{});AS.deep=Object.assign(AS.deep||{},sv.deep||{});go(sv.i)};
  if($('#asFresh'))$('#asFresh').onclick=()=>{wcClear();AS.ans={};AS.ladder={};drawAS()};
  $$('#asBack,.asBackBtn',el).forEach(b=>b.onclick=()=>go(AS.i-1));
  if($('#asNext'))$('#asNext').onclick=()=>go(AS.i+1);
@@ -2481,10 +2493,11 @@ function drawAS(){
  if(cur==='ladder'){$$('.rungs button',el).forEach(b=>b.onclick=()=>{const n=+b.dataset.n;if(AS.ladder.now==null)AS.ladder.now=n;else AS.ladder.future=n;wcSave();drawAS()});
   if($('#asLadNext'))$('#asLadNext').onclick=()=>go(AS.i+1);if($('#asLadReset'))$('#asLadReset').onclick=()=>{AS.ladder={};wcSave();drawAS()}}
  if($('#asForm')){$('#asForm').onsubmit=e=>{e.preventDefault();AS.lead={fn:$('#fFn').value.trim(),em:$('#fEm').value.trim(),role:$('#fRole').value,ok:$('#fOk').checked,call:$('#fCall').checked,at:new Date().toISOString()};AS.lead.ph=$('#fPh').value.trim();AS.lead.ig=$('#fIg').value.trim();AS.lead.ref=$('#fRef').value.trim();AS.sent=SITE_API?'sending':null;go(SEQ.indexOf('res'));if(SITE_API)sendAS()}}
+ if(cur==='deep')bindDeep(el);
  if(cur==='prof'){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k;if(c.dataset.multi){let v=[].concat(AS.prof[k]||[]);v=v.includes(b.textContent)?v.filter(x=>x!==b.textContent):v.concat(b.textContent);AS.prof[k]=v;b.classList.toggle('on')}else{AS.prof[k]=b.textContent;$$('button',c).forEach(x=>x.classList.toggle('on',x===b))}wcSave()}));$('#profForm').onsubmit=e=>{e.preventDefault();AS.prof.biz=$('#pBiz').value.trim();AS.prof.zip=$('#pZip').value.trim();AS.prof.city=$('#pCity').value.trim();go(AS.i+1)}}
  if(cur==='demo'){$$('.chips',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.k,t=b.textContent,pn='Prefer not to say';if(c.dataset.multi){let v=[].concat(AS.demo[k]||[]);if(t===pn)v=v.includes(pn)?[]:[pn];else{v=v.filter(x=>x!==pn);v=v.includes(t)?v.filter(x=>x!==t):v.concat(t)}AS.demo[k]=v;$$('button',c).forEach(x=>x.classList.toggle('on',v.includes(x.textContent)))}else{AS.demo[k]=AS.demo[k]===t?undefined:t;$$('button',c).forEach(x=>x.classList.toggle('on',x.textContent===AS.demo[k]))}wcSave()}));$('#demoForm').onsubmit=e=>{e.preventDefault();AS.demoAt=new Date().toISOString();go(AS.i+1)};$('#demoSkip').onclick=()=>{AS.demoSkipped=true;go(AS.i+1)}}
- if(cur==='res'){wcClear();requestAnimationFrame(()=>requestAnimationFrame(()=>$('.res',el).classList.add('go')));bindAsk(el);$('#asAgain').onclick=()=>{AS.ans={};AS.ladder={};go(0)};$('#asBox').onclick=()=>{S.report.picks.forEach(id=>setQty(id,Math.max(1,qtyOf(id))));location.hash='#/box'};
-  const sh=$('#asShare');if(sh)sh.onclick=async()=>{const t='I just took the Village Wellness Check from Mama Green Wellness. I\'m checking on my people: how whole do you feel? Take it in 3 minutes:';const u=(typeof refURL==='function'?refURL('#/assessment'):location.origin+'/#/assessment');try{if(navigator.share)await navigator.share({title:'Village Wellness Check',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);sh.textContent='Link copied ✓'}}catch(e){}}}
+ if(cur==='res'){wcClear();loadNote(scoresNow());const pc=$('#planCopy');if(pc)pc.onclick=async()=>{try{await navigator.clipboard.writeText('My Mama Green 7-day plan\n'+AS.plan.map((x,i)=>`Day ${i+1}: ${x[1]}`).join('\n'));pc.textContent='Copied ✓'}catch(e){}};requestAnimationFrame(()=>requestAnimationFrame(()=>$('.res',el).classList.add('go')));bindAsk(el);$('#asAgain').onclick=()=>{AS.ans={};AS.ladder={};go(0)};$('#asBox').onclick=()=>{S.report.picks.forEach(id=>setQty(id,Math.max(1,qtyOf(id))));location.hash='#/box'};
+  const sh=$('#asShare');if(sh)sh.onclick=async()=>{const t='I just took the Village Wellness Check from Mama Green Wellness. I\'m checking on my people: how whole do you feel? Take it here:';const u=(typeof refURL==='function'?refURL('#/assessment'):location.origin+'/#/assessment');try{if(navigator.share)await navigator.share({title:'Village Wellness Check',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);sh.textContent='Link copied ✓'}}catch(e){}}}
 }
 function lifeStatus(){const L=AS.ladder;if(L.now==null||L.future==null)return null;return L.now>=7&&L.future>=8?'Thriving':L.now<=4&&L.future<=4?'Suffering':'Struggling'}
 function compareHTML(sc){const st=lifeStatus(),L=AS.ladder;
@@ -2502,30 +2515,153 @@ function resultHTML(){
  const strong=idx.filter(i=>sc[i]>=4),steady=idx.filter(i=>sc[i]>=3&&sc[i]<4),focus=idx.filter(i=>sc[i]<3).sort((a,b)=>sc[a]-sc[b]);
  const top=(focus.length?focus:idx.slice().sort((a,b)=>sc[a]-sc[b])).slice(0,2);
  const type=avg>=4?['Rooted & Thriving','Most of your wheel is full. Keep doing what works, and share it.']:avg>=3?['Steady & Growing','You have a solid base, with a couple of areas asking for a little more care.']:['Ready for a Reset','A lot is on your plate right now. Start small: one area, one habit, one week.'];
- const picks=[...new Set(top.flatMap(i=>DIMS[i].picks||[]).concat(['sunday-greens','hibiscus']))].filter(id=>byId[id]).slice(0,3);S.report={sc,top,picks,at:Date.now()};save();
+ const picks=[...new Set(top.flatMap(i=>DIMS[i].picks||[]).concat(['sunday-greens','hibiscus']))].filter(id=>byId[id]).slice(0,3);const plan=plan7(sc),arch=archetype(sc);AS.plan=plan;S.report={sc,top,picks,plan,archetype:arch,at:Date.now()};save();
+ const hc=[].concat(AS.deep.conds||[]).filter(x=>x!=='Prefer not to say').length||[].concat(AS.deep.life||[]).includes('Managing a health condition');
  const li=a=>a.map(i=>`<li><b>${DIMS[i].s}</b> · ${sc[i].toFixed(1)}</li>`).join('')||'<li>None right now</li>';
  const care=sc[2]<=2?`<p class="fine" style="opacity:.9">If you're having a really hard time, you don't have to carry it alone. Talk with someone you trust or a counselor, or call or text 988 (Suicide and Crisis Lifeline, US) any time.</p>`:'';
  const name=AS.lead&&AS.lead.fn?AS.lead.fn+', h':'H';
  return `<div class="as-step on"><div class="res"><div class="wheel">${wheelSVG(sc,{icons:true})}</div><div>
   <div class="eyebrow" style="color:var(--lime)">${name}ere's your Mama Green Snapshot</div><h2>${type[0].replace(' & ',' <em>&amp;</em> ')}</h2>
-  <div class="score-big"><b>${avg.toFixed(1)}</b><span>out of 5 across all eight areas</span></div><p style="opacity:.85">${type[1]}</p>${compareHTML(sc)}
+  <div class="score-big"><b>${avg.toFixed(1)}</b><span>out of 5 across all eight areas</span></div><p style="opacity:.85">${type[1]}</p>
+  <div class="band as-note" id="asNote"><div class="eyebrow" style="color:var(--lime)">Your wellness archetype</div><h3>${esc(arch)}</h3><div class="nt"><p class="fine">Ask Mama is writing your personal note…</p></div><p class="fine ai">Personal note written by Ask Mama, our AI, from your answers. It's encouragement, not medical advice.</p></div>
+  ${planHTML(plan)}${compareHTML(sc)}
   <div class="bands">
-   <div class="band"><h4>Your focus this week</h4><ul>${top.map(i=>`<li><b>${DIMS[i].n}</b> (${sc[i].toFixed(1)}): ${DIMS[i].tip}</li>`).join('')}</ul></div>
+   <div class="band"><h4>Your focus this week</h4><ul>${top.map(i=>`<li><b>${DIMS[i].n}</b> (${sc[i].toFixed(1)}): ${rootTips(i).map(esc).join(' ')}</li>`).join('')}</ul></div>
    <div class="band"><h4>Strengths to lean on (4 to 5)</h4><ul>${li(strong)}</ul></div>
    <div class="band"><h4>Steady, room for small upgrades (3)</h4><ul>${li(steady)}</ul></div>
   </div>
   <div class="band" style="margin-top:12px"><h4>From Mama's shelf · coming soon</h4><div class="picks">${picks.map(id=>`<a href="#/product/${id}"><div style="aspect-ratio:1;background:var(--paper);display:grid;place-items:center">${thumb(byId[id])}</div><span>${byId[id].name}</span></a>`).join('')}</div></div>
   <div class="as-nav" style="flex-wrap:wrap"><button class="btn btn-lime" data-ask="My Wellness Check: ${DIMS.map((d,i)=>d.s+' '+sc[i].toFixed(1)).join(', ')}. My focus areas are ${top.map(i=>DIMS[i].s).join(' and ')}. Help me make a simple plan for this week.">Make a plan with Mama</button><a class="btn btn-line" style="color:var(--cream)" href="#/myhome">Open my Home Report</a><button class="btn btn-line" style="color:var(--cream)" id="asBox">Build a box from this</button><button class="btn btn-line" style="color:var(--cream)" id="asShare">Check on your people ↗</button><a class="btn btn-line" style="color:var(--cream)" href="${recheckURL()}" target="_blank" rel="noopener">Remind me in 30 days</a><button class="btn btn-line" style="color:var(--cream)" id="asAgain">Retake</button></div>
   ${AS.lead&&SITE_API?`<p class="fine" id="asSent">${AS.sent==='ok'?'Saved. We\'ll follow up by email.':AS.sent==='fail'?'We couldn\'t save your details. <button class="link" id="asRetry" style="color:var(--lime)">Try again</button>':'Saving your results…'}</p>`:''}${AS.lead&&!SITE_API?`<p class="fine">Preview only: your details were not sent anywhere. To get your results by email today, use the <a href="${LIVE.assessment}" target="_blank" rel="noopener" style="color:var(--lime)">live Expo Wellness Check ↗</a>, which saves to our CRM.</p>`:''}
-  <div class="bands" style="margin-top:12px"><div class="band"><h4>Next: your free Wellness Check call</h4><p style="opacity:.9">A short call with our team to talk through your wheel, your week and how Mama Green Kitchen's juice resets and meal prep could help.</p><p style="margin-top:10px"><a class="btn btn-sm btn-lime" href="${BOOK_URL()}" ${CALENDLY?'target="_blank" rel="noopener"':''}>Book my Wellness Check call</a></p></div><div class="band"><h4>The marketplace is coming soon</h4><p style="opacity:.9">Pantry, kitchen, body and household goods that pass the Mama Standard.</p><p style="margin-top:10px"><a class="btn btn-sm btn-line" style="color:var(--cream)" href="#/shop">Take a first look</a></p></div></div>
+  <div class="bands" style="margin-top:12px"><div class="band"><h4>Next: your free Wellness Check call</h4><p style="opacity:.9">${hc?'You told us you\'re managing a health condition. We care, and we\'d love to listen. On a short call, our team can help shape habits around your life and your care team\'s advice.':'Want a real person in your corner? On a short call, our team talks through your wheel and can build a 30-day plan with check-ins around your life.'}</p><p style="margin-top:10px"><a class="btn btn-sm btn-lime" href="${BOOK_URL()}" ${CALENDLY?'target="_blank" rel="noopener"':''}>Book my Wellness Check call</a></p></div><div class="band"><h4>The marketplace is coming soon</h4><p style="opacity:.9">Pantry, kitchen, body and household goods that pass the Mama Standard.</p><p style="margin-top:10px"><a class="btn btn-sm btn-line" style="color:var(--cream)" href="#/shop">Take a first look</a></p></div></div>
   ${care}<p class="fine">This self-check is for reflection and goal-setting, not a clinical diagnosis. Scores of 1 to 2 mark a priority area, 3 is steady, 4 to 5 is a strength. For health concerns, talk with your doctor.</p>
  </div></div></div>`;
 }
 
 async function sendAS(){const sc=DIMS.map((d,i)=>((AS.ans[i+'-0']||3)+(AS.ans[i+'-1']||3))/2);
- const data={first_name:AS.lead.fn,email:AS.lead.em,phone:AS.lead.ph,instagram:AS.lead.ig,referred_by:AS.lead.ref||'',referral_link:(SEG().referred_by||''),role:AS.lead.role,consent:AS.lead.ok,business:AS.prof.biz||'',profile:AS.prof,scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),answers:AS.ans,segment:SEG(),consents:{email:{granted:!!AS.lead.ok,at:AS.lead.ok?AS.lead.at:null},calls_texts:{granted:!!AS.lead.call,at:AS.lead.call?AS.lead.at:null,wording:'call and text incl. automated/AI; not required to buy; STOP to opt out (v2026-12-19)'}},average:+(sc.reduce((a,b)=>a+b,0)/8).toFixed(2),ladder_now:AS.ladder.now??null,ladder_future:AS.ladder.future??null,life_status:lifeStatus(),demographics:Object.fromEntries(Object.entries(AS.demo||{}).filter(([k,v])=>v!=null&&!(Array.isArray(v)&&!v.length))),demographics_meta:{skipped:!!AS.demoSkipped,answered_at:AS.demoAt||null,notice:'optional; studied combined and de-identified; never sold (v2026-12-21)'},version:'wc-v2'};
+ const data={first_name:AS.lead.fn,email:AS.lead.em,phone:AS.lead.ph,instagram:AS.lead.ig,referred_by:AS.lead.ref||'',referral_link:(SEG().referred_by||''),role:AS.lead.role,consent:AS.lead.ok,business:AS.prof.biz||'',profile:AS.prof,scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),answers:AS.ans,segment:SEG(),consents:{email:{granted:!!AS.lead.ok,at:AS.lead.ok?AS.lead.at:null},calls_texts:{granted:!!AS.lead.call,at:AS.lead.call?AS.lead.at:null,wording:'call and text incl. automated/AI; not required to buy; STOP to opt out (v2026-12-19)'}},average:+(sc.reduce((a,b)=>a+b,0)/8).toFixed(2),ladder_now:AS.ladder.now??null,ladder_future:AS.ladder.future??null,life_status:lifeStatus(),demographics:Object.fromEntries(Object.entries(AS.demo||{}).filter(([k,v])=>v!=null&&!(Array.isArray(v)&&!v.length))),demographics_meta:{skipped:!!AS.demoSkipped,answered_at:AS.demoAt||null,notice:'optional; studied combined and de-identified; never sold (v2026-12-21)'},deep:{blockers:Object.fromEntries(Object.entries(AS.deep||{}).filter(([k])=>k.startsWith('root_')).map(([k,v])=>[k.slice(5),v])),life:AS.deep.life||[],health_conditions:AS.deep.conds||[],swaps:AS.deep.swaps||[],change_style:AS.deep.style||null,own_words:AS.deep.words||''},plan_7day:AS.plan||plan7(sc),archetype:archetype(sc),version:'wc-v3'};
  try{await sendForm('Wellness Check',data);AS.sent='ok';window.__trkBumpLocal&&window.__trkBumpLocal()}catch(e){AS.sent='fail'}
  const n=$('#asSent');if(n){n.innerHTML=AS.sent==='ok'?'Saved. We\'ll follow up by email.':'We couldn\'t save your details. <button class="link" id="asRetry" style="color:var(--lime)">Try again</button>';const rb=$('#asRetry');if(rb)rb.onclick=()=>{n.textContent='Saving your results…';sendAS()}}}
+
+/* Personalized Wellness Check (12-27, Tye's answers). DRAFT tip library: Claude drafted, Tye and team approve.
+   Deeper "go-deeper" step after the ladder: what gets in the way in the two lowest areas, life situation,
+   optional health condition, habit swaps, change style and their own words. Results use all of it. */
+const ROOTS={
+ physical:{q:'What gets in the way of rest and movement?',o:[
+  ['Stress keeps me up','Try a 10-minute "power down" before bed: lights low, phone charging in another room, a warm cup of caffeine-free tea.'],
+  ['Kids or family wake me','Trade one early or late shift a week with your partner or a family member, and nap or rest while the house is quiet.'],
+  ['Late work or screens','Set a hard stop alarm one hour before bed. Screens off after it, even if the inbox isn\'t empty.'],
+  ['No time to move','Stack movement onto what you already do: a 10-minute walk after one meal, or stretches while dinner cooks.'],
+  ['Pain or low energy','Choose gentle movement like walking, stretching or water, and talk with your doctor about what\'s right for your body.']]},
+ nutrition:{q:'What gets in the way of eating well?',o:[
+  ['No time to cook','Cook once, eat three times: one big pot of greens and beans on Sunday covers lunches into Wednesday.'],
+  ['Healthy food costs too much','Build meals around beans, lentils, frozen vegetables and in-season produce, which are some of the most affordable whole foods.'],
+  ['Cravings and sugar','Don\'t fight cravings, crowd them out: fruit and nuts within reach, sweet drinks swapped for water with lemon or hibiscus tea.'],
+  ['I skip meals','Set two "eat" alarms a day and keep one ready-to-grab option (fruit, nuts, a prepped bowl) where you work.'],
+  ['Picky family','Put one shared base on the table (rice, beans, greens) and let everyone add their own toppings.']]},
+ emotional:{q:'What makes heavy days harder?',o:[
+  ['Too much on my plate','Write everything down, then circle just three things for today. The rest can wait until tomorrow.'],
+  ['I keep it all inside','Give feelings an exit: five minutes of journaling, a voice note to a friend, or a walk with music.'],
+  ['Hard to calm down','Try box breathing: in for 4, hold for 4, out for 4, hold for 4, four rounds. It\'s free and works anywhere.'],
+  ['Caring for everyone else','Put yourself on your own calendar: 20 minutes a day that belongs only to you, protected like an appointment.']]},
+ mental:{q:'What clouds your focus?',o:[
+  ['Too many tabs open','Close the day with a three-line list for tomorrow, then close the laptop.'],
+  ['Phone and social media','Move social apps off your home screen and check them at set times, not in between.'],
+  ['Burnout','Schedule one real day off this month, and one no-meeting block a week to think and breathe.'],
+  ['No time for what I enjoy','Give 15 minutes this week to something just for fun or learning: a book, a class, a craft.']]},
+ social:{q:'What makes connection harder?',o:[
+  ['Too busy to see people','Make it a standing date: same day, same time, every week or every two weeks, even if it\'s a phone call.'],
+  ['New to my area','Show up to one community event this month: a market, church, run club or a Mama Green event.'],
+  ['Hard to say no','Practice one kind, clear "no" this week: "I can\'t this time, but thank you for thinking of me."'],
+  ['People drain me','Spend more time with the people who leave you feeling lighter, and keep visits with the others short and kind.']]},
+ spiritual:{q:'What gets in the way of believing in yourself?',o:[
+  ['Doubting I can reach my goals','Write one goal and the smallest next step toward it. Do that step this week, and notice that you kept your word.'],
+  ['Comparing myself to others','Keep a "wins" note on your phone and add one thing you did well every night for a week.'],
+  ['Not sure I have the resources','List three people or places that could help you: a mentor, a program, a friend. Reach out to one.'],
+  ['Hard to love myself','Each morning, say one true, kind thing to yourself in the mirror. It feels silly at first, then it works.']]},
+ financial:{q:'What makes money or work feel heavy?',o:[
+  ['Living paycheck to paycheck','Start a rainy-day jar or account this week with $5. Small, steady deposits build the habit before the balance.'],
+  ['Debt','List every debt with its rate. Pay the minimum on all and put any extra on one, then celebrate when it\'s gone.'],
+  ['Working too many hours','Pick one evening a week with a hard stop time and protect it like a client meeting.'],
+  ['Income goes up and down','On good months, set aside a set share first, so the slow months feel less scary.'],
+  ['Unsure how to grow my money','Spend 30 minutes this week learning one thing: a budget app, a free workshop or a talk with a trusted advisor.']]},
+ environment:{q:'What makes home feel less calm?',o:[
+  ['Clutter','Reset one surface a day: the kitchen sink tonight, the bathroom counter tomorrow.'],
+  ['Harsh cleaning products','Swap one product as it runs out for a simpler, gentler one, and read the label before you buy.'],
+  ['Noise and a full house','Make one small calm corner: a chair, a plant, soft light, and a "do not disturb" rule for 15 minutes.'],
+  ['No time to keep up','Set a 10-minute family reset each evening with music on. Many hands, short time.']]}
+};
+const LIFE=['Parent or guardian','Entrepreneur or business owner','Caregiver for a loved one','Managing a health condition','Student','Senior (65+)','On a tight budget','New to healthy living','Pregnant or new parent','Working long hours'];
+const CONDS=['Diabetes or prediabetes','High blood pressure','Heart health','Weight management','Digestive health','Autoimmune','Chronic pain','Pregnancy or postpartum','Cancer journey','Mental health','Something else','Prefer not to say'];
+const SWAPS=[['Sugary drinks','water with fruit, or a caffeine-free herbal tea'],['Fast food','a simple meal you prepped ahead'],['Late-night screens','a book or a short wind-down before bed'],['Skipping meals','two set meal times a day'],['Sitting all day','a stretch or short walk every hour or two'],['Harsh cleaning products','a gentler, simpler cleaner'],['Processed snacks','fruit, nuts or roasted chickpeas'],['Smoking or vaping','a short walk, gum or a call to a friend when the urge hits'],['Alcohol most nights','a fun mocktail or sparkling water on weeknights'],['Overspending','a 24-hour wait before any non-essential buy'],['Overworking','a hard stop time a few nights a week']];
+const STYLE=['Small daily steps','A full reset','Doing it with family or friends','A coach to guide me'];
+const PERSONA={
+ 'Parent or guardian':'Turn one healthy habit into family time this week: a walk after dinner, or letting the kids help wash and chop vegetables.',
+ 'Pregnant or new parent':'Rest when you can, accept help when it\'s offered, and keep easy, nourishing snacks within reach.',
+ 'Entrepreneur or business owner':'Block one 30-minute "CEO of me" meeting on your calendar this week for a walk, a real lunch or quiet planning.',
+ 'Caregiver for a loved one':'Ask one person to cover a few hours this week so you can rest. Caring for yourself is part of caring for them.',
+ 'Managing a health condition':'Bring your plan to your doctor or care team, and ask which one change would help you most right now.',
+ 'On a tight budget':'Plan meals around what\'s on sale and in season, and buy beans, rice and frozen vegetables in bulk.',
+ 'Working long hours':'Prep two grab-and-go lunches on your day off, so busy days still have a real meal in them.',
+ 'Student':'Pair study blocks with short breaks: 50 minutes on, 10 minutes up and moving.',
+ 'Senior (65+)':'Choose gentle daily movement and one social plan a week, which both support energy and mood.',
+ 'New to healthy living':'Start with one change, not ten. Keep it for a week before adding the next.'
+};
+const ARCH_STRONG={physical:'Energized',nutrition:'Well-Fed',emotional:'Steady-Hearted',mental:'Clear-Minded',social:'Well-Loved',spiritual:'Self-Believing',financial:'Money-Wise',environment:'Home-Rooted'};
+const ARCH_WEAK={physical:'Ready to Recharge',nutrition:'Ready to Refuel',emotional:'Learning to Exhale',mental:'Clearing the Noise',social:'Building the Village',spiritual:'Growing in Belief',financial:'Building the Cushion',environment:'Resetting the Home'};
+const ARCH_NOUN={'Parent or guardian':'Parent','Pregnant or new parent':'New Parent','Entrepreneur or business owner':'Builder','Caregiver for a loved one':'Caregiver','Student':'Learner','Senior (65+)':'Elder','Working long hours':'Hard Worker'};
+AS.deep=AS.deep||{};
+const scoresNow=()=>DIMS.map((d,i)=>((AS.ans[i+'-0']||3)+(AS.ans[i+'-1']||3))/2);
+const lowTwo=sc=>sc.map((v,i)=>i).sort((a,b)=>sc[a]-sc[b]||a-b).slice(0,2);
+function chipRow(k,opts,multi,sel){const s=[].concat(sel||[]);return `<div class="chips" data-dk="${k}" data-multi="${multi?1:''}">${opts.map(o=>`<button type="button" class="${s.includes(o)?'on':''}">${esc(o)}</button>`).join('')}</div>`}
+function deepHTML(){const sc=scoresNow(),[a,b]=lowTwo(sc),D=AS.deep,hc=[].concat(D.life||[]).includes('Managing a health condition');
+ const rq=i=>{const R=ROOTS[DIMS[i].k];return `<div class="full pq"><b>${DIMS[i].s}: ${R.q} <small style="opacity:.7">(pick any)</small></b>${chipRow('root_'+DIMS[i].k,R.o.map(x=>x[0]).concat('Something else'),true,D['root_'+DIMS[i].k])}</div>`};
+ return `<div class="as-step on as-gate"><div class="eyebrow" style="color:var(--lime)">Go a little deeper · about 2 minutes</div><h2>Let's make this <em>about you.</em></h2><p class="lede" style="margin-top:10px">Your two lowest areas right now are <b>${DIMS[a].s}</b> and <b>${DIMS[b].s}</b>. A few taps here turn your results into a plan built around your real life.</p>
+ <form id="deepForm" class="prof">${rq(a)}${rq(b)}
+ <div class="full pq"><b>Which describe your life right now? <small style="opacity:.7">(pick any)</small></b>${chipRow('life',LIFE,true,D.life)}</div>
+ <div class="full pq" id="condBox" ${hc?'':'hidden'}><b>Would you like to tell us more? <small style="opacity:.7">(optional, pick any)</small></b>${chipRow('conds',CONDS,true,D.conds)}<p class="fine" style="margin-top:8px;opacity:.85">We care, and we're listening. This only shapes your plan, is never sold or shared with partners, and isn't medical advice. Keep working with your doctor or care team.</p></div>
+ <div class="full pq"><b>Old habits you're ready to swap <small style="opacity:.7">(pick any)</small></b>${chipRow('swaps',SWAPS.map(x=>x[0]),true,D.swaps)}</div>
+ <div class="full pq"><b>How do you like to make changes?</b>${chipRow('style',STYLE,false,D.style)}</div>
+ <label class="full">In your own words: what would make the biggest difference for you right now? <small style="opacity:.7">(optional)</small><textarea id="dWords" maxlength="400" rows="3" placeholder="For example: more energy after work so I can play with my kids">${esc(D.words||'')}</textarea></label>
+ <div class="full as-nav"><button type="button" class="btn btn-line asBackBtn" style="color:var(--cream)">← Back</button><button class="btn btn-lime">Next →</button></div></form></div>`}
+function bindDeep(el){$$('.chips[data-dk]',el).forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const k=c.dataset.dk,t=b.textContent,D=AS.deep,pn='Prefer not to say';
+  if(c.dataset.multi){let v=[].concat(D[k]||[]);if(t===pn)v=v.includes(pn)?[]:[pn];else{v=v.filter(x=>x!==pn);v=v.includes(t)?v.filter(x=>x!==t):v.concat(t)}D[k]=v;$$('button',c).forEach(x=>x.classList.toggle('on',v.includes(x.textContent)))}
+  else{D[k]=D[k]===t?undefined:t;$$('button',c).forEach(x=>x.classList.toggle('on',x.textContent===D[k]))}
+  if(k==='life'){const box=$('#condBox');box.hidden=!D.life.includes('Managing a health condition');if(box.hidden)D.conds=[]}
+  wcSave()}));
+ $('#dWords').oninput=e=>{AS.deep.words=e.target.value.slice(0,400);wcSave()};
+ $('#deepForm').onsubmit=e=>{e.preventDefault();AS.deep.words=$('#dWords').value.trim().slice(0,400);go(AS.i+1)}}
+/* Results helpers */
+function rootTips(i){const k=DIMS[i].k,sel=[].concat(AS.deep['root_'+k]||[]);const t=ROOTS[k].o.filter(o=>sel.includes(o[0])).map(o=>o[1]);return t.length?t:[DIMS[i].tip]}
+function archetype(sc){const hi=sc.indexOf(Math.max(...sc)),lo=lowTwo(sc)[0],life=[].concat(AS.deep.life||[]);const noun=life.map(l=>ARCH_NOUN[l]).find(Boolean)||'Go-Getter';
+ return `The ${ARCH_STRONG[DIMS[hi].k]} ${noun}, ${ARCH_WEAK[DIMS[lo].k]}`}
+function plan7(sc){const [a,b]=lowTwo(sc),hi=sc.indexOf(Math.max(...sc)),D=AS.deep,out=[];
+ const A=rootTips(a),B=rootTips(b),sw=SWAPS.filter(s=>[].concat(D.swaps||[]).includes(s[0]));
+ const L=[].concat(D.life||[]),life=[...L.filter(l=>l==='Managing a health condition'),...L.filter(l=>l!=='Managing a health condition')].map(l=>PERSONA[l]).filter(Boolean);
+ const pool=[[DIMS[a].s,A[0]],[DIMS[b].s,B[0]]];
+ if(sw[0])pool.push(['Swap',`Swap ${sw[0][0].toLowerCase()} for ${sw[0][1]}.`]);
+ if(A[1])pool.push([DIMS[a].s,A[1]]);if(life[0])pool.push(['Your life',life[0]]);if(B[1])pool.push([DIMS[b].s,B[1]]);
+ if(life[1])pool.push(['Your life',life[1]]);if(sw[1])pool.push(['Swap',`Swap ${sw[1][0].toLowerCase()} for ${sw[1][1]}.`]);
+ pool.push(['Home','Look in your kitchen and bathroom. Pick one product to replace, as it runs out, with something simpler you trust.']);
+ if(D.style==='Doing it with family or friends')pool.splice(2,0,['Together','Invite one person to do this week\'s plan with you, and check in with each other every night.']);
+ pool.push([DIMS[hi].s,`Lean on your strength in ${DIMS[hi].s.toLowerCase()}: share what works for you with one person this week.`]);
+ for(let d=0;d<6;d++)out.push(pool[d]||[DIMS[[a,b][d%2]].s,DIMS[[a,b][d%2]].tip]);
+ out.push(['Look back','Notice what felt easier this week. Keep the habit that stuck, and book a free Wellness Check call if you want a 30-day plan with check-ins.']);
+ return out}
+function planHTML(p){return `<div class="band plan7"><h4>Your free 7-day plan</h4><ol>${p.map((x,i)=>`<li><span>Day ${i+1} · ${esc(x[0])}</span>${esc(x[1])}</li>`).join('')}</ol><div class="as-nav" style="margin-top:10px;flex-wrap:wrap"><button class="btn btn-sm btn-lime" id="planCopy">Copy my plan</button><a class="btn btn-sm btn-line" style="color:var(--cream)" target="_blank" rel="noopener" href="${planCalURL(p)}">Add Day 1 to my calendar</a></div></div>`}
+function planCalURL(p){const d=new Date(Date.now()+864e5),f=x=>x.toISOString().slice(0,10).replace(/-/g,'');const e=new Date(d.getTime()+864e5);
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Mama Green 7-day plan: Day 1')+'&dates='+f(d)+'/'+f(e)+'&details='+encodeURIComponent(p.map((x,i)=>`Day ${i+1}: ${x[1]}`).join('\n')+'\n\nhttps://mamagreenwellness.com/#/myhome')}
+function noteCtx(sc){const pr=AS.prof||{},dm=AS.demo||{},D=AS.deep||{},[a,b]=lowTwo(sc),hi=sc.indexOf(Math.max(...sc));
+ return {first_name:(AS.lead&&AS.lead.fn)||'',scores:Object.fromEntries(DIMS.map((d,i)=>[d.s,sc[i]])),lowest:[DIMS[a].s,DIMS[b].s],strongest:DIMS[hi].s,
+  blockers:Object.fromEntries([a,b].map(i=>[DIMS[i].s,[].concat(D['root_'+DIMS[i].k]||[])])),life:[].concat(D.life||[]),health:[].concat(D.conds||[]).filter(x=>x!=='Prefer not to say'),
+  swaps:[].concat(D.swaps||[]),style:D.style||'',words:D.words||'',wants:[].concat(pr.focus||[]),goals:[].concat(pr.goal2027||[]),diet:[].concat(pr.diet||[]),
+  ladder_now:AS.ladder.now??null,ladder_future:AS.ladder.future??null,archetype_hint:archetype(sc)}}
+async function loadNote(sc){const box=$('#asNote');if(!box)return;
+ const fb=()=>{box.querySelector('.nt').textContent='';box.classList.add('fb')};
+ if(!SITE_API)return fb();
+ try{const r=await fetch('/api/note',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(noteCtx(sc))});if(!r.ok)throw 0;const j=await r.json();if(!j.note)throw 0;
+  AS.note=j;box.querySelector('h3').textContent=j.archetype||archetype(sc);box.querySelector('.nt').innerHTML=esc(j.note).replace(/\n{2,}/g,'</p><p>').replace(/^/,'<p>')+'</p>';box.classList.add('ok');
+  if(S.report){S.report.note=j;save()}}catch(e){fb()}}
 
 
 /* ---------- Router ---------- */
@@ -2975,13 +3111,6 @@ function goals(s){if(!s)return;const v={checks:s.wellness_checks||0,money:Math.r
   el.querySelector('[data-gm]').innerHTML=ms.map(m=>`<li class="${val>=m[0]?'done':m===nx?'nx':''}"><b>${m[1]}</b>${m[2]}</li>`).join('')})}
 window.__trkGoals=goals;goals({wellness_checks:0,raised_cents:0})})();
 
-</script>
-<script>
-if(Date.now()<Date.parse('2026-12-27T18:00:00-05:00') && ['','#/','#/home'].includes(location.hash)){
- const supper=document.createElement('script');
- supper.src='/sunday-supper-20261227.js';
- document.body.append(supper);
-}
 </script>
 </body>
 </html>

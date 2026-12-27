@@ -5,7 +5,7 @@ D=os.path.dirname(os.path.abspath(__file__)); S=os.path.join(D,'src')
 rd=lambda f:open(os.path.join(S,f),encoding='utf-8').read()
 app=rd('app.js')
 for ph,f in [('/*ICONS*/','icons.js'),('/*DIMS*/','dims.js'),('/*ASSESS*/','assess.js'),('/*ASK*/','ask.js'),('/*PRES*/','pres.js'),('/*EATS*/','eats.js'),('/*SOCIAL*/','social.js')]:
-    assert ph in app, ph; app=app.replace(ph,rd(f))
+    assert ph in app, ph; app=app.replace(ph,rd(f)+('\n'+rd('personal.js') if f=='assess.js' else ''))
 HEAD='''<!DOCTYPE html>
 <html lang="en">
 <head>
