@@ -299,3 +299,7 @@ PROVIDERS[0].services=[
  {n:'Juice resets',d:'One, two and three-day Mama Green Resets built from cold-pressed juices. Details and pricing to be announced.',ico:'drinks'},
  {n:'Personalized meal prep',d:'Plant-forward meals planned around your week and your household. By consultation.',ico:'kitchen'},
  {n:'Private catering',d:'Flavorful spreads for gatherings, celebrations and teams. By consultation.',ico:'partner'}];
+
+/* ---- Mama Green Grow founding list: product picks and budget ranges (no brand names until brands agree) ---- */
+const FOUND_PICKS=['Skin and body care','Oral care','Laundry','Home cleaning','Home air and scent','Feminine care','Paper goods','Pantry and seasonings','Teas and herbal blends','Juice and reset'];
+const FOUND_BUDGETS=['Under $50','$50 to $100','$100 to $200','$200 or more'];
