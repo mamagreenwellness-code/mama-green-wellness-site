@@ -716,3 +716,4 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 .cp .btn{margin-top:auto}.cp .btn:disabled{opacity:.55;cursor:default}
 .cp-note{margin-top:18px;font-size:14px;color:var(--muted)}#cpMsg{color:#b3202a;font-weight:700}
 @media(max-width:860px){.cp-grid{grid-template-columns:1fr}}
+.pol h3{margin-top:20px;font-size:15.5px;font-weight:800}.pol h3+p{margin-top:4px}

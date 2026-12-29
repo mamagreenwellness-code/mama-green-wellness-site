@@ -136,7 +136,9 @@ $('#ggSteps').innerHTML=GOGREEN.map(([h,t,img],i)=>`<div class="gg-s rv"><img sr
 $('#critG').innerHTML=APPROVED_CRITERIA.map(([h,t],i)=>`<div class="panel"><b class="crit-n">0${i+1}</b><h3>${h}</h3><p>${t}</p></div>`).join('');
 $('#exclT').innerHTML=`<table><thead><tr><th>Proposed exclusion</th><th>Applies to</th><th>Why (evidence to verify)</th></tr></thead><tbody>${EXCLUSIONS.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${b}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>`;
 /* Policies */
-$('#polG').innerHTML=POLICIES.map(([id,h,ps])=>`<details class="pol" id="pol-${id}"><summary>${h}</summary>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join('');
+$('#polG').innerHTML=POLICIES.map(([id,h,ps])=>`<details class="pol" id="pol-${id}"><summary>${h}</summary>${ps.map(p=>Array.isArray(p)?`<h3>${esc(p[0])}</h3><p>${esc(p[1])}</p>`:`<p>${esc(p)}</p>`).join('')}${id==='shipping'||id==='returns'?'<p><a class="btn btn-line" href="#/contact">Contact us about an order</a></p>':''}</details>`).join('');
+/* #/policies/returns opens that policy */
+function openPolicy(id){const d=id&&document.getElementById('pol-'+id);if(!d)return;d.open=true;requestAnimationFrame(()=>scrollTo({top:d.getBoundingClientRect().top+scrollY-140,behavior:'instant'}))}
 /* Services */
 $('#svcBlocks').innerHTML=SERVICES.map((s,i)=>`<div class="svc-b ${i%2?'rev':''} rv"><img src="img/${s.img}" alt="" loading="lazy"><div><div class="eyebrow">${s.k}</div><h2>${s.n}</h2><p>${s.d}</p><ul>${s.li.map(l=>`<li>${l}</li>`).join('')}</ul><button class="btn btn-dark" data-svc="${s.n}">Inquire about ${s.n.toLowerCase()}</button></div></div>`).join('');
 $$('[data-svc]').forEach(b=>b.onclick=()=>{$('#svcSel').value=b.dataset.svc;$('#inq').scrollIntoView({behavior:reduce?'auto':'smooth'})});
@@ -420,6 +422,7 @@ function route(){
  document.title=cur==='home'?TITLES.home:(cur==='grow'&&arg==='factor-herbals')?'Factor Herbals Coming Soon | Mama Green Grow':(cur==='product'&&byId[arg]?byId[arg].name:TITLES[cur])+' | Mama Green Wellness';
  setMeta(cur==='grow'&&arg==='factor-herbals'?'Discover Factor Herbals, an emerging transformative lifestyle wellness brand. Follow its development through Mama Green Grow and register for exclusive launch updates.':META_DEFAULT);
  if(!presOn)scrollTo({top:0,behavior:'instant'});
+ if(cur==='policies')openPolicy(arg);
  requestAnimationFrame(observe);
 }
 addEventListener('hashchange',route);

@@ -35,6 +35,8 @@ export default async function handler(req,res){
       shipping_address_collection:{allowed_countries:['US']},
       phone_number_collection:{enabled:true},
       custom_fields:[{key:'gift_note',type:'text',optional:true,label:{type:'custom',custom:'Gift note (if this is a gift)'},text:{maximum_length:200}}],
+      // Several states only honor a return policy the shopper could see before paying. Keep in step with POLICIES in src/data.js.
+      custom_text:{submit:{message:`Ships within 5 business days. Unopened boxes can be returned within 30 days of delivery, and you cover return shipping. Opened food, body care and cleaning products can't be returned unless they arrive damaged, wrong or unsafe. [Shipping policy](${origin}/#/policies/shipping) and [returns policy](${origin}/#/policies/returns).`}},
       metadata,payment_intent_data:{metadata},
       integration_identifier:'mgw_care_package_qhvzkrtw',
       success_url:`${origin}/?session_id={CHECKOUT_SESSION_ID}#/care-packages/thanks`,

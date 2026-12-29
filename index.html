@@ -1272,6 +1272,7 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 .cp .btn{margin-top:auto}.cp .btn:disabled{opacity:.55;cursor:default}
 .cp-note{margin-top:18px;font-size:14px;color:var(--muted)}#cpMsg{color:#b3202a;font-weight:700}
 @media(max-width:860px){.cp-grid{grid-template-columns:1fr}}
+.pol h3{margin-top:20px;font-size:15.5px;font-weight:800}.pol h3+p{margin-top:4px}
 
 </style>
 </head>
@@ -1581,7 +1582,7 @@ select.sel{height:44px;border-radius:999px;border:1.5px solid var(--line);paddin
 
 <!-- ================= POLICIES ================= -->
 <section class="view" data-view="policies"><div class="wrap" style="max-width:860px;padding-bottom:60px">
-  <div class="pagehead"><h1>Policies</h1><p class="lede" style="margin-top:12px">Plain-language drafts. They will be reviewed by counsel before the marketplace opens.</p></div>
+  <div class="pagehead"><h1>Policies</h1><p class="lede" style="margin-top:12px">What you can expect from us, and what we ask of you, in plain words.</p></div>
   <div id="polG"></div>
 </div></section>
 
@@ -1915,11 +1916,34 @@ const GOGREEN=[['Eat a few more plants','Add one more vegetable, fruit or herb t
  ['Waste less food','Plan the week, cook once and eat twice, and compost what you can.','hf-catering.jpg'],
  ['Share the table','Cook with the people you love. Wellness grows faster together.','hf-generations.jpg']];
 
-/* ---- Policies (drafts for legal review) ---- */
+/* ---- Policies ----
+   Each entry is a paragraph, or [heading, paragraph]. The shipping and returns terms are promises to shoppers:
+   api/checkout.mjs repeats the short version above the pay button, so change both together. */
 const POLICIES=[
  ['privacy','Privacy Policy',['We collect the information you choose to share with us: your name, email, phone, business details and answers to the Wellness Check or forms on this site.','We use it to respond to you, send the results and updates you asked for, offer a follow-up call, and improve our services. We do not sell your personal information.','Ask Mama conversations are processed by our AI provider to answer you and are stored so our team can improve answers and follow up when you ask us to.','You can ask us to see, correct or delete your information, and you can unsubscribe from emails or reply STOP to texts at any time.','Draft for legal review. The business contact for privacy requests will be added once confirmed.']],
- ['shipping','Shipping Policy',['Online ordering is not open yet. Shipping methods, regions, costs and timing will be published here before the marketplace opens.','Mama Green Kitchen juice resets and meal prep are prepared locally in Atlanta. Pickup and delivery areas will be confirmed at launch.','Draft for review.']],
- ['returns','Returns & Refunds',['Because juices and prepared foods are perishable, they generally cannot be returned. If something is wrong with your order, contact us and we will make it right.','Return terms for shelf-stable pantry items and lifestyle goods will be published before the marketplace opens.','Draft for review.']],
+ ['shipping','Shipping Policy',[
+  'Your box should arrive right and on time. Care Is the Standard, and that includes the ride to your door.',
+  ['Where we ship and what it costs','We ship Wellness Care Packages to addresses in the United States. Standard shipping is included in the price. Sales tax is added at checkout, based on where the box is going.'],
+  ['When it leaves us','We pack and ship within 5 business days of your order, Monday through Friday, not counting holidays. When it ships, we send tracking to the email you gave at checkout. Most boxes arrive 3 to 7 business days after that. The delivery time is the carrier\'s estimate, not a guarantee.'],
+  ['If we\'re running behind','We\'ll tell you before the ship date passes and give you a new one. You can wait, or cancel for a full refund. We won\'t keep your money while you wonder.'],
+  ['If something runs out','We\'ll ask before we swap. If an item in your box isn\'t available, we\'ll offer you a replacement of equal or greater value, a refund for that item, or a full refund if you\'d rather cancel.'],
+  ['Check the address twice','We ship to the address you enter. If you spot a mistake, contact us right away and we\'ll fix it if the box hasn\'t left. If a box comes back to us because the address was wrong or nobody accepted it, we\'ll send it again once you pay the new shipping cost, or refund it minus what shipping cost us.'],
+  ['Lost or missing boxes','If tracking hasn\'t moved in 7 days, or it says delivered and you don\'t have it, look around, ask your neighbors, and then contact us within 14 days of the last tracking update. We\'ll take it up with the carrier. If the box is lost on the way to you, we\'ll replace it or refund you. If the carrier shows it was delivered to the address you gave us, we\'ll help you file a claim and review what happened with you.'],
+  ['Sending a gift','Put their address in the shipping section and add a gift note at checkout. Tracking goes to you, so the surprise stays yours to keep.'],
+  ['Juice and fresh meals','Mama Green Kitchen juice resets and meal prep don\'t ship with Care Packages. They\'re arranged directly with you, and pickup or delivery is confirmed in writing.']]],
+ ['returns','Returns & Refunds',[
+  'Open the box with joy, like Mama would. If we got something wrong, we fix it. If you changed your mind, here\'s how that works.',
+  ['If it arrives damaged, wrong or missing something','Tell us within 7 days of delivery, with your order email and a photo of the item and the box. You choose: a replacement or a refund for that item. If we ask for it back, we pay the shipping.'],
+  ['If you change your mind before it ships','Contact us and we\'ll cancel it for a full refund. Once it\'s on the way, the return steps below apply.'],
+  ['If you change your mind after it arrives','You have 30 days from delivery to ask for a return. Send back the whole box with every item unused and still sealed. Opening the outer box to look inside is fine. We\'ll refund what you paid for the box, including sales tax. You cover return shipping unless the mistake was ours.'],
+  ['What we can\'t take back','For everyone\'s health and safety, we can\'t take back food, body care or cleaning products once their seal is broken. We also can\'t take back items that are used, washed or damaged after delivery. Care Packages are priced as a set, so we don\'t refund single items you didn\'t want. None of this applies when the item came to you damaged, wrong or unsafe.'],
+  ['How to start a return','Contact us before you send anything, and we\'ll reply with the return address and next steps. Please don\'t mail a box back without hearing from us first, because we may not be able to match it to your order. Keep your tracking number until your refund arrives.'],
+  ['When you get your money','We check returns when they arrive. Once a cancellation or return is approved, we send the refund within 7 business days to the way you paid. We don\'t swap it for store credit. Your bank may take a few more days to show it.'],
+  ['If it was a gift','The person who received it can report a problem or ask for a replacement. Refunds go back to the person who paid.'],
+  ['Read the label first','Care Packages can include food, body care and household products. Check every label for ingredients, allergens and directions before you use anything. If something seems unsafe or gives you a reaction, stop using it, get medical help if you need it, and tell us.'],
+  ['Fair is fair','We may turn down a return that doesn\'t match what we sent, or refuse orders where we see fraud or repeated abuse of this policy. If something\'s off, come to us first and give us the chance to fix it.'],
+  ['Juice and fresh meals','Fresh juice and prepared food can\'t be returned. If yours isn\'t right, tell us the day you receive it and we\'ll replace it or refund it.'],
+  'The policy posted on the day you order is the one that covers your order. Nothing here takes away rights the law gives you.']],
  ['services','Service Terms',['Personalized meal prep and private catering are booked by consultation. A quote, menu, deposit and cancellation terms will be confirmed in writing for each booking.','Please share all allergies and dietary needs during your consultation. Our kitchen may handle common allergens.','Draft for review.']],
  ['wellness','Wellness Disclaimer',['Content on this site, including the Wellness Check and Ask Mama, is for general education and inspiration. It is not medical advice and does not diagnose, treat, cure or prevent any disease.','Talk with your doctor or a registered dietitian before changing your diet, starting a juice reset, or if you are pregnant, nursing, on medication or managing a health condition.','If you are in crisis, call or text 988 (Suicide and Crisis Lifeline, U.S.).']]];
 
@@ -2133,7 +2157,9 @@ $('#ggSteps').innerHTML=GOGREEN.map(([h,t,img],i)=>`<div class="gg-s rv"><img sr
 $('#critG').innerHTML=APPROVED_CRITERIA.map(([h,t],i)=>`<div class="panel"><b class="crit-n">0${i+1}</b><h3>${h}</h3><p>${t}</p></div>`).join('');
 $('#exclT').innerHTML=`<table><thead><tr><th>Proposed exclusion</th><th>Applies to</th><th>Why (evidence to verify)</th></tr></thead><tbody>${EXCLUSIONS.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${b}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>`;
 /* Policies */
-$('#polG').innerHTML=POLICIES.map(([id,h,ps])=>`<details class="pol" id="pol-${id}"><summary>${h}</summary>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join('');
+$('#polG').innerHTML=POLICIES.map(([id,h,ps])=>`<details class="pol" id="pol-${id}"><summary>${h}</summary>${ps.map(p=>Array.isArray(p)?`<h3>${esc(p[0])}</h3><p>${esc(p[1])}</p>`:`<p>${esc(p)}</p>`).join('')}${id==='shipping'||id==='returns'?'<p><a class="btn btn-line" href="#/contact">Contact us about an order</a></p>':''}</details>`).join('');
+/* #/policies/returns opens that policy */
+function openPolicy(id){const d=id&&document.getElementById('pol-'+id);if(!d)return;d.open=true;requestAnimationFrame(()=>scrollTo({top:d.getBoundingClientRect().top+scrollY-140,behavior:'instant'}))}
 /* Services */
 $('#svcBlocks').innerHTML=SERVICES.map((s,i)=>`<div class="svc-b ${i%2?'rev':''} rv"><img src="img/${s.img}" alt="" loading="lazy"><div><div class="eyebrow">${s.k}</div><h2>${s.n}</h2><p>${s.d}</p><ul>${s.li.map(l=>`<li>${l}</li>`).join('')}</ul><button class="btn btn-dark" data-svc="${s.n}">Inquire about ${s.n.toLowerCase()}</button></div></div>`).join('');
 $$('[data-svc]').forEach(b=>b.onclick=()=>{$('#svcSel').value=b.dataset.svc;$('#inq').scrollIntoView({behavior:reduce?'auto':'smooth'})});
@@ -2567,6 +2593,7 @@ function route(){
  document.title=cur==='home'?TITLES.home:(cur==='grow'&&arg==='factor-herbals')?'Factor Herbals Coming Soon | Mama Green Grow':(cur==='product'&&byId[arg]?byId[arg].name:TITLES[cur])+' | Mama Green Wellness';
  setMeta(cur==='grow'&&arg==='factor-herbals'?'Discover Factor Herbals, an emerging transformative lifestyle wellness brand. Follow its development through Mama Green Grow and register for exclusive launch updates.':META_DEFAULT);
  if(!presOn)scrollTo({top:0,behavior:'instant'});
+ if(cur==='policies')openPolicy(arg);
  requestAnimationFrame(observe);
 }
 addEventListener('hashchange',route);
@@ -2962,7 +2989,7 @@ async function drawPackages(arg){
  if(!d){L.innerHTML='<div class="note-box"><b>Care Packages aren\'t loading right now.</b> Please try again in a moment, or <a href="#/contact">send us a message</a>.</div>';return}
  L.innerHTML=(d.test?'<div class="note-box cp-test"><b>Test checkout.</b> No real card is charged and nothing ships.</div>':'')+
   `<div class="cp-grid">${d.packages.map(p=>`<article class="cp"><h2>${esc(p.name)}</h2><p class="cp-price">${money(p.cents/100)}</p><p>${esc(p.line)}</p>${d.open?`<button class="btn btn-dark" data-buy="${esc(p.id)}">Choose this package</button>`:'<a class="btn btn-line" href="#/contact">Tell me when it opens</a>'}</article>`).join('')}</div>
-  <p class="cp-note">${d.open?'Sales tax is added at checkout, based on where the package ships. We ship within the United States. Payment is handled securely by Stripe.':'Ordering isn\'t open yet. We\'re finalizing what goes in each package.'}</p><p class="cp-note" id="cpMsg" role="alert"></p>`;
+  <p class="cp-note">${d.open?'Sales tax is added at checkout, based on where the package ships. Standard shipping within the United States is included. Payment is handled securely by Stripe. Read our <a href="#/policies/shipping">shipping</a> and <a href="#/policies/returns">returns</a> policies.':'Ordering isn\'t open yet. We\'re finalizing what goes in each package.'}</p><p class="cp-note" id="cpMsg" role="alert"></p>`;
  $$('[data-buy]',L).forEach(b=>b.onclick=async()=>{
   const all=$$('[data-buy]',L),txt=b.textContent;all.forEach(x=>x.disabled=true);b.textContent='Opening checkout…';$('#cpMsg').textContent='';track('checkout_start',{package:b.dataset.buy});
   try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({package:b.dataset.buy,ref:activeRef()})});const j=await r.json();if(!r.ok||!j.url)throw 0;location.href=j.url}

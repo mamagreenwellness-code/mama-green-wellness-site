@@ -42,6 +42,7 @@ test('charges the listed price with tax, US shipping and the referral code',asyn
   assert.equal(b.get('shipping_address_collection[allowed_countries][0]'),'US');
   assert.equal(b.get('metadata[ref]'),'tye-ab12');assert.equal(b.get('payment_intent_data[metadata][source]'),'mgw-site');
   assert.equal([...b.keys()].some(k=>k.startsWith('payment_method_types')),false);
+  assert.match(b.get('custom_text[submit][message]'),/within 30 days.*#\/policies\/returns\)/);
 });
 test('refuses unknown packages and drops malformed referral codes',async()=>{
   assert.equal((await call('POST','/api/checkout',{package:'free'})).status,400);
