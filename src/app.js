@@ -66,12 +66,12 @@ const priceTxt=p=>p.price?`${money(p.price.amt)} <small>· ${esc(p.price.per)} b
  $('#introSkip').onclick=done;el.addEventListener('click',done);setTimeout(done,2600)})();
 
 /* ---------- Navigation: rail, strip, bottom nav, menu ---------- */
-const NAV=[['Home','#/','story'],['Community','#/feed','partner'],['Share & Earn','#/refer','financial'],['Wellness Check','#/assessment','check'],['Pantry','#/shop/pantry','pantry'],['Reset','#/shop/reset','drinks'],['Lifestyle','#/shop/lifestyle','box'],['Kitchen','#/shop/kitchen','kitchen'],['Body','#/shop/body','body'],['Household','#/shop/household','home'],['Meal Prep','#/services','partner'],['Eats','#/eats','kitchen'],['Mama Said','#/said','guides'],['Grow','#/grow','grow'],['Ask Mama','#ask','ask']];
+const NAV=[['Home','#/','story'],['Community','#/feed','partner'],['Share & Earn','#/refer','financial'],['Wellness Check','#/assessment','check'],['Pantry','#/shop/pantry','pantry'],['Care Packages','#/care-packages','box'],['Reset','#/shop/reset','drinks'],['Lifestyle','#/shop/lifestyle','box'],['Kitchen','#/shop/kitchen','kitchen'],['Body','#/shop/body','body'],['Household','#/shop/household','home'],['Meal Prep','#/services','partner'],['Eats','#/eats','kitchen'],['Mama Said','#/said','guides'],['Grow','#/grow','grow'],['Ask Mama','#ask','ask']];
 const railHTML=()=>NAV.map(([l,h,i])=>`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span></a>`).join('');
 $('#rail').innerHTML=railHTML();$('#strip').innerHTML=railHTML();
 $('#bnav').innerHTML=[['Home','#/feed','story'],['Shop','#/shop','shop'],['Check in','#/assessment','plus'],['My Box','#/box','box'],['Me','#/me','me']].map(([l,h,i])=>i==='plus'?`<a href="${h}" data-route="${h}" class="bn-plus" aria-label="Take the Wellness Check"><span class="bn-plus-b">+</span><span>${l}</span></a>`:i==='me'?`<a href="${h}" data-route="${h}"><span class="bn-me" id="bnMe"></span><span>${l}</span></a>`:`<a href="${h}" data-route="${h}">${icon(i)}<span>${l}</span>${h==='#/box'?'<span class="count" id="boxCount2">0</span>':''}</a>`).join('');
 $$('a[href="#ask"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openAsk('')}));
-const MENU=[['Home','#/','hf-hero-mother-daughter.jpg','Love is a daily necessity.'],['Wellness <em>Check</em>','#/assessment','patio-sip.jpg','Three minutes for you.'],['The <em>Marketplace</em>','#/shop','seasonings-labeled.jpg','Whole living essentials.'],['Meal Prep & <em>Catering</em>','#/services','hf-catering.jpg','Let Mama feed you.'],['Mama Green <em>Eats</em>','#/eats','hf-catering.jpg','Eat well, waste less.'],['Mama Green <em>Approved</em>','#/standard','handwash.jpg','Care is the standard.'],['Mama <em>Said</em>','#/said','hf-generations.jpg','Seeds for thought.'],['Go <em>Green</em>','#/gogreen','tote-3.jpg','Go green, like Mama would.'],['Mama Green <em>Grow</em>','#/grow','hf-fh-stilllife.jpg','Great brands deserve room to grow.'],['Our <em>Story</em>','#/story','chef.jpg','Honor the roots.'],['Contact','#/contact','hf-meal-prep.jpg','Say hello to Mama.']];
+const MENU=[['Home','#/','hf-hero-mother-daughter.jpg','Love is a daily necessity.'],['Wellness <em>Check</em>','#/assessment','patio-sip.jpg','Three minutes for you.'],['The <em>Marketplace</em>','#/shop','seasonings-labeled.jpg','Whole living essentials.'],['Wellness <em>Care Packages</em>','#/care-packages','hf-seasonings.jpg','A gift for our people.'],['Meal Prep & <em>Catering</em>','#/services','hf-catering.jpg','Let Mama feed you.'],['Mama Green <em>Eats</em>','#/eats','hf-catering.jpg','Eat well, waste less.'],['Mama Green <em>Approved</em>','#/standard','handwash.jpg','Care is the standard.'],['Mama <em>Said</em>','#/said','hf-generations.jpg','Seeds for thought.'],['Go <em>Green</em>','#/gogreen','tote-3.jpg','Go green, like Mama would.'],['Mama Green <em>Grow</em>','#/grow','hf-fh-stilllife.jpg','Great brands deserve room to grow.'],['Our <em>Story</em>','#/story','chef.jpg','Honor the roots.'],['Contact','#/contact','hf-meal-prep.jpg','Say hello to Mama.']];
 $('#menuNav').innerHTML=MENU.map(([l,h],i)=>`<a href="${h}" data-i="${i}" style="transition-delay:${.12+i*.05}s"><span>${l}</span><small>0${i+1}</small></a>`).join('');
 $('#menuPic').insertAdjacentHTML('afterbegin',MENU.map(([,,img],i)=>`<img src="img/${img}" alt="" class="${i?'':'on'}">`).join(''));
 const menu=$('#menu');
@@ -136,7 +136,9 @@ $('#ggSteps').innerHTML=GOGREEN.map(([h,t,img],i)=>`<div class="gg-s rv"><img sr
 $('#critG').innerHTML=APPROVED_CRITERIA.map(([h,t],i)=>`<div class="panel"><b class="crit-n">0${i+1}</b><h3>${h}</h3><p>${t}</p></div>`).join('');
 $('#exclT').innerHTML=`<table><thead><tr><th>Proposed exclusion</th><th>Applies to</th><th>Why (evidence to verify)</th></tr></thead><tbody>${EXCLUSIONS.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${b}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table>`;
 /* Policies */
-$('#polG').innerHTML=POLICIES.map(([id,h,ps])=>`<details class="pol" id="pol-${id}"><summary>${h}</summary>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join('');
+$('#polG').innerHTML=POLICIES.map(([id,h,ps])=>`<details class="pol" id="pol-${id}"><summary>${h}</summary>${ps.map(p=>Array.isArray(p)?`<h3>${esc(p[0])}</h3><p>${esc(p[1])}</p>`:`<p>${esc(p)}</p>`).join('')}${id==='shipping'||id==='returns'?'<p><a class="btn btn-line" href="#/contact">Contact us about an order</a></p>':''}</details>`).join('');
+/* #/policies/returns opens that policy */
+function openPolicy(id){const d=id&&document.getElementById('pol-'+id);if(!d)return;d.open=true;requestAnimationFrame(()=>scrollTo({top:d.getBoundingClientRect().top+scrollY-140,behavior:'instant'}))}
 /* Services */
 $('#svcBlocks').innerHTML=SERVICES.map((s,i)=>`<div class="svc-b ${i%2?'rev':''} rv"><img src="img/${s.img}" alt="" loading="lazy"><div><div class="eyebrow">${s.k}</div><h2>${s.n}</h2><p>${s.d}</p><ul>${s.li.map(l=>`<li>${l}</li>`).join('')}</ul><button class="btn btn-dark" data-svc="${s.n}">Inquire about ${s.n.toLowerCase()}</button></div></div>`).join('');
 $$('[data-svc]').forEach(b=>b.onclick=()=>{$('#svcSel').value=b.dataset.svc;$('#inq').scrollIntoView({behavior:reduce?'auto':'smooth'})});
@@ -392,7 +394,7 @@ function drawProvider(id){const p=PROVIDERS.find(x=>x.id===id)||PROVIDERS[0];
 /*ASSESS*/
 
 /* ---------- Router ---------- */
-const TITLES={refer:'Top Referrers · Share and Earn',feed:'Community',me:'My Profile',eats:'Mama Green Eats: Restaurant Deals in Atlanta',services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
+const TITLES={'care-packages':'Wellness Care Packages',refer:'Top Referrers · Share and Earn',feed:'Community',me:'My Profile',eats:'Mama Green Eats: Restaurant Deals in Atlanta',services:'Meal Prep & Private Catering',said:'Mama Said',gogreen:'Go Green',contact:'Contact',policies:'Policies',home:'Mama Green Wellness | Love Is a Daily Necessity',shop:'Marketplace',product:'Product',guided:'Guided Shopping',voice:'Mama\'s Voice',full:'Full Home Tour',box:'Build a Box',myhome:'My Home',assessment:'Wellness Check',standard:'Mama Green Approved',grow:'Mama Green Grow',partner:'Partner With Mama',providers:'Providers',provider:'Provider',story:'Our Story',consult:'Request a Consultation'};
 function route(){
  let h=location.hash||'#/';if(h==='#ask')return;if(h==='#main'){return}
  const [,v,arg]=h.split('/');let view=v||'home';if(view==='approved')view='standard';
@@ -410,6 +412,7 @@ function route(){
  if(cur==='grow')drawGrow(arg);
  if(cur==='provider')drawProvider(arg);
  if(cur==='eats')drawEats(arg);
+ if(cur==='care-packages')drawPackages(arg);
  if(cur==='feed'||cur==='me'||cur==='refer')drawSocial(cur,arg);
  {const b=document.getElementById('bnMe');if(b)b.innerHTML=typeof avatar==='function'&&isMember()?avatar():icon('myhome')}
  if(cur==='home')drawHomeRow();
@@ -419,6 +422,7 @@ function route(){
  document.title=cur==='home'?TITLES.home:(cur==='grow'&&arg==='factor-herbals')?'Factor Herbals Coming Soon | Mama Green Grow':(cur==='product'&&byId[arg]?byId[arg].name:TITLES[cur])+' | Mama Green Wellness';
  setMeta(cur==='grow'&&arg==='factor-herbals'?'Discover Factor Herbals, an emerging transformative lifestyle wellness brand. Follow its development through Mama Green Grow and register for exclusive launch updates.':META_DEFAULT);
  if(!presOn)scrollTo({top:0,behavior:'instant'});
+ if(cur==='policies')openPolicy(arg);
  requestAnimationFrame(observe);
 }
 addEventListener('hashchange',route);
@@ -440,6 +444,7 @@ $$('.roomrow').forEach(r=>{let d=false,sx,sl;r.addEventListener('pointerdown',e=
 /*PRES*/
 /*EATS*/
 /*SOCIAL*/
+/*PACKAGES*/
 
 /* ---------- Init ---------- */
 $('#decoA').innerHTML=icon('kitchen').replace(/^<svg[^>]*>|<\/svg>$/g,'');$('#decoA').setAttribute('fill','none');$('#decoA').setAttribute('stroke','#14261F');$('#decoA').setAttribute('stroke-width','2');
@@ -478,3 +483,9 @@ function goals(s){if(!s)return;const v={checks:s.wellness_checks||0,money:Math.r
   el.querySelector('[data-gb]').style.width=Math.min(100,100*val/nx[0])+'%';
   el.querySelector('[data-gm]').innerHTML=ms.map(m=>`<li class="${val>=m[0]?'done':m===nx?'nx':''}"><b>${m[1]}</b>${m[2]}</li>`).join('')})}
 window.__trkGoals=goals;goals({wellness_checks:0,raised_cents:0})})();
+/* Sunday Supper flyer, through Dec 27, 2026 at 6 PM ET. Safe to delete after that. */
+if(Date.now()<Date.parse('2026-12-27T18:00:00-05:00') && ['','#/','#/home'].includes(location.hash)){
+ const supper=document.createElement('script');
+ supper.src='/sunday-supper-20261227.js';
+ document.body.append(supper);
+}
